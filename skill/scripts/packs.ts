@@ -4,6 +4,7 @@ import {SVGPathData as Path} from 'svg-pathdata'
 const folder=new URL('../assets/packs/',import.meta.url)
 export const names=readdirSync(folder,{withFileTypes:true}).filter(d=>d.isDirectory() && /^[a-z]+$/.test(d.name)).map(d=>d.name).sort()
 export function packRoot(name:string){
+  if(name==='filiz') name='nature'
   if(!names.includes(name)) throw Error('Unknown pack. Choose '+names.join(', '))
   return new URL(name+'/',folder)
 }

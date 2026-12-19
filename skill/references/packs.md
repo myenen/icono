@@ -36,7 +36,7 @@ Read the chosen pack's `icon-system.json` and reference SVGs under [assets/packs
 | Pack | Construction | Recognizable feature |
 | --- | --- | --- |
 | Kare | Upright rectangular planes | Short rounded corners |
-| Filiz | Broad organic curves | Leaf-like taper |
+| Nature | Broad organic curves | Leaf-like taper |
 | Pebble | Asymmetric rounded contours | Gently tilted base |
 | Blade | Sloping planar masses | Sharp forward point |
 | Cloud | Inflated curved silhouettes | Joined lobes |

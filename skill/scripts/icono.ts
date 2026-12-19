@@ -288,7 +288,9 @@ function startPack(name:string,samples:boolean){
 function catalog(){
   const height=132+Math.ceil(names.length/3)*208
   let body=`<rect width="1200" height="${height}" fill="#171626"/><text x="46" y="78" font-size="49" font-weight="bold" fill="#faf7ef">Icono</text><text x="1150" y="72" text-anchor="end" font-size="18" letter-spacing="3" fill="#c4f29e">STYLE PACKS   /   0.3</text>`
-  const reports=names.map((name,i)=>{
+  // Preserve card positions and colors when a pack is renamed.
+  const sortKey=(name:string)=>name==='nature'?'filiz':name
+  const reports=[...names].sort((a,b)=>sortKey(a).localeCompare(sortKey(b))).map((name,i)=>{
     const {rows,report}=audit(fileURLToPath(packRoot(name)))
     const x=42+i%3*378,y=112+Math.floor(i/3)*208
     const ink=['#5140be','#17684c','#a04124'][i%3]

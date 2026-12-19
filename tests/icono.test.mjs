@@ -210,3 +210,14 @@ test('context changes the suggested metaphor and unknown concepts fall back to t
   assert.deepEqual(JSON.parse(run('metaphors','unlisted').stdout).candidates,[])
   assert.equal(run('audit','examples/privacy').status,0)
 })
+
+test('Nature is listed once and the original pack name still works',t=>{
+  const listed=JSON.parse(run('packs').stdout).map(pack=>pack.id)
+  assert.equal(listed.filter(name=>name==='nature').length,1)
+  assert.ok(!listed.includes('filiz'))
+  for(const name of ['nature','filiz']){
+    const dir=fixture(t)
+    assert.equal(run('init',dir,'demo','--pack',name,'--samples').status,0)
+    assert.equal(JSON.parse(readFileSync(join(dir,'icon-system.json'))).pack.id,'nature')
+  }
+})
