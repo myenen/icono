@@ -1,0 +1,282 @@
+{
+  "style": "outline",
+  "ids": [
+    "home",
+    "search",
+    "folder",
+    "mail",
+    "user"
+  ],
+  "passed": 5,
+  "errors": [],
+  "warnings": [],
+  "optics": [
+    {
+      "id": "home",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.172,
+          "center": [
+            11.889,
+            13.934
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.189,
+          "center": [
+            12.01,
+            13.474
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.188,
+          "center": [
+            11.998,
+            13.498
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.188,
+          "center": [
+            12,
+            13.466
+          ],
+          "holes": 1,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0,
+        1.466
+      ],
+      "relativeWeight": 1,
+      "findings": []
+    },
+    {
+      "id": "search",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.118,
+          "center": [
+            11.579,
+            11.678
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.14,
+          "center": [
+            11.879,
+            11.879
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.145,
+          "center": [
+            11.741,
+            11.758
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.14,
+          "center": [
+            11.805,
+            11.806
+          ],
+          "holes": 1,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.195,
+        -0.194
+      ],
+      "relativeWeight": 0.745,
+      "findings": []
+    },
+    {
+      "id": "folder",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.185,
+          "center": [
+            10.873,
+            12.513
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.189,
+          "center": [
+            11.158,
+            12.402
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.187,
+          "center": [
+            11.153,
+            12.444
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.188,
+          "center": [
+            11.152,
+            12.436
+          ],
+          "holes": 1,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.848,
+        0.436
+      ],
+      "relativeWeight": 1,
+      "findings": []
+    },
+    {
+      "id": "mail",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.206,
+          "center": [
+            11.932,
+            11.635
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.217,
+          "center": [
+            11.993,
+            11.695
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.216,
+          "center": [
+            11.991,
+            11.712
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.219,
+          "center": [
+            11.997,
+            11.704
+          ],
+          "holes": 2,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.003,
+        -0.296
+      ],
+      "relativeWeight": 1.165,
+      "findings": []
+    },
+    {
+      "id": "user",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.111,
+          "center": [
+            11.899,
+            11.859
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 24,
+          "coverage": 0.125,
+          "center": [
+            11.99,
+            12.156
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.129,
+          "center": [
+            12,
+            11.994
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.13,
+          "center": [
+            11.996,
+            11.96
+          ],
+          "holes": 1,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.004,
+        -0.04
+      ],
+      "relativeWeight": 0.691,
+      "findings": []
+    }
+  ],
+  "notChecked": [
+    "visual review",
+    "family similarity",
+    "open gaps",
+    "curve joins across subpaths and arcs",
+    "grid alignment"
+  ]
+}

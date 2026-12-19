@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "systemId": "glass",
+  "version": "0.3.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "rounded",
+    "strokeWidth": 0,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "minimal",
+    "perspective": "flat",
+    "opticalCorrections": true,
+    "geometry": "rounded",
+    "personality": "elegant",
+    "weight": "light",
+    "negativeSpace": "spacious"
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "currentColor",
+    "secondaryOpacity": 0.24
+  },
+  "styles": [
+    "duotone"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": [],
+  "pack": {
+    "id": "glass",
+    "grammar": "Build translucent panels with crisp rims. Keep the highlight in the upper left.",
+    "signature": "Cut a narrow glint into the opaque rim or face.",
+    "limits": {
+      "minCurves": 2,
+      "minSubpaths": 3
+    }
+  }
+}

@@ -11,5 +11,6 @@
     "saxes": "^6.0.0",
     "svg-pathdata": "^9.0.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "version": "0.3.0"
 }

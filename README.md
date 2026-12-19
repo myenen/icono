@@ -6,6 +6,39 @@ Icono is an agent skill for designing SVG icon families. It records decisions ab
 
 Your coding agent draws the SVGs. A local TypeScript CLI checks the files and renders them side by side at **16, 24, 32, and 48 px** on light and dark backgrounds. The CLI needs no API key or model server.
 
+## Style packs and visual metaphors
+
+![Twelve Icono packs, each showing home, mail and privacy](docs/packs.png)
+
+Version 0.3 includes [12 style packs](skill/assets/packs), each with three reference SVGs, design DNA, construction rules, and a visual signature. After installing the dependencies, try these commands from the repository root.
+
+```sh
+node skill/scripts/icono.ts packs
+node skill/scripts/icono.ts catalog my-catalog
+node skill/scripts/icono.ts init my-orbit orbit-demo --pack orbit --samples
+node skill/scripts/icono.ts preview my-orbit
+node skill/scripts/icono.ts metaphors privacy browser tracking
+```
+
+Omit `--samples` to start with an empty manifest. The agent draws new concepts. The CLI checks measurable properties such as curve counts, diagonal edges, and grid alignment. The [pack guide](skill/references/packs.md) explains how to judge a signature visually.
+
+Compare [five privacy symbols](examples/privacy/preview/contact-sheet.png) and [their intended uses](examples/privacy/reports/visual-review.md). The local library ranks alternatives for privacy, home, mail, growth, save and focus by English keyword matches. For other concepts, the skill guides the agent through proposing and comparing new alternatives.
+
+## Compare three design directions
+
+![Minimal, premium and friendly treatments of home, search, folder, mail and user at 64 and 16 px](examples/directions/preview/directions.png)
+
+Version 0.2 adds design DNA v2, pilot comparisons, optical measurements, and before-and-after review. Existing v1 collections still work. Try the included examples after installing dependencies.
+
+```sh
+node skill/scripts/icono.ts compare examples/directions
+node skill/scripts/icono.ts review examples/revision/before examples/directions/minimal
+```
+
+The [revision sheet](examples/directions/minimal/preview/revision.png) shows the original on the left and the revised icons on the right. Read the [review notes](examples/directions/reports/visual-review.md) for the decisions behind the changes.
+
+To start a new comparison, run `node skill/scripts/icono.ts directions my-pilots demo`. Ask the agent to draw the same one to five concepts in each new directory and populate the manifests before running `compare my-pilots`. The [workflow guide](skill/references/directions.md) explains the design fields, thresholds, and review process.
+
 ## Explore the examples
 
 | Collection | Style | Preview | Source |

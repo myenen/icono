@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "icons": [
+    {
+      "id": "padlock",
+      "label": "Padlock",
+      "family": "privacy",
+      "concept": "privacy",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/padlock.svg"
+      },
+      "status": "draft",
+      "metaphor": {
+        "symbol": "padlock",
+        "reason": "Restrict access to content."
+      }
+    },
+    {
+      "id": "shield-eye",
+      "label": "Shield Eye",
+      "family": "privacy",
+      "concept": "privacy",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/shield-eye.svg"
+      },
+      "status": "draft",
+      "metaphor": {
+        "symbol": "shield-eye",
+        "reason": "Protect browsing activity."
+      }
+    },
+    {
+      "id": "closed-eye",
+      "label": "Closed Eye",
+      "family": "privacy",
+      "concept": "privacy",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/closed-eye.svg"
+      },
+      "status": "draft",
+      "metaphor": {
+        "symbol": "closed-eye",
+        "reason": "Conceal sensitive information on screen."
+      }
+    },
+    {
+      "id": "keyhole",
+      "label": "Keyhole",
+      "family": "privacy",
+      "concept": "privacy",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/keyhole.svg"
+      },
+      "status": "draft",
+      "metaphor": {
+        "symbol": "keyhole",
+        "reason": "Require a private credential."
+      }
+    },
+    {
+      "id": "cupped-hands",
+      "label": "Cupped Hands",
+      "family": "privacy",
+      "concept": "privacy",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/cupped-hands.svg"
+      },
+      "status": "draft",
+      "metaphor": {
+        "symbol": "cupped-hands",
+        "reason": "Show stewardship of personal information."
+      }
+    }
+  ],
+  "systemId": "privacy"
+}

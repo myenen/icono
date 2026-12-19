@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "systemId": "filiz",
+  "version": "0.3.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "rounded",
+    "strokeWidth": 0,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "minimal",
+    "perspective": "flat",
+    "opticalCorrections": true,
+    "geometry": "organic",
+    "personality": "friendly",
+    "weight": "regular",
+    "negativeSpace": "balanced"
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "currentColor",
+    "secondaryOpacity": 0.38
+  },
+  "styles": [
+    "duotone"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": [],
+  "pack": {
+    "id": "filiz",
+    "grammar": "Pair a broad curved belly with a taper. Let each tip grow out of the silhouette.",
+    "signature": "One leaf-shaped tip bends into the supporting form.",
+    "limits": {
+      "minCurves": 2,
+      "minCubics": 1
+    }
+  }
+}

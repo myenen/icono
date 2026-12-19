@@ -1,0 +1,294 @@
+{
+  "style": "duotone",
+  "ids": [
+    "home",
+    "search",
+    "folder",
+    "mail",
+    "user"
+  ],
+  "passed": 5,
+  "errors": [],
+  "warnings": [],
+  "optics": [
+    {
+      "id": "home",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.359,
+          "center": [
+            11.993,
+            12.357
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.358,
+          "center": [
+            11.996,
+            12.298
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.358,
+          "center": [
+            11.997,
+            12.294
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.359,
+          "center": [
+            11.997,
+            12.313
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.003,
+        0.313
+      ],
+      "relativeWeight": 1,
+      "findings": []
+    },
+    {
+      "id": "search",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.381,
+          "center": [
+            11.59,
+            11.605
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.379,
+          "center": [
+            11.606,
+            11.578
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.377,
+          "center": [
+            11.605,
+            11.6
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.377,
+          "center": [
+            11.624,
+            11.626
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.376,
+        -0.374
+      ],
+      "relativeWeight": 1.05,
+      "findings": []
+    },
+    {
+      "id": "folder",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.42,
+          "center": [
+            11.816,
+            13.816
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.418,
+          "center": [
+            11.81,
+            13.81
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.418,
+          "center": [
+            11.816,
+            13.811
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.422,
+          "center": [
+            11.818,
+            13.819
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.182,
+        1.819
+      ],
+      "relativeWeight": 1.175,
+      "findings": [
+        {
+          "code": "OPT001",
+          "size": 48,
+          "advice": "Check intentional asymmetry before adjusting the visual center."
+        }
+      ]
+    },
+    {
+      "id": "mail",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.332,
+          "center": [
+            12.034,
+            10.438
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.333,
+          "center": [
+            12.008,
+            10.454
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.334,
+          "center": [
+            12.015,
+            10.426
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.334,
+          "center": [
+            12.015,
+            10.475
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.015,
+        -1.525
+      ],
+      "relativeWeight": 0.93,
+      "findings": [
+        {
+          "code": "OPT001",
+          "size": 48,
+          "advice": "Check intentional asymmetry before adjusting the visual center."
+        }
+      ]
+    },
+    {
+      "id": "user",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.232,
+          "center": [
+            11.981,
+            11.539
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 24,
+          "coverage": 0.235,
+          "center": [
+            11.986,
+            11.479
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.234,
+          "center": [
+            11.996,
+            11.485
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.235,
+          "center": [
+            11.999,
+            11.527
+          ],
+          "holes": 0,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.001,
+        -0.473
+      ],
+      "relativeWeight": 0.655,
+      "findings": []
+    }
+  ],
+  "notChecked": [
+    "visual review",
+    "family similarity",
+    "open gaps",
+    "curve joins across subpaths and arcs",
+    "grid alignment"
+  ]
+}

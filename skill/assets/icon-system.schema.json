@@ -2,7 +2,10 @@
   "type": "object",
   "properties": {
     "schemaVersion": {
-      "const": 1
+      "enum": [
+        1,
+        2
+      ]
     },
     "systemId": {
       "type": "string",
@@ -139,6 +142,85 @@
           }
         }
       }
+    },
+    "pack": {
+      "type": "object",
+      "required": [
+        "id",
+        "grammar",
+        "signature",
+        "limits"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$",
+          "maxLength": 64
+        },
+        "grammar": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "signature": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 500
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "maxCurves": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2048
+            },
+            "minCurves": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2048
+            },
+            "minCubics": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2048
+            },
+            "minArcs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2048
+            },
+            "minSubpaths": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2048
+            },
+            "minLines": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2048
+            },
+            "minDiagonals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2048
+            },
+            "maxDiagonals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2048
+            },
+            "step": {
+              "type": "number",
+              "minimum": 0.125,
+              "maximum": 24
+            }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
     }
   },
   "required": [
@@ -202,5 +284,91 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "design": {
+            "type": "object",
+            "properties": {
+              "geometry": {
+                "enum": [
+                  "square",
+                  "rounded",
+                  "organic",
+                  "geometric"
+                ]
+              },
+              "personality": {
+                "enum": [
+                  "playful",
+                  "elegant",
+                  "friendly",
+                  "professional"
+                ]
+              },
+              "weight": {
+                "enum": [
+                  "light",
+                  "regular",
+                  "bold",
+                  "heavy"
+                ]
+              },
+              "cornerLanguage": {
+                "enum": [
+                  "sharp",
+                  "soft",
+                  "rounded",
+                  "fully-rounded"
+                ]
+              },
+              "detailLevel": {
+                "enum": [
+                  "minimal",
+                  "balanced",
+                  "detailed"
+                ]
+              },
+              "perspective": {
+                "enum": [
+                  "flat",
+                  "isometric",
+                  "dimensional"
+                ]
+              },
+              "negativeSpace": {
+                "enum": [
+                  "tight",
+                  "balanced",
+                  "spacious"
+                ]
+              },
+              "opticalCorrections": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "geometry",
+              "personality",
+              "weight",
+              "cornerLanguage",
+              "detailLevel",
+              "perspective",
+              "negativeSpace",
+              "opticalCorrections"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }

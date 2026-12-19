@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "systemId": "cut",
+  "version": "0.3.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "sharp",
+    "strokeWidth": 0,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "minimal",
+    "perspective": "flat",
+    "opticalCorrections": true,
+    "geometry": "square",
+    "personality": "elegant",
+    "weight": "bold",
+    "negativeSpace": "balanced"
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "currentColor",
+    "secondaryOpacity": 0.35
+  },
+  "styles": [
+    "duotone"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": [],
+  "pack": {
+    "id": "cut",
+    "grammar": "Use straight planes and carve a diagonal wedge from a heavy mass.",
+    "signature": "Expose the pale layer through an angular cut.",
+    "limits": {
+      "minDiagonals": 2,
+      "maxCurves": 0
+    }
+  }
+}

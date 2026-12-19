@@ -3,6 +3,9 @@ import {join, resolve} from 'node:path'
 import {SaxesParser} from 'saxes'
 import {SVGPathData} from 'svg-pathdata'
 import {Resvg} from '@resvg/resvg-js'
+import {measure,analyze,tangentBreaks} from './optics.ts'
+import {fileURLToPath} from 'node:url'
+import {names,packRoot,profile,geometry,metaphors} from './packs.ts'
 import Ajv from 'ajv'
 
 const [, , action, target, id] = process.argv
@@ -12,8 +15,8 @@ const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 function check(ok:unknown, message:string) {
   if (!ok) throw Error(message)
 }
-function local(path:string) {
-  let p=root
+function local(path:string,base=root) {
+  let p=base
   for (const part of path.split('/')) {
     check(part && part!=='.' && part!=='..','SET001 invalid path')
     p=join(p,part)
@@ -24,8 +27,8 @@ function local(path:string) {
   }
   return p
 }
-function read(path:string, limit=1048576) {
-  const file=local(path)
+function read(base:string,path:string, limit=1048576) {
+  const file=local(path,base)
   check(lstatSync(file).size<=limit,'SVG004 size limit')
   return readFileSync(file,'utf8')
 }
@@ -35,6 +38,7 @@ function inspect(xml:string, dna:any) {
   const parser=new SaxesParser()
   let depth=0, count=0
   const paths:string[]=[]
+  const shape=dna.pack?geometry():null
   const number=(s:string)=>{
     check(/^-?(?:\d+\.?\d*|\.\d+)$/.test(s) && Math.abs(+s)<=1024,'SVG003 invalid coordinate')
     return +s
@@ -68,25 +72,31 @@ function inspect(xml:string, dna:any) {
       } else allowed('d')
       check(a.d && /^\s*[Mm]/.test(a.d) && a.d.length<=4096,'SVG003 invalid path')
       paths.push(a.d)
+      shape?.path(a.d)
     } else if(name==='circle'){
       allowed('cx cy r')
       const x=number(a.cx),y=number(a.cy),r=number(a.r)
       check(r>0,'SVG003 invalid radius')
+      shape?.path(`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`)
       paths.push(`M${x-r} ${y-r}L${x+r} ${y+r}`)
     } else if(name==='rect'){
       allowed('x y width height rx')
       const x=number(a.x),y=number(a.y),w=number(a.width),h=number(a.height)
       check(w>0 && h>0 && number(a.rx??'0')>=0,'SVG003 invalid rect')
+      const r=Math.min(number(a.rx??'0'),w/2,h/2)
+      shape?.path(r?`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${2*r-w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2*r-h}a${r} ${r} 0 0 1 ${r} ${-r}Z`:`M${x} ${y}h${w}v${h}h${-w}Z`)
       paths.push(`M${x} ${y}L${x+w} ${y+h}`)
     } else throw Error('SVG004 unsupported element '+name)
   })
   parser.write(xml).close()
   if(duo) check(count===2,'STY001 missing layer')
   check(paths.length,'GEO001 empty SVG')
+  const joins:ReturnType<typeof tangentBreaks>=[]
   let margin=Infinity
   for(const path of paths){
     const data=new SVGPathData(path).toAbs()
     check(data.commands.length<=256 && data.commands.every(c=>Object.values(c).every(v=>typeof v!=='number'||Math.abs(v)<=2048)),'SVG003 path limits')
+    joins.push(...tangentBreaks(data.normalizeST().commands))
     const b=data.getBounds()
     margin=Math.min(margin,b.minX,b.minY,24-b.maxX,24-b.maxY)
   }
@@ -94,11 +104,12 @@ function inspect(xml:string, dna:any) {
   check(Number.isFinite(margin) && margin>=-1e-8,'GEO001 stroke outside canvas or invalid bounds')
   const body=xml.slice(xml.indexOf('>')+1,xml.lastIndexOf('</svg'))
   const draw=(x:number,y:number,size:number,color:string)=>duo ? `<g transform="translate(${x} ${y}) scale(${size/24})" fill="${color}" fill-rule="evenodd">${body}</g>` : `<g transform="translate(${x} ${y}) scale(${size/24})" stroke="${color}" stroke-width="${dna.design.strokeWidth}" fill="none" stroke-linecap="round" stroke-linejoin="round">${body}</g>`
-  for(const size of [16,24,32,48]){
+  const threshold=duo?Math.min(0.5,dna.colors.secondaryOpacity/2):0.5
+  const samples=[16,24,32,48].map(size=>{
     const pixels=render(size,size,draw(0,0,size,'black')).pixels
-    check(pixels.some((v,i)=>i%4===3 && v>0),'GEO001 empty raster at '+size)
-  }
-  return {margin,draw}
+    return measure(pixels,size,threshold)
+  })
+  return {margin,draw,samples,joins,grammar:shape?.test(dna.pack.limits),geometry:body.replace(/\s+/g,' ').replace(/ opacity="[^"]*"/g,'').trim()}
 }
 function render(w:number,h:number,body:string){
   return new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`,{font:{loadSystemFonts:false}}).render()
@@ -118,35 +129,44 @@ function sheet(rows:ReturnType<typeof inspect>[]){
   }
   return render(720,rows.length*96,body).asPng()
 }
-function run(){
-  check(target && ['init','audit','preview'].includes(action),'Usage: icono.ts init DIR ID [--theme botanical] | audit DIR | preview DIR')
-  if(action==='init'){
-    check(id && slug.test(id) && id.length<=64,'Expected lowercase set ID')
-    const args=process.argv.slice(5)
-    const dna={...asset('icon-system.json'),systemId:id}
-    if(args.length){
-      check(args.length===2 && args[0]==='--theme' && args[1]==='botanical','Expected --theme botanical')
-      dna.theme=asset('botanical.json')
-      dna.styles=['duotone']
-      Object.assign(dna.design,{strokeWidth:0,cornerLanguage:'organic'})
-      Object.assign(dna.colors,{secondary:'currentColor',secondaryOpacity:0.38})
-    }
-    mkdirSync(root)
-    mkdirSync(local('icons/'+dna.styles[0]),{recursive:true})
-    for(const [file,value] of Object.entries({'icon-system.json':dna,'manifest.json':{schemaVersion:1,systemId:id,icons:[]}}))
-      writeFileSync(local(file),JSON.stringify(value,null,2)+'\n',{flag:'wx'})
-    return
+const profiles=asset('directions.json')
+const directions=Object.keys(profiles)
+function create(base:string,name:string,botanical:boolean,direction?:string){
+  const dna=asset('icon-system.json')
+  dna.systemId=name
+  if(botanical){
+    dna.theme=asset('botanical.json')
+    dna.styles=['duotone']
+    Object.assign(dna.design,{strokeWidth:0,geometry:'organic'})
+    Object.assign(dna.colors,{secondary:'currentColor',secondaryOpacity:0.38})
   }
+  if(direction){
+    const {style,secondaryOpacity,...design}=profiles[direction]
+    dna.styles=[style]
+    Object.assign(dna.design,design)
+    Object.assign(dna.colors,{secondary:'currentColor',secondaryOpacity})
+  }
+  mkdirSync(base)
+  mkdirSync(local('icons/'+dna.styles[0],base),{recursive:true})
+  for(const [file,value] of Object.entries({'icon-system.json':dna,'manifest.json':{schemaVersion:1,systemId:name,icons:[]}}))
+    writeFileSync(local(file,base),JSON.stringify(value,null,2)+'\n',{flag:'wx'})
+}
+
+function audit(base:string){
+  let enabled=true
+  const signatures:any[]=[]
+  const symbols=new Map<string,string>()
   let style='outline'
-  const errors:string[]=[], warnings:string[]=[], rows:ReturnType<typeof inspect>[]=[], ids:string[]=[]
+  const errors:string[]=[], warnings:string[]=[], rows:(ReturnType<typeof inspect> & {id:string})[]=[], ids:string[]=[]
   try{
     const ajv=new Ajv()
     const load=(name:string)=>{
-      const value=JSON.parse(read(name+'.json'))
+      const value=JSON.parse(read(base,name+'.json'))
       check(ajv.validate(asset(name+'.schema.json'),value),'SET001 '+name+' '+ajv.errorsText())
       return value
     }
     const dna=load('icon-system'), manifest=load('manifest')
+    enabled=dna.design.opticalCorrections!==false
     style=dna.styles[0]
     check(manifest.systemId===dna.systemId,'SET001 systemId mismatch')
     const names=new Set()
@@ -163,21 +183,156 @@ function run(){
         const file='icons/'+style+'/'+icon.id+'.svg'
         check(icon.variants[style]===file,'SET001 expected '+file)
         ids.push(icon.id)
-        const row=inspect(read(file,32768),dna)
+        const row=inspect(read(base,file,32768),dna)
+        if(dna.pack){
+          if(!icon.metaphor)warnings.push(icon.id+' MET001 missing metaphor decision')
+          if(row.grammar?.issues.length && !icon.signatureException)
+            for(const issue of row.grammar.issues)warnings.push(icon.id+' '+issue)
+          signatures.push({id:icon.id,signature:dna.pack.signature,...row.grammar,exception:icon.signatureException})
+        }
+        if(icon.metaphor){
+          const symbol=icon.metaphor.symbol
+          const peer=symbols.get(symbol)
+          if(peer && peer!==icon.family)warnings.push(icon.id+' MET002 '+symbol+' also used by family '+peer)
+          else symbols.set(symbol,icon.family)
+        }
         if(row.margin<dna.canvas.safeArea) warnings.push(icon.id+' GEO002 margin '+row.margin+' expected '+dna.canvas.safeArea)
-        rows.push(row)
+        rows.push({...row,id:icon.id})
       } catch(e:any){ errors.push(icon.id+' '+e.message) }
     }
-    for(const file of readdirSync(local('icons/'+style)))
+    for(const file of readdirSync(local('icons/'+style,base)))
       if(/\.svg$/i.test(file) && !ids.includes(file.slice(0,-4))) errors.push('SET001 unlisted '+file)
   } catch(e:any){errors.push(e.message)}
-  const report=JSON.stringify({style,ids,passed:rows.length,errors,warnings,notChecked:['visual review','family similarity','detail spacing','grid alignment']},null,2)+'\n'
-  console.log(report)
-  if(errors.length) process.exitCode=1
+  const optics=analyze(rows,enabled)
+  const report={style,ids,passed:rows.length,errors,warnings,optics,signatures,
+    notChecked:['signature appearance','metaphor clarity','visual review','family similarity','open gaps','curve joins across subpaths and arcs','grid alignment']}
+  return {rows,report}
+}
+
+type Audit=ReturnType<typeof audit>
+function board(sets:Audit[],labels:string[],review:boolean){
+  const n=sets[0].rows.length
+  const width=review?720:1040
+  const height=review?n*96:sets.length*164
+  let svg=''
+  sets.forEach(({rows},i)=>{
+    const x=review?i*360:0, y=review?0:i*164
+    const ink=review?'#25334d':['#293248','#5144bd','#13765e'][i]
+    const bg=review?'#f3f6fa':['#f1f4fb','#f1efff','#e9f7ee'][i]
+    svg+=`<rect x="${x}" y="${y}" width="${review?360:width}" height="${review?height:164}" fill="${bg}"/>`
+    if(!review) svg+=`<text x="36" y="${y+90}" fill="${ink}" font-size="27" font-weight="bold">${labels[i]}</text>`
+    rows.forEach(({draw},j)=>{
+      if(review){
+        for(const [k,size] of [16,24,32,48,72].entries())
+          svg+=draw(x+[32,82,140,210,300][k]-size/2,j*96+48-size/2,size,ink)
+      } else {
+        const cx=200+(j+0.5)*840/n
+        svg+=draw(cx-32,y+31,64,ink)+draw(cx-8,y+117,16,ink)
+      }
+    })
+  })
+  // Only fixed preset names enter the SVG as text.
+  return new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" font-family="Arial">${svg}</svg>`).render().asPng()
+}
+const json=(value:unknown)=>JSON.stringify(value,null,2)+'\n'
+function compare(review:boolean){
+  if(review) check(id && resolve(id)!==root,'Use separate BEFORE and AFTER directories')
+  const paths=review?[root,resolve(id)]:directions.map(name=>local(name))
+  if(review) check(!lstatSync(paths[1]).isSymbolicLink(),'Use a real AFTER directory')
+  const sets=paths.map(audit)
+  const errors=sets.flatMap(({report},i)=>report.errors.map(e=>paths[i]+' '+e))
+  const ids=sets[0].report.ids
+  if(!review && ids.length>5) errors.push('Use at most five pilot concepts')
+  if(sets.some(s=>json(s.report.ids)!==json(ids))) errors.push('Match IDs and manifest order across sets')
+  if(!review && !errors.length){
+    for(let i=0;i<ids.length;i++){
+      if(new Set(sets.map(set=>set.rows[i].geometry)).size<sets.length)
+        errors.push('Redraw repeated geometry for '+ids[i])
+    }
+  }
+  if(review && sets[0].report.style!==sets[1].report.style) errors.push('Review revisions in the same style')
+  if(errors.length){console.log(json({errors}));process.exitCode=1;return}
+  const base=review?paths[1]:root
+  const labels=review?['before','after']:directions
+  const name=review?'revision':'directions'
+  const result={labels,ids,sets:sets.map(s=>s.report),changes:review?ids.map((id,i)=>{
+    const [a,b]=sets.map(s=>s.report.optics[i])
+    const distance=(v:number[])=>Math.hypot(...v)
+    const [before,after]=sets.map(s=>s.rows[i].draw(0,0,24,'black'))
+    return {id,changed:before!==after,centerDistanceDelta:+(distance(b.offset)-distance(a.offset)).toFixed(3),
+      before:a.findings,after:b.findings}
+  }):undefined}
+  const png=board(sets,labels,review)
+  for(const dir of ['preview','reports']) mkdirSync(local(dir,base),{recursive:true})
+  writeFileSync(local('preview/'+name+'.png',base),png)
+  writeFileSync(local('reports/'+name+'.json',base),json(result))
+  console.log(json({labels,ids,changes:result.changes}))
+}
+function startPack(name:string,samples:boolean){
+  const source=fileURLToPath(packRoot(name))
+  const dna=profile(name)
+  dna.systemId=id
+  const manifest=samples?JSON.parse(read(source,'manifest.json')):{schemaVersion:1,icons:[]}
+  manifest.systemId=id
+  if(samples)check(!audit(source).report.errors.length,'Invalid reference pack')
+  mkdirSync(root)
+  mkdirSync(local('icons/'+dna.styles[0]),{recursive:true})
+  for(const icon of manifest.icons){
+    const file=icon.variants[dna.styles[0]]
+    writeFileSync(local(file),read(source,file),{flag:'wx'})
+  }
+  writeFileSync(local('icon-system.json'),json(dna),{flag:'wx'})
+  writeFileSync(local('manifest.json'),json(manifest),{flag:'wx'})
+}
+
+function catalog(){
+  const height=132+Math.ceil(names.length/3)*208
+  let body=`<rect width="1200" height="${height}" fill="#171626"/><text x="46" y="78" font-size="49" font-weight="bold" fill="#faf7ef">Icono</text><text x="1150" y="72" text-anchor="end" font-size="18" letter-spacing="3" fill="#c4f29e">STYLE PACKS   /   0.3</text>`
+  const reports=names.map((name,i)=>{
+    const {rows,report}=audit(fileURLToPath(packRoot(name)))
+    const x=42+i%3*378,y=112+Math.floor(i/3)*208
+    const ink=['#5140be','#17684c','#a04124'][i%3]
+    body+=`<g transform="translate(${x} ${y})"><rect width="360" height="190" rx="22" fill="${['#efedff','#e5f6e8','#fff0e1'][i%3]}"/><text x="28" y="44" font-size="24" font-weight="bold" fill="#191929">${name[0].toUpperCase()+name.slice(1)}</text><text x="332" y="43" text-anchor="end" fill="${ink}" font-size="15">${report.style}</text>`
+    rows.forEach(({draw},j)=>body+=draw(36+j*108,74,72,ink))
+    body+='</g>'
+    return {name,errors:report.errors,warnings:report.warnings,ids:report.ids}
+  })
+  console.log(json(reports))
+  if(reports.some(r=>r.errors.length)){process.exitCode=1;return}
+  const png=new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="${height}" font-family="Arial">${body}</svg>`).render().asPng()
+  mkdirSync(root,{recursive:true})
+  writeFileSync(local('packs.png'),png)
+}
+function run(){
+  if(action==='packs')return console.log(json(names.map(name=>profile(name).pack)))
+  if(action==='catalog' && target)return catalog()
+  if(action==='metaphors' && target)return console.log(json(metaphors(target,process.argv.slice(4).join(' '))))
+
+  check(target && ['init','directions','compare','review','audit','preview'].includes(action),
+    'Usage: icono.ts packs | catalog DIR | metaphors CONCEPT [CONTEXT] | init DIR ID --pack NAME [--samples] | init|directions DIR ID [--theme botanical] | compare DIR | review BEFORE AFTER | audit|preview DIR')
+  if(action==='init'||action==='directions'){
+    const multi=action==='directions'
+    check(id && slug.test(id) && id.length<=(multi?55:64),'Expected lowercase set ID')
+    const args=process.argv.slice(5)
+    if(!multi && args[0]==='--pack'){
+      check(args.length===2 || (args.length===3 && args[2]==='--samples'),'Expected --pack NAME [--samples]')
+      return startPack(args[1],args.length===3)
+    }
+    check(!args.length || (args.length===2 && args[0]==='--theme' && args[1]==='botanical'),'Expected --theme botanical')
+    if(multi){
+      mkdirSync(root)
+      for(const name of directions) create(local(name),id+'-'+name,!!args.length,name)
+    } else create(root,id,!!args.length)
+    return
+  }
+  if(action==='compare'||action==='review') return compare(action==='review')
+  const {report,rows}=audit(root)
+  console.log(json(report))
+  if(report.errors.length) process.exitCode=1
   else if(action==='preview'){
     for(const dir of ['preview','reports']) mkdirSync(local(dir),{recursive:true})
     writeFileSync(local('preview/contact-sheet.png'),sheet(rows))
-    writeFileSync(local('reports/audit.json'),report)
+    writeFileSync(local('reports/audit.json'),json(report))
   }
 }
 try {run()} catch(e:any){console.error(e.message);process.exitCode=2}

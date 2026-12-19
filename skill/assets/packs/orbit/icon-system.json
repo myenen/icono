@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "systemId": "orbit",
+  "version": "0.3.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "fully-rounded",
+    "strokeWidth": 1.6,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "minimal",
+    "perspective": "flat",
+    "opticalCorrections": true,
+    "geometry": "geometric",
+    "personality": "professional",
+    "weight": "light",
+    "negativeSpace": "spacious"
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "var(--icon-secondary, currentColor)",
+    "secondaryOpacity": 0.25
+  },
+  "styles": [
+    "outline"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": [],
+  "pack": {
+    "id": "orbit",
+    "grammar": "Use circles and broad circular arcs. Keep a two-unit gap around the orbital node.",
+    "signature": "Place a small circular node at a functional junction.",
+    "limits": {
+      "minArcs": 2
+    }
+  }
+}

@@ -74,6 +74,31 @@
           "status": {
             "type": "string",
             "minLength": 1
+          },
+          "metaphor": {
+            "type": "object",
+            "required": [
+              "symbol",
+              "reason"
+            ],
+            "properties": {
+              "symbol": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "maxLength": 64
+              },
+              "reason": {
+                "type": "string",
+                "pattern": "\\S",
+                "maxLength": 500
+              }
+            },
+            "additionalProperties": false
+          },
+          "signatureException": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 500
           }
         },
         "required": [

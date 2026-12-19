@@ -94,3 +94,119 @@ test('botanical theme initializes consistently and checks icon metadata',t=>{
   assert.match(invalid.stdout,/THM001/)
   assert.match(invalid.stdout,/THM002/)
 })
+
+test('DNA v2 directions preserve the theme and require valid design choices',t=>{
+  const dir=fixture(t)
+  assert.equal(run('directions',dir,'demo','--theme','botanical').status,0)
+  for(const name of ['minimal','premium','friendly']){
+    const dna=JSON.parse(readFileSync(join(dir,name,'icon-system.json')))
+    assert.equal(dna.schemaVersion,2)
+    assert.equal(dna.theme.id,'botanical')
+    assert.deepEqual(dna.styles,[name==='minimal'?'outline':'duotone'])
+  }
+  assert.equal(run('directions',dir,'other').status,2)
+  const pilot=join(dir,'minimal')
+  cpSync('examples/directions/minimal',pilot,{recursive:true})
+  const file=join(pilot,'icon-system.json')
+  const dna=JSON.parse(readFileSync(file))
+  dna.design.weight='invalid'
+  writeFileSync(file,JSON.stringify(dna))
+  assert.match(run('audit',pilot).stdout,/weight/)
+})
+
+test('direction comparison rejects mismatched concepts and repeated drawings',t=>{
+  const dir=fixture(t)
+  cpSync('examples/directions',dir,{recursive:true})
+  assert.equal(run('compare',dir).status,0)
+  const file=join(dir,'premium/manifest.json')
+  const manifest=JSON.parse(readFileSync(file))
+  manifest.icons.reverse()
+  writeFileSync(file,JSON.stringify(manifest))
+  assert.match(run('compare',dir).stdout,/manifest order/)
+  cpSync('examples/directions/premium/manifest.json',file)
+  cpSync('examples/directions/premium',join(dir,'friendly'),{recursive:true})
+  assert.match(run('compare',dir).stdout,/repeated geometry/)
+})
+
+test('revision report compares matched icons without editing the baseline',t=>{
+  const dir=fixture(t)
+  const before=join(dir,'before'),after=join(dir,'after')
+  cpSync('examples/revision/before',before,{recursive:true})
+  cpSync('examples/directions/minimal',after,{recursive:true})
+  const file=join(before,'icons/outline/mail.svg')
+  const original=readFileSync(file)
+  const result=run('review',before,after)
+  assert.equal(result.status,0,result.stdout)
+  const changes=JSON.parse(result.stdout).changes
+  assert.deepEqual(changes.filter(c=>c.changed).map(c=>c.id),['folder','mail','user'])
+  const mail=changes.find(c=>c.id==='mail')
+  assert.ok(mail.before.some(f=>f.code==='OPT003'))
+  assert.deepEqual(mail.after,[])
+  assert.deepEqual(readFileSync(file),original)
+  assert.equal(run('review',before,before).status,2)
+  assert.equal(run('review',before,'examples/directions/friendly').status,1)
+})
+
+test('optical measurements identify center, weight, topology and curve changes',async()=>{
+  const {measure,analyze,tangentBreaks}=await import('../skill/scripts/optics.ts')
+  const rgba=Buffer.alloc(16*16*4)
+  for(let y=3;y<13;y++)for(let x=3;x<13;x++)
+    if(x===3||y===3||x===12||y===12)rgba[4*(y*16+x)+3]=255
+  const ring=measure(rgba,16,0.5)
+  assert.deepEqual(ring.center,[12,12])
+  assert.equal(ring.holes,1)
+  assert.equal(ring.islands,1)
+  const joins=tangentBreaks([{type:32,x1:0,y1:0,x:4,y:0},{type:32,x1:4,y1:1,x:4,y:4}])
+  assert.equal(joins[0].angle,90)
+  const rows=Array.from({length:5},(_,i)=>({id:String(i),samples:[ring,{...ring,size:48}],joins:[]}))
+  rows[0]={id:'off',samples:[ring,{...ring,center:[6,10],size:48,holes:0,islands:2,coverage:0.8}],joins}
+  assert.deepEqual(analyze(rows,true)[0].findings.map(f=>f.code).sort(),['OPT001','OPT002','OPT003','OPT004','OPT005'])
+  assert.deepEqual(analyze(rows,false)[0].findings,[])
+})
+
+test('all 12 bundled packs validate and render the same three concepts',t=>{
+  const dir=fixture(t)
+  const result=run('catalog',dir)
+  assert.equal(result.status,0,result.stdout+result.stderr)
+  const packs=JSON.parse(result.stdout)
+  assert.equal(packs.length,12)
+  for(const pack of packs){
+    assert.deepEqual(pack.ids,['home','mail','privacy'])
+    assert.deepEqual(pack.errors,[])
+    assert.deepEqual(pack.warnings,[],pack.name)
+  }
+  assert.ok(readFileSync(join(dir,'packs.png')).length>1000)
+})
+test('pack initialization is isolated and grammar exceptions preserve evidence',t=>{
+  const dir=fixture(t)
+  assert.equal(run('init',dir,'demo','--pack','../kare').status,2)
+  assert.equal(run('init',dir,'demo','--pack','grid','--samples').status,0)
+  assert.equal(run('init',dir,'other','--pack','cloud').status,2)
+  const file=join(dir,'icons/duotone/home.svg')
+  const xml=readFileSync(file,'utf8')
+  writeFileSync(file,xml.replace('M4 10H20','M5 10Q10 8 20 10'))
+  const manifest=join(dir,'manifest.json')
+  const m=JSON.parse(readFileSync(manifest))
+  m.icons[0].metaphor.symbol='envelope'
+  delete m.icons[2].metaphor
+  writeFileSync(manifest,JSON.stringify(m))
+  const audit=()=>JSON.parse(run('audit',dir).stdout)
+  const report=audit()
+  for(const code of ['GRM001','GRM002','MET001','MET002'])assert.ok(report.warnings.some(w=>w.includes(code)),code)
+  m.icons[0].signatureException='The roof needs a softer edge.'
+  writeFileSync(manifest,JSON.stringify(m))
+  const excepted=audit()
+  assert.ok(!excepted.warnings.some(w=>w.includes('GRM')))
+  assert.ok(excepted.signatures[0].issues.length)
+  writeFileSync(file,xml.replace('M4 10H20','M-5 10H20'))
+  assert.ok(audit().errors.some(e=>e.includes('GEO001')))
+  assert.equal(readFileSync('skill/assets/packs/grid/icons/duotone/home.svg','utf8'),xml)
+})
+test('context changes the suggested metaphor and unknown concepts fall back to the agent',()=>{
+  const first=term=>JSON.parse(run('metaphors','privacy',term).stdout).candidates[0].symbol
+  assert.equal(first('visibility'),'closed-eye')
+  assert.equal(first('browser tracking'),'shield-eye')
+  assert.equal(first('vault'),'padlock')
+  assert.deepEqual(JSON.parse(run('metaphors','unlisted').stdout).candidates,[])
+  assert.equal(run('audit','examples/privacy').status,0)
+})

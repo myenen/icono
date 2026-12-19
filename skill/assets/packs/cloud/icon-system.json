@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "systemId": "cloud",
+  "version": "0.3.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "fully-rounded",
+    "strokeWidth": 0,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "minimal",
+    "perspective": "flat",
+    "opticalCorrections": true,
+    "geometry": "rounded",
+    "personality": "playful",
+    "weight": "heavy",
+    "negativeSpace": "balanced"
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "currentColor",
+    "secondaryOpacity": 0.4
+  },
+  "styles": [
+    "duotone"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": [],
+  "pack": {
+    "id": "cloud",
+    "grammar": "Inflate silhouettes. Use a large arch and broad supporting lobes.",
+    "signature": "Join plump lobes into one continuous contour.",
+    "limits": {
+      "minCurves": 3
+    }
+  }
+}

@@ -1,0 +1,662 @@
+{
+  "labels": [
+    "before",
+    "after"
+  ],
+  "ids": [
+    "home",
+    "search",
+    "folder",
+    "mail",
+    "user"
+  ],
+  "sets": [
+    {
+      "style": "outline",
+      "ids": [
+        "home",
+        "search",
+        "folder",
+        "mail",
+        "user"
+      ],
+      "passed": 5,
+      "errors": [],
+      "warnings": [],
+      "optics": [
+        {
+          "id": "home",
+          "samples": [
+            {
+              "size": 16,
+              "coverage": 0.172,
+              "center": [
+                11.889,
+                13.934
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 24,
+              "coverage": 0.189,
+              "center": [
+                12.01,
+                13.474
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 32,
+              "coverage": 0.188,
+              "center": [
+                11.998,
+                13.498
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 48,
+              "coverage": 0.188,
+              "center": [
+                12,
+                13.466
+              ],
+              "holes": 1,
+              "islands": 1
+            }
+          ],
+          "joins": [],
+          "offset": [
+            0,
+            1.466
+          ],
+          "relativeWeight": 1.022,
+          "findings": []
+        },
+        {
+          "id": "search",
+          "samples": [
+            {
+              "size": 16,
+              "coverage": 0.118,
+              "center": [
+                11.579,
+                11.678
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 24,
+              "coverage": 0.14,
+              "center": [
+                11.879,
+                11.879
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 32,
+              "coverage": 0.145,
+              "center": [
+                11.741,
+                11.758
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 48,
+              "coverage": 0.14,
+              "center": [
+                11.805,
+                11.806
+              ],
+              "holes": 1,
+              "islands": 1
+            }
+          ],
+          "joins": [],
+          "offset": [
+            -0.195,
+            -0.194
+          ],
+          "relativeWeight": 0.761,
+          "findings": []
+        },
+        {
+          "id": "folder",
+          "samples": [
+            {
+              "size": 16,
+              "coverage": 0.18,
+              "center": [
+                10.856,
+                12.455
+              ],
+              "holes": 0,
+              "islands": 1
+            },
+            {
+              "size": 24,
+              "coverage": 0.186,
+              "center": [
+                11.137,
+                12.329
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 32,
+              "coverage": 0.183,
+              "center": [
+                11.131,
+                12.353
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 48,
+              "coverage": 0.184,
+              "center": [
+                11.131,
+                12.351
+              ],
+              "holes": 1,
+              "islands": 1
+            }
+          ],
+          "joins": [],
+          "offset": [
+            -0.869,
+            0.351
+          ],
+          "relativeWeight": 1,
+          "findings": [
+            {
+              "code": "OPT003",
+              "size": 16,
+              "advice": "Inspect enclosed gaps and stroke junctions at this size."
+            }
+          ]
+        },
+        {
+          "id": "mail",
+          "samples": [
+            {
+              "size": 16,
+              "coverage": 0.196,
+              "center": [
+                11.964,
+                11.392
+              ],
+              "holes": 1,
+              "islands": 2
+            },
+            {
+              "size": 24,
+              "coverage": 0.212,
+              "center": [
+                11.993,
+                11.354
+              ],
+              "holes": 2,
+              "islands": 1
+            },
+            {
+              "size": 32,
+              "coverage": 0.214,
+              "center": [
+                11.996,
+                11.36
+              ],
+              "holes": 2,
+              "islands": 1
+            },
+            {
+              "size": 48,
+              "coverage": 0.214,
+              "center": [
+                11.998,
+                11.363
+              ],
+              "holes": 2,
+              "islands": 1
+            }
+          ],
+          "joins": [],
+          "offset": [
+            -0.002,
+            -0.637
+          ],
+          "relativeWeight": 1.163,
+          "findings": [
+            {
+              "code": "OPT003",
+              "size": 16,
+              "advice": "Inspect enclosed gaps and stroke junctions at this size."
+            },
+            {
+              "code": "OPT004",
+              "size": 16,
+              "advice": "Look for merged shapes or missing details."
+            }
+          ]
+        },
+        {
+          "id": "user",
+          "samples": [
+            {
+              "size": 16,
+              "coverage": 0.116,
+              "center": [
+                11.936,
+                12.02
+              ],
+              "holes": 1,
+              "islands": 4
+            },
+            {
+              "size": 24,
+              "coverage": 0.129,
+              "center": [
+                11.978,
+                12.194
+              ],
+              "holes": 1,
+              "islands": 2
+            },
+            {
+              "size": 32,
+              "coverage": 0.133,
+              "center": [
+                11.976,
+                12.18
+              ],
+              "holes": 1,
+              "islands": 2
+            },
+            {
+              "size": 48,
+              "coverage": 0.132,
+              "center": [
+                11.989,
+                12.098
+              ],
+              "holes": 1,
+              "islands": 2
+            }
+          ],
+          "joins": [],
+          "offset": [
+            -0.011,
+            0.098
+          ],
+          "relativeWeight": 0.717,
+          "findings": [
+            {
+              "code": "OPT004",
+              "size": 16,
+              "advice": "Look for merged shapes or missing details."
+            }
+          ]
+        }
+      ],
+      "notChecked": [
+        "visual review",
+        "family similarity",
+        "open gaps",
+        "curve joins across subpaths and arcs",
+        "grid alignment"
+      ]
+    },
+    {
+      "style": "outline",
+      "ids": [
+        "home",
+        "search",
+        "folder",
+        "mail",
+        "user"
+      ],
+      "passed": 5,
+      "errors": [],
+      "warnings": [],
+      "optics": [
+        {
+          "id": "home",
+          "samples": [
+            {
+              "size": 16,
+              "coverage": 0.172,
+              "center": [
+                11.889,
+                13.934
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 24,
+              "coverage": 0.189,
+              "center": [
+                12.01,
+                13.474
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 32,
+              "coverage": 0.188,
+              "center": [
+                11.998,
+                13.498
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 48,
+              "coverage": 0.188,
+              "center": [
+                12,
+                13.466
+              ],
+              "holes": 1,
+              "islands": 1
+            }
+          ],
+          "joins": [],
+          "offset": [
+            0,
+            1.466
+          ],
+          "relativeWeight": 1,
+          "findings": []
+        },
+        {
+          "id": "search",
+          "samples": [
+            {
+              "size": 16,
+              "coverage": 0.118,
+              "center": [
+                11.579,
+                11.678
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 24,
+              "coverage": 0.14,
+              "center": [
+                11.879,
+                11.879
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 32,
+              "coverage": 0.145,
+              "center": [
+                11.741,
+                11.758
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 48,
+              "coverage": 0.14,
+              "center": [
+                11.805,
+                11.806
+              ],
+              "holes": 1,
+              "islands": 1
+            }
+          ],
+          "joins": [],
+          "offset": [
+            -0.195,
+            -0.194
+          ],
+          "relativeWeight": 0.745,
+          "findings": []
+        },
+        {
+          "id": "folder",
+          "samples": [
+            {
+              "size": 16,
+              "coverage": 0.185,
+              "center": [
+                10.873,
+                12.513
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 24,
+              "coverage": 0.189,
+              "center": [
+                11.158,
+                12.402
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 32,
+              "coverage": 0.187,
+              "center": [
+                11.153,
+                12.444
+              ],
+              "holes": 1,
+              "islands": 1
+            },
+            {
+              "size": 48,
+              "coverage": 0.188,
+              "center": [
+                11.152,
+                12.436
+              ],
+              "holes": 1,
+              "islands": 1
+            }
+          ],
+          "joins": [],
+          "offset": [
+            -0.848,
+            0.436
+          ],
+          "relativeWeight": 1,
+          "findings": []
+        },
+        {
+          "id": "mail",
+          "samples": [
+            {
+              "size": 16,
+              "coverage": 0.206,
+              "center": [
+                11.932,
+                11.635
+              ],
+              "holes": 2,
+              "islands": 1
+            },
+            {
+              "size": 24,
+              "coverage": 0.217,
+              "center": [
+                11.993,
+                11.695
+              ],
+              "holes": 2,
+              "islands": 1
+            },
+            {
+              "size": 32,
+              "coverage": 0.216,
+              "center": [
+                11.991,
+                11.712
+              ],
+              "holes": 2,
+              "islands": 1
+            },
+            {
+              "size": 48,
+              "coverage": 0.219,
+              "center": [
+                11.997,
+                11.704
+              ],
+              "holes": 2,
+              "islands": 1
+            }
+          ],
+          "joins": [],
+          "offset": [
+            -0.003,
+            -0.296
+          ],
+          "relativeWeight": 1.165,
+          "findings": []
+        },
+        {
+          "id": "user",
+          "samples": [
+            {
+              "size": 16,
+              "coverage": 0.111,
+              "center": [
+                11.899,
+                11.859
+              ],
+              "holes": 1,
+              "islands": 2
+            },
+            {
+              "size": 24,
+              "coverage": 0.125,
+              "center": [
+                11.99,
+                12.156
+              ],
+              "holes": 1,
+              "islands": 2
+            },
+            {
+              "size": 32,
+              "coverage": 0.129,
+              "center": [
+                12,
+                11.994
+              ],
+              "holes": 1,
+              "islands": 2
+            },
+            {
+              "size": 48,
+              "coverage": 0.13,
+              "center": [
+                11.996,
+                11.96
+              ],
+              "holes": 1,
+              "islands": 2
+            }
+          ],
+          "joins": [],
+          "offset": [
+            -0.004,
+            -0.04
+          ],
+          "relativeWeight": 0.691,
+          "findings": []
+        }
+      ],
+      "notChecked": [
+        "visual review",
+        "family similarity",
+        "open gaps",
+        "curve joins across subpaths and arcs",
+        "grid alignment"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "id": "home",
+      "changed": false,
+      "centerDistanceDelta": 0,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "search",
+      "changed": false,
+      "centerDistanceDelta": 0,
+      "before": [],
+      "after": []
+    },
+    {
+      "id": "folder",
+      "changed": true,
+      "centerDistanceDelta": 0.016,
+      "before": [
+        {
+          "code": "OPT003",
+          "size": 16,
+          "advice": "Inspect enclosed gaps and stroke junctions at this size."
+        }
+      ],
+      "after": []
+    },
+    {
+      "id": "mail",
+      "changed": true,
+      "centerDistanceDelta": -0.341,
+      "before": [
+        {
+          "code": "OPT003",
+          "size": 16,
+          "advice": "Inspect enclosed gaps and stroke junctions at this size."
+        },
+        {
+          "code": "OPT004",
+          "size": 16,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ],
+      "after": []
+    },
+    {
+      "id": "user",
+      "changed": true,
+      "centerDistanceDelta": -0.058,
+      "before": [
+        {
+          "code": "OPT004",
+          "size": 16,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ],
+      "after": []
+    }
+  ]
+}

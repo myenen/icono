@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "systemId": "ink",
+  "version": "0.3.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "soft",
+    "strokeWidth": 2,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "minimal",
+    "perspective": "flat",
+    "opticalCorrections": true,
+    "geometry": "organic",
+    "personality": "playful",
+    "weight": "regular",
+    "negativeSpace": "spacious"
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "var(--icon-secondary, currentColor)",
+    "secondaryOpacity": 0.25
+  },
+  "styles": [
+    "outline"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": [],
+  "pack": {
+    "id": "ink",
+    "grammar": "Draw gently bowed strokes with uneven endpoints. Preserve a consistent pen width.",
+    "signature": "Use a hand-drawn cubic sweep with a subtle overshoot.",
+    "limits": {
+      "minCubics": 2
+    }
+  }
+}

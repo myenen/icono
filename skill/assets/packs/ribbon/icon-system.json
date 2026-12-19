@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "systemId": "ribbon",
+  "version": "0.3.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "soft",
+    "strokeWidth": 0,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "minimal",
+    "perspective": "flat",
+    "opticalCorrections": true,
+    "geometry": "organic",
+    "personality": "friendly",
+    "weight": "bold",
+    "negativeSpace": "balanced"
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "currentColor",
+    "secondaryOpacity": 0.38
+  },
+  "styles": [
+    "duotone"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": [],
+  "pack": {
+    "id": "ribbon",
+    "grammar": "Let a broad strip turn around a corner. Show its reverse in the secondary tone.",
+    "signature": "Carry an S-shaped sweep across the main form.",
+    "limits": {
+      "minCubics": 1,
+      "minCurves": 2
+    }
+  }
+}

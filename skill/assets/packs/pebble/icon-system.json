@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 2,
+  "systemId": "pebble",
+  "version": "0.3.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "fully-rounded",
+    "strokeWidth": 1.8,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "minimal",
+    "perspective": "flat",
+    "opticalCorrections": true,
+    "geometry": "organic",
+    "personality": "elegant",
+    "weight": "regular",
+    "negativeSpace": "spacious"
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "var(--icon-secondary, currentColor)",
+    "secondaryOpacity": 0.25
+  },
+  "styles": [
+    "outline"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": [],
+  "pack": {
+    "id": "pebble",
+    "grammar": "Draw continuous uneven ovals with softened transitions. Keep corners broad.",
+    "signature": "Tilt the curved base slightly, like a smooth river stone.",
+    "limits": {
+      "minCubics": 2
+    }
+  }
+}

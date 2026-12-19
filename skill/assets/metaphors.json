@@ -1,0 +1,34 @@
+{
+  "privacy": [
+    ["padlock","vault access password","Restrict access to content.","May mean locked or unavailable."],
+    ["shield-eye","tracking protection browser","Protect browsing activity.","The eye can suggest monitoring."],
+    ["closed-eye","visibility hide screen","Conceal sensitive information on screen.","May imply a visibility toggle."],
+    ["keyhole","identity authentication login","Require a private credential.","Can resemble a person at small sizes."],
+    ["cupped-hands","care health consent","Show stewardship of personal information.","Can read as a donation."]
+  ],
+  "home": [
+    ["house","navigation start","Return to the start screen.","May suggest a property listing."],
+    ["dashboard","analytics overview","Show a summary workspace.","Can read as a layout switcher."],
+    ["compass","explore travel","Open a discovery hub.","Can imply location access."]
+  ],
+  "mail": [
+    ["envelope","message email","Represent a piece of mail.","May imply composing a message."],
+    ["inbox-tray","queue incoming","Show incoming work.","Can imply downloading."],
+    ["paper-plane","send outgoing","Send a message.","May suggest navigation."]
+  ],
+  "growth": [
+    ["sprout","garden nature learning","Show a new beginning.","May imply environmental impact."],
+    ["rising-bars","finance stats analytics","Represent measurable growth.","May imply a report."],
+    ["stairs","progress training","Show advancement in stages.","May imply accessibility information."]
+  ],
+  "save": [
+    ["bookmark","reading later","Keep an item for later.","May imply a favorite."],
+    ["disk","editor document","Persist edits locally.","Can be obscure for new users."],
+    ["cloud-arrow","sync upload","Store a remote copy.","May imply uploading only."]
+  ],
+  "focus": [
+    ["target","goals productivity","Direct attention to one goal.","May imply location."],
+    ["viewfinder","camera photo","Select an area of interest.","Can imply scanning."],
+    ["lotus","meditation calm","Settle attention.","May imply wellness content."]
+  ]
+}

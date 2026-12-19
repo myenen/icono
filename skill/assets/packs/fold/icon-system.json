@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "systemId": "fold",
+  "version": "0.3.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "sharp",
+    "strokeWidth": 0,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "minimal",
+    "perspective": "flat",
+    "opticalCorrections": true,
+    "geometry": "geometric",
+    "personality": "elegant",
+    "weight": "regular",
+    "negativeSpace": "balanced"
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "currentColor",
+    "secondaryOpacity": 0.36
+  },
+  "styles": [
+    "duotone"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": [],
+  "pack": {
+    "id": "fold",
+    "grammar": "Break the object into two paper planes with one diagonal hinge.",
+    "signature": "Keep one folded triangular plane opaque.",
+    "limits": {
+      "minDiagonals": 2,
+      "maxCurves": 0
+    }
+  }
+}

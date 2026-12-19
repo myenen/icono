@@ -1,0 +1,17 @@
+{
+  "minimal": {
+    "style": "outline", "strokeWidth": 1.5, "secondaryOpacity": 0.28,
+    "geometry": "geometric", "personality": "professional", "weight": "light",
+    "cornerLanguage": "soft", "detailLevel": "minimal", "negativeSpace": "spacious"
+  },
+  "premium": {
+    "style": "duotone", "strokeWidth": 0, "secondaryOpacity": 0.34,
+    "geometry": "square", "personality": "elegant", "weight": "regular",
+    "cornerLanguage": "soft", "detailLevel": "balanced", "negativeSpace": "balanced"
+  },
+  "friendly": {
+    "style": "duotone", "strokeWidth": 0, "secondaryOpacity": 0.42,
+    "geometry": "organic", "personality": "friendly", "weight": "bold",
+    "cornerLanguage": "fully-rounded", "detailLevel": "minimal", "negativeSpace": "balanced"
+  }
+}

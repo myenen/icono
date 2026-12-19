@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "systemId": "pilot-minimal",
+  "icons": [
+    {
+      "id": "home",
+      "label": "Home",
+      "concept": "home",
+      "family": "home",
+      "keyline": "square",
+      "variants": {
+        "outline": "icons/outline/home.svg"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "concept": "search",
+      "family": "search",
+      "keyline": "square",
+      "variants": {
+        "outline": "icons/outline/search.svg"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "folder",
+      "label": "Folder",
+      "concept": "folder",
+      "family": "folder",
+      "keyline": "horizontal",
+      "variants": {
+        "outline": "icons/outline/folder.svg"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "mail",
+      "label": "Mail",
+      "concept": "mail",
+      "family": "mail",
+      "keyline": "horizontal",
+      "variants": {
+        "outline": "icons/outline/mail.svg"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "concept": "user",
+      "family": "user",
+      "keyline": "square",
+      "variants": {
+        "outline": "icons/outline/user.svg"
+      },
+      "status": "draft"
+    }
+  ]
+}

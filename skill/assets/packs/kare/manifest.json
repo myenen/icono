@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "systemId": "kare",
+  "icons": [
+    {
+      "id": "home",
+      "label": "Home",
+      "family": "home",
+      "concept": "home",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/home.svg"
+      },
+      "status": "draft",
+      "metaphor": {
+        "symbol": "house",
+        "reason": "The roof marks the starting view."
+      }
+    },
+    {
+      "id": "mail",
+      "label": "Mail",
+      "family": "mail",
+      "concept": "mail",
+      "keyline": "horizontal",
+      "variants": {
+        "duotone": "icons/duotone/mail.svg"
+      },
+      "status": "draft",
+      "metaphor": {
+        "symbol": "envelope",
+        "reason": "The folded flap distinguishes mail from chat."
+      }
+    },
+    {
+      "id": "privacy",
+      "label": "Privacy",
+      "family": "privacy",
+      "concept": "privacy",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/privacy.svg"
+      },
+      "status": "draft",
+      "metaphor": {
+        "symbol": "padlock",
+        "reason": "The closed shackle marks restricted access."
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "systemId": "icono-demo",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "canvas": {
     "viewBox": [
       0,
@@ -17,10 +17,13 @@
     "strokeWidth": 1.75,
     "strokeLinecap": "round",
     "strokeLinejoin": "round",
-    "detailLevel": "low",
+    "detailLevel": "minimal",
     "perspective": "flat",
-    "densityTarget": "medium",
-    "opticalCorrections": true
+    "opticalCorrections": true,
+    "geometry": "rounded",
+    "personality": "professional",
+    "weight": "regular",
+    "negativeSpace": "balanced"
   },
   "colors": {
     "primary": "currentColor",

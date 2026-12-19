@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "systemId": "grid",
+  "version": "0.3.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "sharp",
+    "strokeWidth": 0,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "minimal",
+    "perspective": "flat",
+    "opticalCorrections": true,
+    "geometry": "square",
+    "personality": "professional",
+    "weight": "bold",
+    "negativeSpace": "tight"
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "currentColor",
+    "secondaryOpacity": 0.36
+  },
+  "styles": [
+    "duotone"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": [],
+  "pack": {
+    "id": "grid",
+    "grammar": "Build from axis-aligned modules. Use even integer coordinates.",
+    "signature": "Replace diagonals with staircase edges.",
+    "limits": {
+      "minLines": 6,
+      "maxCurves": 0,
+      "maxDiagonals": 0,
+      "step": 2
+    }
+  }
+}
