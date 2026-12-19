@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "systemId": "icono-demo",
+  "version": "0.1.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "rounded",
+    "strokeWidth": 1.75,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "low",
+    "perspective": "flat",
+    "densityTarget": "medium",
+    "opticalCorrections": true
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "var(--icon-secondary, currentColor)",
+    "secondaryOpacity": 0.25
+  },
+  "styles": [
+    "outline"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": []
+}

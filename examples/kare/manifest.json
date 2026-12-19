@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "systemId": "kare",
+  "icons": [
+    {
+      "id": "home",
+      "label": "Ana sayfa",
+      "concept": "Ana sayfa",
+      "family": "home",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/home.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "navigation"
+      ]
+    },
+    {
+      "id": "search",
+      "label": "Ara",
+      "concept": "Ara",
+      "family": "search",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/search.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "navigation"
+      ]
+    },
+    {
+      "id": "menu",
+      "label": "Menü",
+      "concept": "Menü",
+      "family": "menu",
+      "keyline": "horizontal",
+      "variants": {
+        "duotone": "icons/duotone/menu.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "navigation"
+      ]
+    },
+    {
+      "id": "arrow-left",
+      "label": "Geri",
+      "concept": "Geri",
+      "family": "arrow",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/arrow-left.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "navigation"
+      ]
+    },
+    {
+      "id": "arrow-right",
+      "label": "İleri",
+      "concept": "İleri",
+      "family": "arrow",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/arrow-right.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "navigation"
+      ]
+    },
+    {
+      "id": "chevron-down",
+      "label": "Genişlet",
+      "concept": "Genişlet",
+      "family": "chevron",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/chevron-down.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "navigation"
+      ]
+    },
+    {
+      "id": "folder",
+      "label": "Klasör",
+      "concept": "Klasör",
+      "family": "folder",
+      "keyline": "horizontal",
+      "variants": {
+        "duotone": "icons/duotone/folder.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "files"
+      ]
+    },
+    {
+      "id": "folder-open",
+      "label": "Klasörü aç",
+      "concept": "Klasörü aç",
+      "family": "folder",
+      "keyline": "horizontal",
+      "variants": {
+        "duotone": "icons/duotone/folder-open.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "files"
+      ],
+      "base": "folder",
+      "modifier": "open"
+    },
+    {
+      "id": "folder-plus",
+      "label": "Klasör ekle",
+      "concept": "Klasör ekle",
+      "family": "folder",
+      "keyline": "horizontal",
+      "variants": {
+        "duotone": "icons/duotone/folder-plus.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "files"
+      ],
+      "base": "folder",
+      "modifier": "plus"
+    },
+    {
+      "id": "file",
+      "label": "Dosya",
+      "concept": "Dosya",
+      "family": "file",
+      "keyline": "vertical",
+      "variants": {
+        "duotone": "icons/duotone/file.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "files"
+      ]
+    },
+    {
+      "id": "file-plus",
+      "label": "Dosya ekle",
+      "concept": "Dosya ekle",
+      "family": "file",
+      "keyline": "vertical",
+      "variants": {
+        "duotone": "icons/duotone/file-plus.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "files"
+      ],
+      "base": "file",
+      "modifier": "plus"
+    },
+    {
+      "id": "download",
+      "label": "İndir",
+      "concept": "İndir",
+      "family": "download",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/download.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "files"
+      ]
+    },
+    {
+      "id": "user",
+      "label": "Kullanıcı",
+      "concept": "Kullanıcı",
+      "family": "user",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/user.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "communication"
+      ]
+    },
+    {
+      "id": "user-plus",
+      "label": "Kullanıcı ekle",
+      "concept": "Kullanıcı ekle",
+      "family": "user",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/user-plus.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "communication"
+      ],
+      "base": "user",
+      "modifier": "plus"
+    },
+    {
+      "id": "users",
+      "label": "Grup",
+      "concept": "Grup",
+      "family": "user",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/users.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "communication"
+      ],
+      "base": "user",
+      "modifier": "group"
+    },
+    {
+      "id": "mail",
+      "label": "E-posta",
+      "concept": "E-posta",
+      "family": "mail",
+      "keyline": "horizontal",
+      "variants": {
+        "duotone": "icons/duotone/mail.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "communication"
+      ]
+    },
+    {
+      "id": "message",
+      "label": "Mesaj",
+      "concept": "Mesaj",
+      "family": "message",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/message.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "communication"
+      ]
+    },
+    {
+      "id": "bell",
+      "label": "Bildirimler",
+      "concept": "Bildirimler",
+      "family": "bell",
+      "keyline": "vertical",
+      "variants": {
+        "duotone": "icons/duotone/bell.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "communication"
+      ]
+    },
+    {
+      "id": "settings",
+      "label": "Ayarlar",
+      "concept": "Ayarlar",
+      "family": "settings",
+      "keyline": "horizontal",
+      "variants": {
+        "duotone": "icons/duotone/settings.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "controls"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "Onayla",
+      "concept": "Onayla",
+      "family": "check",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/check.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "controls"
+      ]
+    },
+    {
+      "id": "x",
+      "label": "Kapat",
+      "concept": "Kapat",
+      "family": "x",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/x.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "controls"
+      ]
+    },
+    {
+      "id": "plus",
+      "label": "Ekle",
+      "concept": "Ekle",
+      "family": "plus",
+      "keyline": "square",
+      "variants": {
+        "duotone": "icons/duotone/plus.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "controls"
+      ]
+    },
+    {
+      "id": "trash",
+      "label": "Sil",
+      "concept": "Sil",
+      "family": "trash",
+      "keyline": "vertical",
+      "variants": {
+        "duotone": "icons/duotone/trash.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "controls"
+      ]
+    },
+    {
+      "id": "shield",
+      "label": "Koruma",
+      "concept": "Koruma",
+      "family": "shield",
+      "keyline": "vertical",
+      "variants": {
+        "duotone": "icons/duotone/shield.svg"
+      },
+      "status": "reviewed",
+      "tags": [
+        "controls"
+      ]
+    }
+  ]
+}

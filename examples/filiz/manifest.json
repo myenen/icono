@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "systemId": "filiz",
+  "icons": [
+    {
+      "id": "leaf",
+      "label": "Yaprak",
+      "concept": "Yaprak",
+      "family": "growth",
+      "motif": "blade",
+      "signature": "Tek sivri uç ve kavisli damar",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/leaf.svg"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "sprout",
+      "label": "Filiz",
+      "concept": "Filiz",
+      "family": "growth",
+      "motif": "blade",
+      "signature": "Ortak sapta iki farklı yükseklikte yaprak",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/sprout.svg"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "flower",
+      "label": "Çiçek",
+      "concept": "Çiçek",
+      "family": "bloom",
+      "motif": "petal",
+      "signature": "Altı yuvarlak taç yaprak ve koyu merkez",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/flower.svg"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "tulip",
+      "label": "Lale",
+      "concept": "Lale",
+      "family": "bloom",
+      "motif": "petal",
+      "signature": "Üç uçlu kadeh ve iki dip yaprağı",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/tulip.svg"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "pine",
+      "label": "Çam",
+      "concept": "Çam",
+      "family": "tree",
+      "motif": "canopy",
+      "signature": "İki katlı üçgen taç ve kısa gövde",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/pine.svg"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "tree",
+      "label": "Ağaç",
+      "concept": "Ağaç",
+      "family": "tree",
+      "motif": "canopy",
+      "signature": "Geniş loblu tepe ve çatallı gövde",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/tree.svg"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "acorn",
+      "label": "Palamut",
+      "concept": "Palamut",
+      "family": "seed",
+      "motif": "seed",
+      "signature": "Geniş şapka altında sivri çekirdek",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/acorn.svg"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "mushroom",
+      "label": "Mantar",
+      "concept": "Mantar",
+      "family": "fungi",
+      "motif": "canopy",
+      "signature": "Benekli kubbe ve genişleyen sap",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/mushroom.svg"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "cactus",
+      "label": "Kaktüs",
+      "concept": "Kaktüs",
+      "family": "desert",
+      "motif": "canopy",
+      "signature": "İki yanda yukarı kıvrılan kalın kollar",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/cactus.svg"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "cherry",
+      "label": "Kiraz",
+      "concept": "Kiraz",
+      "family": "fruit",
+      "motif": "fruit",
+      "signature": "Tek noktadan sarkan iki yuvarlak meyve",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/cherry.svg"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "fern",
+      "label": "Eğrelti",
+      "concept": "Eğrelti",
+      "family": "growth",
+      "motif": "blade",
+      "signature": "Dik damar boyunca karşılıklı yapraklar",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/fern.svg"
+      },
+      "status": "reviewed"
+    },
+    {
+      "id": "mountain",
+      "label": "Dağ",
+      "concept": "Dağ",
+      "family": "landscape",
+      "motif": "landscape",
+      "signature": "Güneş önünde iki ayrı zirve",
+      "keyline": "organic",
+      "variants": {
+        "duotone": "icons/duotone/mountain.svg"
+      },
+      "status": "reviewed"
+    }
+  ]
+}

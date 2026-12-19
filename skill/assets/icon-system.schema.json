@@ -1,0 +1,206 @@
+{
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "systemId": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "viewBox": {
+          "const": [
+            0,
+            0,
+            24,
+            24
+          ]
+        },
+        "safeArea": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "snapStep": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "viewBox",
+        "safeArea",
+        "snapStep"
+      ]
+    },
+    "design": {
+      "type": "object",
+      "properties": {
+        "strokeLinecap": {
+          "const": "round"
+        },
+        "strokeLinejoin": {
+          "const": "round"
+        },
+        "strokeWidth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "strokeLinecap",
+        "strokeLinejoin",
+        "strokeWidth"
+      ]
+    },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "primary": {
+          "const": "currentColor"
+        }
+      },
+      "required": [
+        "primary"
+      ]
+    },
+    "styles": {
+      "enum": [
+        [
+          "outline"
+        ],
+        [
+          "duotone"
+        ]
+      ]
+    },
+    "renderSizes": {
+      "const": [
+        16,
+        24,
+        32,
+        48
+      ]
+    },
+    "exceptions": {
+      "type": "array"
+    },
+    "theme": {
+      "type": "object",
+      "required": [
+        "id",
+        "scope",
+        "motifs",
+        "pilot"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+          "maxLength": 64
+        },
+        "scope": {
+          "enum": [
+            "subject",
+            "form",
+            "mixed"
+          ]
+        },
+        "motifs": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 64
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "pilot": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$",
+            "maxLength": 64
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "systemId",
+    "version",
+    "canvas",
+    "design",
+    "colors",
+    "styles",
+    "renderSizes",
+    "exceptions"
+  ],
+  "if": {
+    "properties": {
+      "styles": {
+        "const": [
+          "duotone"
+        ]
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "design": {
+        "type": "object",
+        "properties": {
+          "strokeWidth": {
+            "const": 0
+          }
+        }
+      },
+      "colors": {
+        "type": "object",
+        "required": [
+          "secondary",
+          "secondaryOpacity"
+        ],
+        "properties": {
+          "secondary": {
+            "const": "currentColor"
+          },
+          "secondaryOpacity": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 1
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "design": {
+        "type": "object",
+        "properties": {
+          "strokeWidth": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    }
+  }
+}

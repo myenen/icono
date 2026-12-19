@@ -1,0 +1,4 @@
+interface:
+  display_name: "Icono"
+  short_description: "Tutarlı SVG ikon aileleri tasarla ve denetle"
+  default_prompt: "$icono ile uygulamam için yuvarlak hatlı beş outline ikon oluştur ve küçük boyutlarda karşılaştır."

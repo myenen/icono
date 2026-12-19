@@ -1,0 +1,19 @@
+{
+  "style": "outline",
+  "ids": [
+    "home",
+    "search",
+    "folder",
+    "settings",
+    "user"
+  ],
+  "passed": 5,
+  "errors": [],
+  "warnings": [],
+  "notChecked": [
+    "visual review",
+    "family similarity",
+    "detail spacing",
+    "grid alignment"
+  ]
+}

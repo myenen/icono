@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd">
+  <path data-role="secondary" opacity="0.32" d="M3 10.5H15Q16 10.5 16 11.5V12.5Q16 13.5 15 13.5H3Q2 13.5 2 12.5V11.5Q2 10.5 3 10.5Z"/>
+  <path data-role="primary" d="M3 4H21Q22 4 22 5V6Q22 7 21 7H3Q2 7 2 6V5Q2 4 3 4ZM3 17H21Q22 17 22 18V19Q22 20 21 20H3Q2 20 2 19V18Q2 17 3 17Z"/>
+</svg>

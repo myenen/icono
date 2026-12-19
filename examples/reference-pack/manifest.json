@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "systemId": "icono-demo",
+  "icons": [
+    {
+      "id": "home",
+      "label": "Home",
+      "family": "home",
+      "concept": "go to start",
+      "keyline": "square",
+      "aliases": [],
+      "tags": [
+        "ui"
+      ],
+      "variants": {
+        "outline": "icons/outline/home.svg"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "family": "search",
+      "concept": "find content",
+      "keyline": "circle",
+      "aliases": [],
+      "tags": [
+        "ui"
+      ],
+      "variants": {
+        "outline": "icons/outline/search.svg"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "folder",
+      "label": "Folder",
+      "family": "folder",
+      "concept": "file container",
+      "keyline": "horizontal",
+      "aliases": [],
+      "tags": [
+        "ui"
+      ],
+      "variants": {
+        "outline": "icons/outline/folder.svg"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "family": "settings",
+      "concept": "adjust preferences",
+      "keyline": "square",
+      "aliases": [],
+      "tags": [
+        "ui"
+      ],
+      "variants": {
+        "outline": "icons/outline/settings.svg"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "family": "user",
+      "concept": "personal profile",
+      "keyline": "vertical",
+      "aliases": [],
+      "tags": [
+        "ui"
+      ],
+      "variants": {
+        "outline": "icons/outline/user.svg"
+      },
+      "status": "draft"
+    }
+  ]
+}

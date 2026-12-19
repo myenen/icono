@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "systemId": "kare",
+  "version": "0.1.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "square",
+    "strokeWidth": 0,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "low",
+    "perspective": "flat",
+    "densityTarget": "medium",
+    "opticalCorrections": true,
+    "cornerRadius": 2
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "currentColor",
+    "secondaryOpacity": 0.32
+  },
+  "styles": [
+    "duotone"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": []
+}

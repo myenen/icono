@@ -1,0 +1,38 @@
+{
+  "style": "duotone",
+  "ids": [
+    "home",
+    "search",
+    "menu",
+    "arrow-left",
+    "arrow-right",
+    "chevron-down",
+    "folder",
+    "folder-open",
+    "folder-plus",
+    "file",
+    "file-plus",
+    "download",
+    "user",
+    "user-plus",
+    "users",
+    "mail",
+    "message",
+    "bell",
+    "settings",
+    "check",
+    "x",
+    "plus",
+    "trash",
+    "shield"
+  ],
+  "passed": 24,
+  "errors": [],
+  "warnings": [],
+  "notChecked": [
+    "visual review",
+    "family similarity",
+    "detail spacing",
+    "grid alignment"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "botanical",
+  "scope": "subject",
+  "motifs": {
+    "blade": "Geniş bir karından tek bir sivri uca daralan yaprak.",
+    "petal": "Yuvarlak taç yaprak ve belirgin merkez.",
+    "canopy": "Geniş tepe ve dar gövde.",
+    "seed": "Dolgun oval çekirdek ve onu saran ikinci yüzey.",
+    "landscape": "Ufuk veya merkez çevresinde kolay seçilen ana kütle.",
+    "fruit": "İnce bir sapa bağlı yuvarlak meyve gövdesi."
+  },
+  "pilot": [
+    "leaf",
+    "sprout",
+    "flower",
+    "pine",
+    "acorn"
+  ]
+}

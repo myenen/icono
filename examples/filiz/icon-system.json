@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "systemId": "filiz",
+  "version": "0.1.0",
+  "canvas": {
+    "viewBox": [
+      0,
+      0,
+      24,
+      24
+    ],
+    "safeArea": 2,
+    "snapStep": 0.25
+  },
+  "design": {
+    "cornerLanguage": "organic",
+    "strokeWidth": 0,
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "detailLevel": "low",
+    "perspective": "flat",
+    "densityTarget": "medium",
+    "opticalCorrections": true
+  },
+  "colors": {
+    "primary": "currentColor",
+    "secondary": "currentColor",
+    "secondaryOpacity": 0.38
+  },
+  "styles": [
+    "duotone"
+  ],
+  "renderSizes": [
+    16,
+    24,
+    32,
+    48
+  ],
+  "exceptions": [],
+  "theme": {
+    "id": "botanical",
+    "scope": "subject",
+    "motifs": {
+      "blade": "Geniş bir karından tek bir sivri uca daralan yaprak.",
+      "petal": "Yuvarlak taç yaprak ve belirgin merkez.",
+      "canopy": "Geniş tepe ve dar gövde.",
+      "seed": "Dolgun oval çekirdek ve onu saran ikinci yüzey.",
+      "landscape": "Ufuk veya merkez çevresinde kolay seçilen ana kütle.",
+      "fruit": "İnce bir sapa bağlı yuvarlak meyve gövdesi."
+    },
+    "pilot": [
+      "leaf",
+      "sprout",
+      "flower",
+      "pine",
+      "acorn"
+    ]
+  }
+}

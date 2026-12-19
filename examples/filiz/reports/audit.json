@@ -1,0 +1,26 @@
+{
+  "style": "duotone",
+  "ids": [
+    "leaf",
+    "sprout",
+    "flower",
+    "tulip",
+    "pine",
+    "tree",
+    "acorn",
+    "mushroom",
+    "cactus",
+    "cherry",
+    "fern",
+    "mountain"
+  ],
+  "passed": 12,
+  "errors": [],
+  "warnings": [],
+  "notChecked": [
+    "visual review",
+    "family similarity",
+    "detail spacing",
+    "grid alignment"
+  ]
+}
