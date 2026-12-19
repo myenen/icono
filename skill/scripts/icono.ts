@@ -305,13 +305,35 @@ function catalog(){
   mkdirSync(root,{recursive:true})
   writeFileSync(local('packs.png'),png)
 }
+// Cap what the agent reads. Full validation and the saved report stay unchanged.
+function compactReport(report:Audit['report']){
+  const {style,passed,errors,warnings,optics}=report
+  const signals=optics.filter(o=>o.findings.length)
+  const limit=(messages:string[])=>messages.slice(0,5).map(m=>m.length>160?m.slice(0,159)+'…':m)
+  return {style,passed,errors:limit(errors),warnings:limit(warnings),
+    optical:signals.slice(0,5).map(o=>[o.id,...new Set(o.findings.map(f=>f.code))]),
+    counts:{errors:errors.length,warnings:warnings.length,flaggedIcons:signals.length},
+    truncated:[errors,warnings,signals].some(list=>list.length>5),visualReview:'pending'}
+}
+
+function compactSheet(rows:Audit['rows']){
+  const cols=Math.min(rows.length,8)
+  const width=cols*36,height=Math.ceil(rows.length/cols)*36
+  let body=''
+  for(const [side,bg,ink] of [[0,'#f0f6ff','#16263a'],[1,'#16263a','#f0f6ff']] as const){
+    body+=`<rect x="${side*width}" width="${width}" height="${height}" fill="${bg}"/>`
+    rows.forEach(({draw},i)=>body+=draw(side*width+i%cols*36+6,Math.floor(i/cols)*36+6,24,ink))
+  }
+  return render(width*2,height,body).asPng()
+}
+
 function run(){
   if(action==='packs')return console.log(json(names.map(name=>profile(name).pack)))
   if(action==='catalog' && target)return catalog()
   if(action==='metaphors' && target)return console.log(json(metaphors(target,process.argv.slice(4).join(' '))))
 
   check(target && ['init','directions','compare','review','audit','preview'].includes(action),
-    'Usage: icono.ts packs | catalog DIR | metaphors CONCEPT [CONTEXT] | init DIR ID --pack NAME [--samples] | init|directions DIR ID [--theme botanical] | compare DIR | review BEFORE AFTER | audit|preview DIR')
+    'Usage: icono.ts packs | catalog DIR | metaphors CONCEPT [CONTEXT] | init DIR ID --pack NAME [--samples] | init|directions DIR ID [--theme botanical] | compare DIR | review BEFORE AFTER | audit|preview DIR [--eco]')
   if(action==='init'||action==='directions'){
     const multi=action==='directions'
     check(id && slug.test(id) && id.length<=(multi?55:64),'Expected lowercase set ID')
@@ -328,13 +350,16 @@ function run(){
     return
   }
   if(action==='compare'||action==='review') return compare(action==='review')
+  const eco=id==='--eco'
+  check(process.argv.length===(eco?5:4),'Expected audit|preview DIR [--eco]')
   const {report,rows}=audit(root)
-  console.log(json(report))
+  console.log(eco?JSON.stringify(compactReport(report)):json(report))
   if(report.errors.length) process.exitCode=1
   else if(action==='preview'){
     for(const dir of ['preview','reports']) mkdirSync(local(dir),{recursive:true})
     writeFileSync(local('preview/contact-sheet.png'),sheet(rows))
     writeFileSync(local('reports/audit.json'),json(report))
+    if(eco) writeFileSync(local('preview/eco.png'),compactSheet(rows))
   }
 }
 try {run()} catch(e:any){console.error(e.message);process.exitCode=2}

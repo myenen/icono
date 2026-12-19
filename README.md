@@ -6,6 +6,10 @@ Icono is an agent skill for designing SVG icon families. It records decisions ab
 
 Your coding agent draws the SVGs. A local TypeScript CLI checks the files and renders them side by side at **16, 24, 32, and 48 px** on light and dark backgrounds. The CLI needs no API key or model server.
 
+## Eco mode
+
+The skill starts with one design direction and revises only affected icons. For a compact response, run `node skill/scripts/icono.ts preview examples/kare --eco` after setup. The CLI checks every icon, saves the full audit and contact sheet, and adds a compact 24 px preview. Use `audit examples/kare --eco` for a read-only check. Omit `--eco` for the original full JSON output. Ask for alternatives or deeper review when needed.
+
 ## Style packs and visual metaphors
 
 ![Twelve Icono packs, each showing home, mail and privacy](docs/packs.png)

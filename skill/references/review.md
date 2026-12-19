@@ -4,11 +4,17 @@ Set `SKILL` to the absolute path of the directory containing `SKILL.md` and `SET
 
 ```sh
 node "$SKILL/scripts/icono.ts" init "$SET" demo
-node "$SKILL/scripts/icono.ts" audit "$SET"
-node "$SKILL/scripts/icono.ts" preview "$SET"
+node "$SKILL/scripts/icono.ts" audit "$SET" --eco
+node "$SKILL/scripts/icono.ts" preview "$SET" --eco
 ```
 
 Use `init` only for a directory that does not yet exist. Replace `demo` with the collection ID. Add SVG files and manifest entries before running the audit. The read-only `audit` command writes JSON to stdout. After successful validation, `preview` updates `preview/contact-sheet.png` and `reports/audit.json`. Exit codes are 0 for success, 1 for validation errors, and 2 for usage or runtime errors. If a command fails, flag any previous preview as stale.
+
+## Eco output
+
+Choose either audit or preview. Preview already runs the audit. The skill uses `--eco` by default. Direct CLI calls without the flag retain their full JSON output. Eco returns counts and at most five entries per issue category. Optical codes are advisory. If truncated, filter the full report locally by ID or rule. For read-only audits or failed previews, pipe the normal audit into a local filter. Never rely on a previous report after failure.
+
+Successful Eco previews also write `preview/eco.png` with 24 px icons in manifest order, left half light and right half dark. Open only that image first. Inspect relevant sizes on the full sheet when needed. Report which sizes you inspected.
 
 ## Supported outline format
 
