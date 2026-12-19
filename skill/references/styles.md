@@ -1,18 +1,18 @@
-# Stil rehberi
+# Style guide
 
-- **Outline** — Dış çizgi ve iç işaretler aynı çizgi dilini paylaşır. Kök üzerinde fill="none", stroke="currentColor" ve DNA'nın width, cap, join değerlerini kullan. Örneğin arama sapını mercek çemberine teğet değil, merkezden çıkan diyagonal doğrultusunda bağla.
-- **Solid** — Dış silueti kapalı şekillerle yeniden çiz. Mercek deliği veya evin kapısı gibi anlamı taşıyan boşlukları ters yönlü alt yol ya da evenodd ile aç. Küçük ölçekte kapanan boşlukları büyüt. Çizgi rengini dolguya taşımak tek başına dönüşüm sağlamaz.
-- **Duotone** — Önce secondary dolguyu DNA'daki secondaryOpacity ile çiz. Üstte primary kontur veya ana biçimi tam opak tut. İkisi de currentColor kullanır. Kesişen yarı saydam yüzeylerin koyulaşmasını kontrol et.
-- **Two-tone** — Ana öğeye primary, anlamlı vurguya secondary renk tokenını uygula. Örneğin dosyada kıvrım ikincil olabilir. Her iki renk eşitlendiğinde de kat ve gövde ayrılmalı. Katman rolleri eşleşiyorsa duotone geometrisini yeniden kullan.
+- **Outline** — Use the same stroke treatment for outer contours and inner marks. Set `fill="none"`, `stroke="currentColor"`, and the DNA's stroke width, cap, and join on the root. For a search icon, align the handle with a diagonal through the center of the lens.
+- **Solid** — Redraw the silhouette with closed shapes. Use reversed subpaths or `evenodd` to cut out meaningful spaces such as a lens opening or doorway. Enlarge gaps that close at small sizes. Changing the stroke to a fill alone leaves the silhouette unfinished.
+- **Duotone** — Draw the secondary fill first using the DNA's `secondaryOpacity`. Keep the primary contour or shape fully opaque above it. Use `currentColor` for both. Check overlapping translucent areas for unwanted darkening.
+- **Two-tone** — Apply the primary color token to the main object and the secondary token to a meaningful accent such as a folded file corner. Keep the fold distinct from the body when the colors match. Reuse duotone geometry when the layer roles align.
 
-Katmanlı stillerde data-role="secondary" ve data-role="primary" kullan. Stilleri aynı ölçekte ve iki zeminde karşılaştır. Yerel yardımcı tek stilli outline ve iki dolgulu path kullanan duotone setlerini destekler.
+For layered styles, use `data-role="secondary"` and `data-role="primary"`. Compare styles at the same size on both backgrounds. The local CLI supports single-style outline sets and duotone sets with two filled paths.
 
-## Dışa aktarım
+## Export
 
-İstenen hedefleri dist altında kimliğe ve stile göre sıralı üret. Kaynakları değiştirme. Sürüm ve bilinen kaynak/lisans bilgilerini ekle. Bilinmeyen hakları varsayma.
+Generate the requested formats under `dist/`, sorted by ID and style. Preserve source files. Include the version and known source and license details. Leave unknown rights unspecified.
 
-- SVG için viewBox ve renk tokenlarını koru.
-- Sprite için symbol kimliklerine set, stil ve ikon öneki ekle. İç kimliklerle referanslarını birlikte güncelle. Çakışma testi yap.
-- React TSX için size, primary, secondary, className, title, aria-label ve SVG özelliklerini destekle. Dekoratif kullanımda aria-hidden, anlamlı kullanımda erişilebilir ad sağla. Derlemeyi test et.
+- **SVG** — Preserve the viewBox and color tokens.
+- **Sprite** — Prefix symbol IDs with the collection, style, and icon identifiers. Update internal IDs and their references together. Test for collisions.
+- **React TSX** — Support `size`, `primary`, `secondary`, `className`, `title`, `aria-label`, and SVG props. Use `aria-hidden` for decorative icons and an accessible name for meaningful ones. Compile the components to verify them.
 
-İki üretimin dosya içeriklerini karşılaştır. Kullanılmayan hedefler veya doğrulanmamış varyantlar için başarı bildirme.
+Compare file contents across two export runs. Report success only for formats and variants you generated and verified.

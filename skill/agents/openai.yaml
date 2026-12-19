@@ -1,4 +1,4 @@
 interface:
   display_name: "Icono"
-  short_description: "Tutarlı SVG ikon aileleri tasarla ve denetle"
-  default_prompt: "$icono ile uygulamam için yuvarlak hatlı beş outline ikon oluştur ve küçük boyutlarda karşılaştır."
+  short_description: "Design and review consistent SVG icon families"
+  default_prompt: "Use $icono to create five rounded outline icons for my app and compare them at small sizes."

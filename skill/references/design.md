@@ -1,8 +1,8 @@
-# Tasarım ve dosya sözleşmesi
+# Design and file conventions
 
-Yeni bir outline projesi için denetim rehberindeki init komutunu kullan veya [örnek DNA](../assets/icon-system.json) dosyasını kopyalayıp systemId ve brief'e ait değerleri ayarla. Mevcut proje farklı bir sözleşme kullanıyorsa onu koru.
+For a new outline project, use the `init` command in the [review guide](review.md) or copy the [sample DNA](../assets/icon-system.json) and adjust `systemId` and the settings to match the brief. Preserve the conventions of existing projects.
 
-Manifest örneği
+## Example manifest
 
 ```json
 {
@@ -18,18 +18,20 @@ Manifest örneği
 }
 ```
 
-Kimlikleri küçük harfli kebab-case tut. Bir varyant için aynı kayda stil yolunu ekle. Farklı bir eylem için yeni kayıt aç, örneğin folder-plus için base=folder ve modifier=plus. Görsel kontrol tamamlanana kadar draft kullan. Stil kapsamını DNA'daki styles listesine göre kontrol et.
+Use lowercase kebab-case IDs. When the project supports multiple styles, add each style path to the same concept record. The bundled CLI validates one style per manifest. Give a different action its own record. For example, `folder-plus` has `base` set to `folder` and `modifier` set to `plus`. Keep the status at `draft` until visual review is complete. Check coverage against the DNA's `styles` list.
 
-## Geometri
+## Geometry
 
-24 birimlik varsayılan tuvalde 2 birim güvenli alan ve 1.75 çizgi için merkez hattını 2.875–21.125 arasında tut. Ana yatay ve dikey çizgileri 0.25 adıma oturt. Kontrol noktalarını zorla yuvarlama. Yatay nesneleri geniş, dikeyleri uzun tut. Daireyi kareye göre biraz büyüterek algılanan ağırlığı karşılaştır. Sapmaları gerekçelendir.
+On the default 24-unit canvas, a 2-unit safe margin and a 1.75-unit stroke place the centerline between 2.875 and 21.125. Snap major horizontal and vertical lines to 0.25-unit increments. Let curve control points fall between increments. Keep horizontal objects wide and vertical objects tall. Compare a slightly enlarged circle with a square to judge their visual weight. Document intentional deviations.
 
-Önce dış konturu, sonra zorunlu iç işareti çiz. 16 px ölçekte kapanan aralıkları genişlet veya ikincil ayrıntıyı çıkar. İki şeklin kesiştiği yerde üst üste binen çizgileri temizle. Optik merkezi tüm setle karşılaştır.
+Draw the silhouette first, then the essential inner mark. At 16 px, widen gaps that close up or remove secondary details. Clean up overlapping strokes at intersections. Compare the optical center with neighboring icons.
 
-## Aile
+## Families
 
-Örneğin folder, folder-open ve folder-plus aynı sekmenin yüksekliğini, eğimini ve gövde yarıçapını paylaşır. Rozet konumunu, yarıçapını ve çizgi boşluğunu aile kaydında sakla. Aynı eylemin işaretini diğer ailelerde de kullan. Rozet altında kalan konturu geometriyle kes. Arka plan rengiyle örtme. Yalnızca anlamı izin veren yön çiftlerini aynala.
+Keep the tab height, slope, and body radius consistent across `folder`, `folder-open`, and `folder-plus`. Record the badge position, radius, and stroke clearance at the family level. Reuse the same action mark across families. Cut away the contour beneath a badge so it works on any background. Mirror directional pairs only when their meaning allows it.
 
-## Profil
+## Infer a profile
 
-Mümkünse 5–10 veya daha fazla yetkili SVG'yi güvenli bir ayrıştırıcıyla incele. Farklı grid ve stilleri ayrı grupla. Grup başına örnek sayısı, viewBox, çizgi genişliği dağılımı, uç, birleşim, yarıçap, dolgu, katman ve görünür kenar paylarını kaydet. Ölçülemeyenleri boş bırak. Metafor, perspektif ve detay yoğunluğu yorumlarına örnek ve güven düzeyi ekle. Sonucu inferred-profile.json olarak sun. Az örnek veya çelişkili ölçü varsa belirsizliği bildir.
+Use a safe parser to inspect five to ten or more authorized SVGs when available. Group different grids and styles separately. For each group, record the sample count, viewBox, stroke width distribution, caps, joins, radii, fills, layers, and visible margins. Leave unmeasurable values blank.
+
+Support observations about metaphors, perspective, and detail density with examples and confidence levels. Save the result as `inferred-profile.json`. Flag uncertainty when samples are scarce or measurements conflict.

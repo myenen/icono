@@ -1,30 +1,31 @@
 ---
 name: icono
-description: Design, extend, convert and review coherent SVG UI icon sets using a shared design DNA and family rules. Use for temalı ikon üretimi, botanical and nature icon collections, özgün SVG ikon seti, ikon ailesi, mevcut sete ikon ekleme, outline, solid, duotone or two-tone variants, and visual icon audits. Skip app launcher artwork, logos and generic illustrations.
+description: Design, extend, convert, and review consistent SVG icon families. Use for UI icon sets, themed collections such as botanical icons, outline, solid, duotone, or two-tone variants, and visual audits of existing icons. Skip app launcher artwork, logos, and general illustrations.
+license: MIT
 ---
 
 # Icono
 
-Kullanıcının dilinde çalış. Kavramı ve geometriyi sen tasarla. Ölçüm ve karşılaştırma için yerel araçları kullan. Harici model veya servis gerekmez.
+Work in the user's language. Design the concepts and geometry yourself. Use the local tools for measurement and comparison. No additional model or service is required.
 
-## Önce bağlamı belirle
+## Understand the collection
 
-- Hedef koleksiyonun kökünü bul. Varsa önce `icon-system.json`, `manifest.json`, ilgili `families/*.json` ve komşu SVG'leri oku. Skill dizinini çıktı hedefi olarak kullanma.
-- Ürün bağlamını, kavramları, hedef boyutları, stilleri ve istenen çıktıyı belirle. Yalnızca sonucu değiştirecek belirsizlikleri sor. Yeni sette varsayımları belirt. Mevcut DNA'yı açık talep olmadan değiştirme.
-- [Tasarım ve dosya sözleşmesini](references/design.md) üretim veya değişiklik öncesi oku. [Denetim rehberini](references/review.md) kontrol ve önizleme için kullan.
+- Locate the collection root. Read any existing `icon-system.json`, `manifest.json`, relevant `families/*.json` files, and neighboring SVGs. Keep output outside the skill directory.
+- Identify the product context, concepts, target sizes, styles, and deliverables. Ask only about ambiguities that would change the result. State assumptions for a new set. Preserve the existing design DNA unless the user requests changes.
+- Read the [design and file conventions](references/design.md) before creating or modifying icons. Use the [review guide](references/review.md) for audits and previews.
 
-## İsteğe göre çalış
+## Choose the workflow
 
-**Temalı üretim** — Bir konu veya görsel çağrışım istenirse [tema rehberini](references/themes.md) oku. Pilotları temadan seç.
+**Themed collection** — If the user specifies a subject or a visual association, read the [theme guide](references/themes.md) and select pilot icons that reflect the theme.
 
-**Yeni koleksiyon** — Yeni bir dizinde DNA ve manifest oluştur. Önce istenen listeden farklı geometrileri temsil eden en fazla beş kavram çiz. Tema ve liste belirtilmemiş genel arayüz işlerinde home, search, folder, settings ve user kullan. Küçük bir talebe fazladan ikon ekleme. İlk plakayı denetle ve göster. Daha büyük etkileşimli işlerde tasarım dilini kullanıcıyla netleştir. Kullanıcı tek seferde teslim istediyse veya iş otomatikse varsayımları kaydedip aileler halinde devam et.
+**New collection** — Create the design DNA and manifest in a new directory. Start with up to five requested concepts that represent different shapes. For a general UI brief without a theme or list, use home, search, folder, settings, and user. Keep smaller requests to the requested scope. Audit and show the first contact sheet. For larger interactive projects, confirm the design direction with the user. For automated or single-pass delivery, record assumptions and proceed by family.
 
-**Genişletme** — İlgili aileden mümkünse 2–5 örnek seç. Mevcut dosyaların özetlerini al, kimlik, takma ad ve metafor çakışmalarını kontrol et. Yeni SVG'leri ve manifest kayıtlarını ekle. Eski ikonların özetlerini karşılaştır. Eski kayıtlarda veya kaynaklarda istemsiz fark varsa teslimden önce kendi değişikliklerini düzelt.
+**Extension** — Choose two to five references from the same family when available. Hash existing files and check for conflicting IDs, aliases, and visual metaphors. Add the new SVGs and manifest entries. Compare the original SVG hashes and inspect existing manifest records. Correct any unintended changes you introduced before delivery.
 
-**Stil dönüşümü** — [Stil rehberinden](references/styles.md) hedef bölümü oku. Aynı kavramın kaynak ve hedef sürümünü yan yana incele. Kaynağı koru. Sadece gerçekten üretilen varyantları kaydet.
+**Style conversion** — Read the target section in the [style guide](references/styles.md). Compare the source and target versions of each concept side by side. Preserve the originals and register only variants you actually produced.
 
-**Referanstan öğrenme** — Kullanımı yetkili örneklerde ölçülen özelliklerle görsel yorumları ayır. [Tasarım rehberindeki](references/design.md) profil yöntemini izle. Profil önerisini onay almadan DNA'ya dönüştürme.
+**Learning from references** — Use authorized examples. Separate measured properties from visual judgments using the [profile method](references/design.md#infer-a-profile). Get approval before adopting an inferred profile as design DNA.
 
-**Denetim veya onarım** — Salt denetimde kaynakları değiştirme. Onarım istenirse güvenli normalizasyonları uygula. Geometri değişikliklerini önizlemede karşılaştır. En çok iki otomatik düzeltme turu yap. Kalan sorunları ikon ve kural bazında bildir.
+**Audit or repair** — Keep source files intact during an audit. For repairs, apply safe normalizations and preview geometry changes side by side. Limit automatic corrections to two rounds. Report remaining issues by icon and rule.
 
-**Teslim** — Yeni veya değişen ikonları set içinde incele. Raporla birlikte kaynak, manifest ve önizleme yollarını ver. Otomatik kontrolleri, görsel incelemeyi ve yapılmayan kontrolleri ayır. Bloklayıcı hata varken yayın paketi üretme. [Dışa aktarım](references/styles.md#dışa-aktarım) yalnızca istendiğinde uygulanır.
+**Delivery** — Review new and modified icons alongside the rest of the collection. Include paths to the sources, manifest, and preview with the report. Distinguish automated checks, visual review, and skipped checks. Resolve blocking errors before packaging a release. [Export](references/styles.md#export) only when requested.

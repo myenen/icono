@@ -42,7 +42,7 @@ To extend a collection, name the source and the constraints you want to preserve
 
 > Read skill/SKILL.md and add a fern and a cactus to garden-icons. Match the existing design rules, preserve the original SVGs, update the manifest, and show the complete set on both backgrounds.
 
-The skill instructions and example labels are primarily in Turkish. You can give the agent a brief in English and request an English response.
+The skill and its guides are in English. Give the agent a brief in your preferred language. The Kare and Filiz examples retain their original Turkish labels.
 
 ## Start a collection manually
 
@@ -73,3 +73,7 @@ Exit codes are `0` for success, `1` for validation errors, and `2` for usage or 
 ```sh
 node --test tests/icono.test.mjs
 ```
+
+## License
+
+Icono is licensed under the [MIT License](LICENSE).

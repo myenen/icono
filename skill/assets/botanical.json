@@ -2,12 +2,12 @@
   "id": "botanical",
   "scope": "subject",
   "motifs": {
-    "blade": "Geniş bir karından tek bir sivri uca daralan yaprak.",
-    "petal": "Yuvarlak taç yaprak ve belirgin merkez.",
-    "canopy": "Geniş tepe ve dar gövde.",
-    "seed": "Dolgun oval çekirdek ve onu saran ikinci yüzey.",
-    "landscape": "Ufuk veya merkez çevresinde kolay seçilen ana kütle.",
-    "fruit": "İnce bir sapa bağlı yuvarlak meyve gövdesi."
+    "blade": "A broad leaf tapering to a single pointed tip.",
+    "petal": "Rounded petals surrounding a distinct center.",
+    "canopy": "A broad crown above a narrow trunk or stem.",
+    "seed": "A plump oval kernel with a second shape enclosing it.",
+    "landscape": "A distinct mass organized around a horizon or central point.",
+    "fruit": "A rounded fruit hanging from a slender stem."
   },
   "pilot": [
     "leaf",

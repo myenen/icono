@@ -1,23 +1,23 @@
-# Temalı koleksiyon üretimi
+# Themed collections
 
-Kullanıcı doğa, deniz, uzay gibi bir tema verdiğinde önce kapsamı belirle. “Yaprak ve çiçek ikonları” konu seçer (subject). “Yaprak biçimli arama ikonu” bir arayüz kavramının biçimini değiştirir (form). Belirsizse ve iki yorum farklı teslimlere yol açıyorsa kısa bir tercih sor. Açık listeyi ve önceki stil seçimlerini koru.
+Determine how the theme affects the request. “Leaf and flower icons” specifies a subject. “A leaf-shaped search icon” changes the form of a familiar UI symbol. Ask a short clarification question if both readings are plausible and would lead to different deliverables. Preserve explicit icon lists and previous style choices.
 
-## Konu seçimi
+## Choose subjects
 
-1. Ürünün gerektirdiği kavramları ailelere ayır. Örneğin botanik için büyüme, çiçekler, ağaçlar, tohumlar ve habitat. Kullanıcının istediği kapsam dışına çıkma. Bir bitki bakım uygulamasında sulama eylemiyle su damlasını ayrı düşün.
-2. Her kavram için belirleyici bir siluet özelliği yaz. Yaprak tek sivri uç ve damar taşır. Filiz ortak sapta ayrılan iki yapraktır. Çiçekte merkez etrafında ayrı taç yapraklar okunur. Aynı şekle farklı adlar verme.
-3. Tema ile çizim stilini ayrı seç. Duotone için gövde ve tamamlayıcı hacmi iki opaklıkta ayır. Outline için aynı ayrımı iç çizgi veya boşlukla kur. Renk çıkarıldığında kavram korunmalı.
-4. Yeni projede tema kurallarını icon-system.json içindeki theme alanına kaydet. [Botanik profili](../assets/botanical.json) bir örnektir. Başka temalarda id, scope, motifs ve pilot alanlarını yeni konuya göre düzenle. Manifestte motif alanına ilgili motif anahtarını, signature alanına ayırt edici özelliği yaz. Pilot listesi adaydır, kullanıcı listesini genişletmez.
-5. Pilotları farklı siluetlerden seç. Etiketsiz, nötr renkli 16 ve 24 px önizlemelerde yakın kavramları eşleştir. Özellikle filiz ve fidan, lale ve çiçek, palamut ve mantar çiftlerinde ayırıcı özelliğin görünmesini kontrol et. Karışıyorsa ana kütleyi değiştir. Detay eklemeyi son seçenek olarak değerlendir.
+1. Group the requested concepts into families. A botanical collection might cover growth, flowers, trees, seeds, and habitats. Stay within the brief. In a plant care app, distinguish the action of watering from a water droplet.
+2. Describe one distinctive silhouette feature per concept. A leaf has a single pointed tip and a vein. A sprout has two leaves on a shared stem. A flower has distinct petals around a center. Give different concepts distinguishable shapes.
+3. Choose the drawing style independently of the theme. In duotone, separate the main and supporting forms with two opacity levels. In outline, use an inner stroke or negative space. Check that the concept survives without color.
+4. For a new project, store the theme rules in the `theme` field of `icon-system.json`. Adapt the [botanical profile](../assets/botanical.json) by changing `id`, `scope`, `motifs`, and `pilot`. In the manifest, set `motif` to the appropriate motif key and `signature` to the distinctive feature. Use the pilot list as suggestions within the requested scope.
+5. Select pilots with varied silhouettes. Compare related concepts in unlabeled, neutral previews at 16 and 24 px. Look closely at sprout and sapling, tulip and flower, or acorn and mushroom. If they are hard to distinguish, revise the main shape before adding detail.
 
-## Biçim seçimi
+## Adapt the form
 
-Arayüz eyleminin alışılmış işaretini koru. Örneğin arama merceğinin dış çeperini yaprak ucu gibi daraltırken sapı ve iç boşluğu koru. Her ikona aynı rozeti yapıştırma. Önceki seti genişletirken mevcut DNA ve tema sözlüğünü kullan. Yeni bir motif gerektiren tasarımda sözlüğü değiştirmeden önce kullanıcıyla netleştir.
+Preserve the familiar sign for each UI action. For example, taper a search lens to a leaf tip while keeping its handle and inner opening. Avoid placing the same decorative badge on every icon. When extending a set, follow its existing DNA and motif vocabulary. Confirm any necessary new motif with the user before changing the vocabulary.
 
-## Hazır başlangıç
+## Start with the botanical profile
 
 ```sh
 node "$SKILL/scripts/icono.ts" init "$SET" filiz --theme botanical
 ```
 
-Bu komut boş bir duotone projesi ve botanik profili oluşturur. SVG'leri agent çizer. Başka stil istendiğinde o stilin sözleşmesini kullan ve profili yeni DNA'ya ayrı ekle. Denetim, beyan edilen motif ve açıklamayı kontrol eder. Görsel uygunluğu plaka üzerinden değerlendir.
+This creates an empty duotone project with a botanical profile. The agent draws the SVGs. If the user requests another style, follow that style's conventions and add the profile separately to the new DNA. The audit checks the declared motif and description. Judge visual suitability on the contact sheet.
