@@ -1,0 +1,1640 @@
+{
+  "style": "duotone",
+  "ids": [
+    "home",
+    "search",
+    "bell",
+    "message",
+    "phone",
+    "user",
+    "map",
+    "pin",
+    "route",
+    "navigation",
+    "clock",
+    "calendar",
+    "truck",
+    "package",
+    "warehouse",
+    "barcode",
+    "weight",
+    "clipboard",
+    "pickup",
+    "transit",
+    "delivered",
+    "delay",
+    "return",
+    "damage"
+  ],
+  "passed": 24,
+  "errors": [],
+  "warnings": [],
+  "optics": [
+    {
+      "id": "home",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.317,
+          "center": [
+            11.996,
+            11.894
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.316,
+          "center": [
+            12,
+            11.898
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.315,
+          "center": [
+            11.997,
+            11.9
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.316,
+          "center": [
+            11.999,
+            11.901
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.001,
+        -0.099
+      ],
+      "relativeWeight": 1.113,
+      "findings": []
+    },
+    {
+      "id": "search",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.347,
+          "center": [
+            10.978,
+            10.955
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.343,
+          "center": [
+            11.036,
+            11.033
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.341,
+          "center": [
+            11.025,
+            11.014
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.341,
+          "center": [
+            11.039,
+            11.036
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.961,
+        -0.964
+      ],
+      "relativeWeight": 1.201,
+      "findings": []
+    },
+    {
+      "id": "bell",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.242,
+          "center": [
+            11.99,
+            13.225
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.243,
+          "center": [
+            11.995,
+            13.345
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.243,
+          "center": [
+            11.996,
+            13.347
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.244,
+          "center": [
+            11.997,
+            13.345
+          ],
+          "holes": 0,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.003,
+        1.345
+      ],
+      "relativeWeight": 0.859,
+      "findings": [
+        {
+          "code": "OPT004",
+          "size": 16,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ]
+    },
+    {
+      "id": "message",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.229,
+          "center": [
+            11.623,
+            10.734
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.231,
+          "center": [
+            11.623,
+            10.707
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.231,
+          "center": [
+            11.623,
+            10.679
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.231,
+          "center": [
+            11.623,
+            10.692
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.377,
+        -1.308
+      ],
+      "relativeWeight": 0.813,
+      "findings": []
+    },
+    {
+      "id": "phone",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.267,
+          "center": [
+            11.764,
+            12.291
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.268,
+          "center": [
+            11.739,
+            12.317
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.267,
+          "center": [
+            11.742,
+            12.324
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.269,
+          "center": [
+            11.745,
+            12.314
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.255,
+        0.314
+      ],
+      "relativeWeight": 0.947,
+      "findings": []
+    },
+    {
+      "id": "user",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.237,
+          "center": [
+            11.991,
+            10.686
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 24,
+          "coverage": 0.24,
+          "center": [
+            11.992,
+            10.585
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.24,
+          "center": [
+            11.998,
+            10.565
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.241,
+          "center": [
+            11.995,
+            10.597
+          ],
+          "holes": 0,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.005,
+        -1.403
+      ],
+      "relativeWeight": 0.849,
+      "findings": []
+    },
+    {
+      "id": "map",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.331,
+          "center": [
+            12.362,
+            11.781
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.33,
+          "center": [
+            12.362,
+            11.771
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.329,
+          "center": [
+            12.361,
+            11.778
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.329,
+          "center": [
+            12.363,
+            11.774
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.363,
+        -0.226
+      ],
+      "relativeWeight": 1.158,
+      "findings": []
+    },
+    {
+      "id": "pin",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.194,
+          "center": [
+            11.993,
+            10.49
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.195,
+          "center": [
+            12.015,
+            10.523
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.196,
+          "center": [
+            11.998,
+            10.525
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.196,
+          "center": [
+            12.008,
+            10.518
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.008,
+        -1.482
+      ],
+      "relativeWeight": 0.69,
+      "findings": []
+    },
+    {
+      "id": "route",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.207,
+          "center": [
+            11.877,
+            12.212
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.208,
+          "center": [
+            11.882,
+            12.233
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.211,
+          "center": [
+            11.91,
+            12.229
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.211,
+          "center": [
+            11.909,
+            12.225
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.091,
+        0.225
+      ],
+      "relativeWeight": 0.743,
+      "findings": []
+    },
+    {
+      "id": "navigation",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.17,
+          "center": [
+            13.776,
+            12.052
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.165,
+          "center": [
+            13.726,
+            12.139
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.167,
+          "center": [
+            13.759,
+            12.051
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.165,
+          "center": [
+            13.738,
+            12.088
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        1.738,
+        0.088
+      ],
+      "relativeWeight": 0.581,
+      "findings": [
+        {
+          "code": "OPT001",
+          "size": 48,
+          "advice": "Check intentional asymmetry before adjusting the visual center."
+        },
+        {
+          "code": "OPT002",
+          "size": 48,
+          "advice": "Compare ink weight with peers of similar shape and function."
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.22,
+          "center": [
+            12.234,
+            11.748
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.221,
+          "center": [
+            12.243,
+            11.769
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.22,
+          "center": [
+            12.246,
+            11.775
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.222,
+          "center": [
+            12.244,
+            11.769
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.244,
+        -0.231
+      ],
+      "relativeWeight": 0.782,
+      "findings": []
+    },
+    {
+      "id": "calendar",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.385,
+          "center": [
+            12.002,
+            10.862
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.372,
+          "center": [
+            12,
+            10.951
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.369,
+          "center": [
+            11.999,
+            10.95
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.373,
+          "center": [
+            11.998,
+            10.948
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.002,
+        -1.052
+      ],
+      "relativeWeight": 1.313,
+      "findings": []
+    },
+    {
+      "id": "truck",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.252,
+          "center": [
+            12.417,
+            13.55
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.249,
+          "center": [
+            12.343,
+            13.612
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.249,
+          "center": [
+            12.337,
+            13.652
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.251,
+          "center": [
+            12.335,
+            13.658
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.335,
+        1.658
+      ],
+      "relativeWeight": 0.884,
+      "findings": [
+        {
+          "code": "OPT001",
+          "size": 48,
+          "advice": "Check intentional asymmetry before adjusting the visual center."
+        }
+      ]
+    },
+    {
+      "id": "package",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.271,
+          "center": [
+            11.717,
+            11.356
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.269,
+          "center": [
+            11.733,
+            11.323
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.267,
+          "center": [
+            11.742,
+            11.303
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.269,
+          "center": [
+            11.734,
+            11.315
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.266,
+        -0.685
+      ],
+      "relativeWeight": 0.947,
+      "findings": []
+    },
+    {
+      "id": "warehouse",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.354,
+          "center": [
+            12.011,
+            12.131
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.353,
+          "center": [
+            11.997,
+            12.17
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.353,
+          "center": [
+            12.007,
+            12.187
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.353,
+          "center": [
+            11.998,
+            12.172
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.002,
+        0.172
+      ],
+      "relativeWeight": 1.243,
+      "findings": []
+    },
+    {
+      "id": "barcode",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.174,
+          "center": [
+            12.009,
+            12.007
+          ],
+          "holes": 0,
+          "islands": 7
+        },
+        {
+          "size": 24,
+          "coverage": 0.172,
+          "center": [
+            12.008,
+            12.007
+          ],
+          "holes": 0,
+          "islands": 3
+        },
+        {
+          "size": 32,
+          "coverage": 0.171,
+          "center": [
+            12.007,
+            12.005
+          ],
+          "holes": 0,
+          "islands": 7
+        },
+        {
+          "size": 48,
+          "coverage": 0.172,
+          "center": [
+            12.008,
+            12.006
+          ],
+          "holes": 0,
+          "islands": 7
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.008,
+        0.006
+      ],
+      "relativeWeight": 0.606,
+      "findings": [
+        {
+          "code": "OPT004",
+          "size": 24,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ]
+    },
+    {
+      "id": "weight",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.396,
+          "center": [
+            12,
+            14.484
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.394,
+          "center": [
+            12,
+            14.516
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.392,
+          "center": [
+            12,
+            14.525
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.394,
+          "center": [
+            12,
+            14.505
+          ],
+          "holes": 1,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0,
+        2.505
+      ],
+      "relativeWeight": 1.387,
+      "findings": [
+        {
+          "code": "OPT001",
+          "size": 48,
+          "advice": "Check intentional asymmetry before adjusting the visual center."
+        }
+      ]
+    },
+    {
+      "id": "clipboard",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.261,
+          "center": [
+            11.912,
+            11.127
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.261,
+          "center": [
+            11.906,
+            11.184
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.26,
+          "center": [
+            11.902,
+            11.203
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.262,
+          "center": [
+            11.905,
+            11.169
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.095,
+        -0.831
+      ],
+      "relativeWeight": 0.923,
+      "findings": []
+    },
+    {
+      "id": "pickup",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.329,
+          "center": [
+            12,
+            12.365
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.327,
+          "center": [
+            12.013,
+            12.429
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.325,
+          "center": [
+            12,
+            12.47
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.327,
+          "center": [
+            12.006,
+            12.43
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.006,
+        0.43
+      ],
+      "relativeWeight": 1.151,
+      "findings": []
+    },
+    {
+      "id": "transit",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.346,
+          "center": [
+            12.248,
+            11.99
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.342,
+          "center": [
+            12.283,
+            12.001
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.339,
+          "center": [
+            12.274,
+            11.995
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.342,
+          "center": [
+            12.272,
+            12
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.272,
+        0
+      ],
+      "relativeWeight": 1.204,
+      "findings": []
+    },
+    {
+      "id": "delivered",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.305,
+          "center": [
+            12,
+            12.144
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.299,
+          "center": [
+            12.029,
+            12.154
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.297,
+          "center": [
+            12,
+            12.145
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.299,
+          "center": [
+            12.015,
+            12.153
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.015,
+        0.153
+      ],
+      "relativeWeight": 1.053,
+      "findings": []
+    },
+    {
+      "id": "delay",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.377,
+          "center": [
+            12,
+            12.1
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.369,
+          "center": [
+            12.019,
+            12.114
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.364,
+          "center": [
+            12,
+            12.125
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.369,
+          "center": [
+            12.009,
+            12.115
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.009,
+        0.115
+      ],
+      "relativeWeight": 1.299,
+      "findings": []
+    },
+    {
+      "id": "return",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.345,
+          "center": [
+            12.091,
+            12.102
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.344,
+          "center": [
+            12.098,
+            12.106
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.342,
+          "center": [
+            12.098,
+            12.097
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.344,
+          "center": [
+            12.098,
+            12.103
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.098,
+        0.103
+      ],
+      "relativeWeight": 1.211,
+      "findings": []
+    },
+    {
+      "id": "damage",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.397,
+          "center": [
+            11.998,
+            12.137
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.397,
+          "center": [
+            11.989,
+            12.172
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.397,
+          "center": [
+            11.994,
+            12.189
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.397,
+          "center": [
+            11.991,
+            12.17
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.009,
+        0.17
+      ],
+      "relativeWeight": 1.398,
+      "findings": []
+    }
+  ],
+  "signatures": [
+    {
+      "id": "home",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 15,
+        "diagonals": 6,
+        "curves": 7,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 3
+      },
+      "issues": []
+    },
+    {
+      "id": "search",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 15,
+        "diagonals": 3,
+        "curves": 13,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 3
+      },
+      "issues": []
+    },
+    {
+      "id": "bell",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 13,
+        "diagonals": 0,
+        "curves": 12,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 4
+      },
+      "issues": []
+    },
+    {
+      "id": "message",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 14,
+        "diagonals": 1,
+        "curves": 12,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 3
+      },
+      "issues": []
+    },
+    {
+      "id": "phone",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 6,
+        "diagonals": 4,
+        "curves": 6,
+        "cubics": 0,
+        "arcs": 2,
+        "subpaths": 2
+      },
+      "issues": []
+    },
+    {
+      "id": "user",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 8,
+        "diagonals": 0,
+        "curves": 8,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 2
+      },
+      "issues": []
+    },
+    {
+      "id": "map",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 12,
+        "diagonals": 8,
+        "curves": 2,
+        "cubics": 0,
+        "arcs": 2,
+        "subpaths": 3
+      },
+      "issues": []
+    },
+    {
+      "id": "pin",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 2,
+        "diagonals": 2,
+        "curves": 5,
+        "cubics": 1,
+        "arcs": 2,
+        "subpaths": 2
+      },
+      "issues": []
+    },
+    {
+      "id": "route",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 8,
+        "diagonals": 0,
+        "curves": 9,
+        "cubics": 3,
+        "arcs": 4,
+        "subpaths": 3
+      },
+      "issues": []
+    },
+    {
+      "id": "navigation",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 7,
+        "diagonals": 7,
+        "curves": 1,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 2
+      },
+      "issues": []
+    },
+    {
+      "id": "clock",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 6,
+        "diagonals": 3,
+        "curves": 2,
+        "cubics": 0,
+        "arcs": 2,
+        "subpaths": 2
+      },
+      "issues": []
+    },
+    {
+      "id": "calendar",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 24,
+        "diagonals": 0,
+        "curves": 14,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 4
+      },
+      "issues": []
+    },
+    {
+      "id": "truck",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 18,
+        "diagonals": 3,
+        "curves": 8,
+        "cubics": 0,
+        "arcs": 4,
+        "subpaths": 6
+      },
+      "issues": []
+    },
+    {
+      "id": "package",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 13,
+        "diagonals": 2,
+        "curves": 8,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 3
+      },
+      "issues": []
+    },
+    {
+      "id": "warehouse",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 19,
+        "diagonals": 6,
+        "curves": 4,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 4
+      },
+      "issues": []
+    },
+    {
+      "id": "barcode",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 36,
+        "diagonals": 0,
+        "curves": 1,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 7
+      },
+      "issues": []
+    },
+    {
+      "id": "weight",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 4,
+        "diagonals": 2,
+        "curves": 6,
+        "cubics": 0,
+        "arcs": 4,
+        "subpaths": 3
+      },
+      "issues": []
+    },
+    {
+      "id": "clipboard",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 16,
+        "diagonals": 0,
+        "curves": 16,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 4
+      },
+      "issues": []
+    },
+    {
+      "id": "pickup",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 19,
+        "diagonals": 2,
+        "curves": 4,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 3
+      },
+      "issues": []
+    },
+    {
+      "id": "transit",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 16,
+        "diagonals": 8,
+        "curves": 4,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 3
+      },
+      "issues": []
+    },
+    {
+      "id": "delivered",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 10,
+        "diagonals": 6,
+        "curves": 4,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 2
+      },
+      "issues": []
+    },
+    {
+      "id": "delay",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 17,
+        "diagonals": 6,
+        "curves": 4,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 3
+      },
+      "issues": []
+    },
+    {
+      "id": "return",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 13,
+        "diagonals": 2,
+        "curves": 6,
+        "cubics": 2,
+        "arcs": 0,
+        "subpaths": 2
+      },
+      "issues": []
+    },
+    {
+      "id": "damage",
+      "signature": "Use short quadratic corners against long straight edges.",
+      "stats": {
+        "lines": 23,
+        "diagonals": 14,
+        "curves": 4,
+        "cubics": 0,
+        "arcs": 0,
+        "subpaths": 4
+      },
+      "issues": []
+    }
+  ],
+  "notChecked": [
+    "signature appearance",
+    "metaphor clarity",
+    "visual review",
+    "family similarity",
+    "open gaps",
+    "curve joins across subpaths and arcs",
+    "grid alignment"
+  ]
+}

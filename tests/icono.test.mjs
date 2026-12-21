@@ -247,3 +247,84 @@ test('Eco keeps the full audit, limits output and preserves failures',t=>{
   assert.equal(JSON.parse(failed.stdout).errors.length,5)
   assert.deepEqual(readFileSync(join(dir,'reports/audit.json')),before)
 })
+
+test('transport plans distinguish roles and route unknown briefs to the agent',()=>{
+  const plan=(brief,...args)=>JSON.parse(run('plan',brief,...args).stdout)
+  const freight=plan('Taşımacılıkla ilgili uygulama yapacağım')
+  assert.equal(freight.assumedFreight,true)
+  assert.equal(freight.count,24)
+  const passengers=plan('YOLCU TAŞIMACILIĞI')
+  assert.equal(passengers.count,18)
+  const ids=passengers.groups.flatMap(g=>g.icons)
+  assert.ok(ids.includes('seat') && !ids.includes('warehouse'))
+  assert.equal(plan('Freight and passenger app','--type','passenger').count,18)
+  assert.equal(plan('Kargo şoförü, imza').count,28)
+  assert.ok(plan('A reading app').next)
+})
+test('app builds unique SVGs, gallery and audit, preserving existing output',t=>{
+  const dir=fixture(t)
+  assert.equal(run('app',dir,'Reading app').status,2)
+  const brief='Passenger and freight fleet with proof of delivery'
+  const result=run('app',dir,brief)
+  assert.equal(result.status,0,result.stdout+result.stderr)
+  const read=file=>readFileSync(join(dir,file),'utf8')
+  const manifest=JSON.parse(read('manifest.json'))
+  const report=JSON.parse(read('reports/audit.json'))
+  assert.equal(report.passed,34)
+  assert.deepEqual(report.warnings,[])
+  assert.equal(new Set(manifest.icons.map(i=>read(i.variants.duotone))).size,34)
+  const html=read('preview/index.html')
+  for(const icon of manifest.icons)assert.ok(html.includes('href="../'+icon.variants.duotone+'"'))
+  assert.ok(!html.includes(brief))
+  assert.equal(run('app',dir,'Kargo').status,2)
+  assert.deepEqual(JSON.parse(read('manifest.json')),manifest)
+})
+
+test('style flags and Turkish requests generate matching monochrome outline sets',t=>{
+  const a=fixture(t),b=fixture(t)
+  assert.equal(run('app',a,'transportation','--style','outline','--stroke','1.5','--color','mono').status,0)
+  assert.equal(run('app',b,'Tek renk ince çizgili taşımacılık ikonları').status,0)
+  const m=JSON.parse(readFileSync(join(a,'manifest.json')))
+  assert.equal(m.icons.length,24)
+  for(const icon of m.icons){
+    const path=icon.variants.outline
+    const svg=readFileSync(join(a,path),'utf8')
+    assert.equal(svg,readFileSync(join(b,path),'utf8'))
+    assert.match(svg,/fill="none" stroke="currentColor" stroke-width="1.5"/)
+    assert.doesNotMatch(svg,/opacity/)
+  }
+  const output=fixture(t)
+  const file='icons/outline/home.svg'
+  const old=readFileSync(join(a,file),'utf8')
+  assert.equal(run('restyle',a,output,'--weight','regular','--corners','sharp','--color','#1357DA').status,0)
+  assert.equal(readFileSync(join(a,file),'utf8'),old)
+  assert.match(readFileSync(join(output,file),'utf8'),/stroke="#1357DA" stroke-width="1.75" stroke-linecap="butt" stroke-linejoin="miter"/)
+  assert.equal(run('restyle',a,a,'--stroke','2').status,2)
+})
+
+test('all transport variants support solid, sharp outline and opacity controls',t=>{
+  for(const flags of [['--style','solid'],['--weight','heavy','--corners','sharp'],['--style','duotone','--opacity','0.45']]){
+    const dir=fixture(t)
+    const result=run('app',dir,'passenger freight fleet signature',...flags)
+    assert.equal(result.status,0,result.stderr)
+    const report=JSON.parse(readFileSync(join(dir,'reports/audit.json')))
+    assert.equal(report.passed,34)
+    assert.deepEqual(report.warnings,[])
+    if(report.style==='duotone')assert.match(readFileSync(join(dir,'icons/duotone/home.svg'),'utf8'),/opacity="0.45"/)
+    if(report.style==='solid'){
+      const file=join(dir,'icons/solid/home.svg')
+      writeFileSync(file,readFileSync(file,'utf8').replace('Z"','"'))
+      assert.equal(run('audit',dir).status,1)
+    }
+  }
+})
+
+test('invalid style commands fail before writing and count prioritizes transport',t=>{
+  const dir=fixture(t)
+  for(const flags of [['--stroke','0'],['--color','url(bad)'],['--stroke','2','--weight','light'],['--style','solid','--opacity','0.2'],['--count','35'],['--bad','1']])
+    assert.equal(run('app',dir,'transportation',...flags).status,2)
+  assert.equal(run('app',dir,'transportation','--count','3','--style','outline').status,0)
+  const plan=JSON.parse(readFileSync(join(dir,'app-plan.json')))
+  assert.equal(plan.count,3)
+  assert.ok(plan.groups[0].icons.includes('truck'))
+})

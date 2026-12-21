@@ -6,10 +6,13 @@ import {Resvg} from '@resvg/resvg-js'
 import {measure,analyze,tangentBreaks} from './optics.ts'
 import {fileURLToPath} from 'node:url'
 import {names,packRoot,profile,geometry,metaphors} from './packs.ts'
+import {appGallery} from './gallery.ts'
+import {parseOptions,applyStyle,wrap,type Options} from './style.ts'
+import {transport} from './apps.ts'
 import Ajv from 'ajv'
 
 const [, , action, target, id] = process.argv
-const root = resolve(target || '.')
+const root = resolve((action==='restyle'?id:target) || '.')
 const asset = (file:string) => JSON.parse(readFileSync(new URL('../assets/'+file, import.meta.url),'utf8'))
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 function check(ok:unknown, message:string) {
@@ -32,9 +35,14 @@ function read(base:string,path:string, limit=1048576) {
   check(lstatSync(file).size<=limit,'SVG004 size limit')
   return readFileSync(file,'utf8')
 }
-function inspect(xml:string, dna:any) {
+function inspect(xml:string, dna:any, measureOverflow=false) {
   check(!/[&]|<[@!?]/.test(xml),'SVG001 forbidden XML')
-  const duo=dna.styles[0]==='duotone'
+  const solid=dna.styles[0]==='solid'
+  const filled=solid||dna.styles[0]==='duotone'
+  const duo=filled&&!solid
+  const {strokeLinecap:cap,strokeLinejoin:joinStyle}=dna.design
+  const colorToken=dna.colors.primary
+  if(duo)check(colorToken===dna.colors.secondary,'STY002 mismatched color tokens')
   const parser=new SaxesParser()
   let depth=0, count=0
   const paths:string[]=[]
@@ -49,21 +57,23 @@ function inspect(xml:string, dna:any) {
     const allowed=(keys:string)=>check(Object.keys(a).every(k=>keys.split(' ').includes(k)),'SVG004 unexpected attribute')
     if(++depth===1){
       check(name==='svg' && a.xmlns==='http://www.w3.org/2000/svg','SVG001 expected SVG')
-      if(duo){
+      if(filled){
         allowed('xmlns viewBox fill fill-rule')
         check(a.viewBox==='0 0 24 24','SVG002 expected 0 0 24 24')
-        check(a.fill==='currentColor' && a['fill-rule']==='evenodd','STY001 expected currentColor/evenodd')
+        check(a.fill===colorToken && a['fill-rule']==='evenodd','STY001 expected currentColor/evenodd')
         return
       }
       allowed('xmlns viewBox fill stroke stroke-width stroke-linecap stroke-linejoin')
       check(a.viewBox==='0 0 24 24','SVG002 expected 0 0 24 24')
-      check(a.fill==='none' && a.stroke==='currentColor','STY001 expected none/currentColor')
-      check(number(a['stroke-width'])===dna.design.strokeWidth && a['stroke-linecap']==='round' && a['stroke-linejoin']==='round','GEO003 stroke mismatch')
+      check(a.fill==='none' && a.stroke===colorToken,'STY001 expected none/currentColor')
+      check(number(a['stroke-width'])===dna.design.strokeWidth && a['stroke-linecap']===cap && a['stroke-linejoin']===joinStyle,'GEO003 stroke mismatch')
       return
     }
     check(depth===2 && ++count<=64,'SVG004 nesting or element limit')
+    if(solid)check(name==='path' && count===1,'STY001 expected one solid path')
     if(duo) check(name==='path' && count<=2,'STY001 expected two paths')
     if(name==='path'){
+      if(solid)check(/[zZ]\s*$/.test(a.d),'STY001 open solid shape')
       if(duo){
         allowed(count===1?'d data-role opacity':'d data-role')
         check(a['data-role']===(count===1?'secondary':'primary'),'STY001 wrong layer order')
@@ -96,6 +106,14 @@ function inspect(xml:string, dna:any) {
   for(const path of paths){
     const data=new SVGPathData(path).toAbs()
     check(data.commands.length<=256 && data.commands.every(c=>Object.values(c).every(v=>typeof v!=='number'||Math.abs(v)<=2048)),'SVG003 path limits')
+    if(solid){
+      let open=false
+      for(const c of data.commands){
+        if(c.type===SVGPathData.MOVE_TO){check(!open,'STY001 open solid subpath');open=true}
+        else if(c.type===SVGPathData.CLOSE_PATH)open=false
+        else check(open,'STY001 expected a closed contour')
+      }
+    }
     joins.push(...tangentBreaks(data.normalizeST().commands))
     const b=data.getBounds()
     margin=Math.min(margin,b.minX,b.minY,24-b.maxX,24-b.maxY)
@@ -103,13 +121,23 @@ function inspect(xml:string, dna:any) {
   margin-=dna.design.strokeWidth/2
   check(Number.isFinite(margin) && margin>=-1e-8,'GEO001 stroke outside canvas or invalid bounds')
   const body=xml.slice(xml.indexOf('>')+1,xml.lastIndexOf('</svg'))
-  const draw=(x:number,y:number,size:number,color:string)=>duo ? `<g transform="translate(${x} ${y}) scale(${size/24})" fill="${color}" fill-rule="evenodd">${body}</g>` : `<g transform="translate(${x} ${y}) scale(${size/24})" stroke="${color}" stroke-width="${dna.design.strokeWidth}" fill="none" stroke-linecap="round" stroke-linejoin="round">${body}</g>`
+  const draw=(x:number,y:number,size:number,color:string)=>filled ? `<g transform="translate(${x} ${y}) scale(${size/24})" fill="${color}" fill-rule="evenodd">${body}</g>` : `<g transform="translate(${x} ${y}) scale(${size/24})" stroke="${color}" stroke-width="${dna.design.strokeWidth}" fill="none" stroke-linecap="${cap}" stroke-linejoin="${joinStyle}">${body}</g>`
+  if(!filled && joinStyle==='miter'){
+    // Check pointed joins on a padded canvas so clipped tips remain visible.
+    const {pixels}=render(384,384,draw(48,48,288,'black'))
+    for(let i=3;i<pixels.length;i+=4){
+      if(pixels[i]<8)continue
+      const x=(i>>2)%384,y=Math.floor(i/1536)
+      margin=Math.min(margin,(Math.min(x,y,383-x,383-y)-48)/12)
+    }
+    check(measureOverflow || margin>=0,'GEO001 pointed join outside canvas')
+  }
   const threshold=duo?Math.min(0.5,dna.colors.secondaryOpacity/2):0.5
   const samples=[16,24,32,48].map(size=>{
     const pixels=render(size,size,draw(0,0,size,'black')).pixels
     return measure(pixels,size,threshold)
   })
-  return {margin,draw,samples,joins,grammar:shape?.test(dna.pack.limits),geometry:body.replace(/\s+/g,' ').replace(/ opacity="[^"]*"/g,'').trim()}
+  return {margin,draw,body,samples,joins,grammar:shape?.test(dna.pack.limits),geometry:body.replace(/\s+/g,' ').replace(/ opacity="[^"]*"/g,'').trim()}
 }
 function render(w:number,h:number,body:string){
   return new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`,{font:{loadSystemFonts:false}}).render()
@@ -131,7 +159,7 @@ function sheet(rows:ReturnType<typeof inspect>[]){
 }
 const profiles=asset('directions.json')
 const directions=Object.keys(profiles)
-function create(base:string,name:string,botanical:boolean,direction?:string){
+function create(base:string,name:string,botanical:boolean,direction?:string,options:Options={}){
   const dna=asset('icon-system.json')
   dna.systemId=name
   if(botanical){
@@ -146,6 +174,7 @@ function create(base:string,name:string,botanical:boolean,direction?:string){
     Object.assign(dna.design,design)
     Object.assign(dna.colors,{secondary:'currentColor',secondaryOpacity})
   }
+  if(!direction)applyStyle(dna,options)
   mkdirSync(base)
   mkdirSync(local('icons/'+dna.styles[0],base),{recursive:true})
   for(const [file,value] of Object.entries({'icon-system.json':dna,'manifest.json':{schemaVersion:1,systemId:name,icons:[]}}))
@@ -268,19 +297,24 @@ function compare(review:boolean){
   writeFileSync(local('reports/'+name+'.json',base),json(result))
   console.log(json({labels,ids,changes:result.changes}))
 }
-function startPack(name:string,samples:boolean){
+function startPack(name:string,samples:boolean,options:Options){
   const source=fileURLToPath(packRoot(name))
-  const dna=profile(name)
+  const dna=applyStyle(profile(name),options)
   dna.systemId=id
   const manifest=samples?JSON.parse(read(source,'manifest.json')):{schemaVersion:1,icons:[]}
   manifest.systemId=id
   if(samples)check(!audit(source).report.errors.length,'Invalid reference pack')
-  mkdirSync(root)
-  mkdirSync(local('icons/'+dna.styles[0]),{recursive:true})
+  const files=new Map<string,string>()
   for(const icon of manifest.icons){
     const file=icon.variants[dna.styles[0]]
-    writeFileSync(local(file),read(source,file),{flag:'wx'})
+    const body=inspect(read(source,file),profile(name)).body
+    const svg=wrap(dna,body.replace(/opacity="[^"]+"/,'opacity="'+dna.colors.secondaryOpacity+'"'))
+    inspect(svg,dna)
+    files.set(file,svg)
   }
+  mkdirSync(root)
+  mkdirSync(local('icons/'+dna.styles[0]),{recursive:true})
+  for(const [file,svg] of files)writeFileSync(local(file),svg,{flag:'wx'})
   writeFileSync(local('icon-system.json'),json(dna),{flag:'wx'})
   writeFileSync(local('manifest.json'),json(manifest),{flag:'wx'})
 }
@@ -327,35 +361,107 @@ function compactSheet(rows:Audit['rows']){
   return render(width*2,height,body).asPng()
 }
 
+// Scale only built-in outline templates. Custom artwork is never reshaped.
+function fitTemplate(svg:string,dna:any){
+  if(dna.styles[0]!=='outline'){inspect(svg,dna);return svg}
+  const path=svg.match(/<path d="([^"]+)"\/>/)?.[1]
+  let current=svg
+  for(let i=0;i<5;i++){
+    const {margin}=inspect(current,dna,true)
+    if(margin>=dna.canvas.safeArea-1e-8 || !path)break
+    const scale=1-(i+1)*0.07
+    const next=new SVGPathData(path).toAbs().translate(-12,-12).scale(scale,scale).translate(12,12).round(1000).encode()
+    current=svg.replace(path,next)
+  }
+  inspect(current,dna)
+  return current
+}
+
+function restyle(){
+  check(target && id && process.argv.length>5,'Usage: restyle SOURCE NEW_DIR [style flags]')
+  const src=resolve(target),opts=parseOptions(process.argv.slice(5),'restyle')
+  const {rows,report}=audit(src)
+  check(!report.errors.length,'Source failed validation: '+report.errors.slice(0,3).join(', '))
+  const dna=JSON.parse(read(src,'icon-system.json'))
+  const manifest=JSON.parse(read(src,'manifest.json'))
+  const desired=opts.style??(opts.stroke||opts.weight||opts.corners?'outline':report.style)
+  check(desired===report.style,'For a different style, use app with the target style or redraw the collection with the agent.')
+  applyStyle(dna,{...opts,style:desired})
+  const files=new Map<string,string>()
+  for(const [index,icon] of manifest.icons.entries()){
+    const file=icon.variants[desired]
+    let body=rows[index].body
+    if(opts.opacity)body=body.replace(/\bopacity\s*=\s*["'][^"']*["']/,'opacity="'+dna.colors.secondaryOpacity+'"')
+    const svg=wrap(dna,body)
+    inspect(svg,dna)
+    files.set(file,svg)
+    icon.status='draft'
+  }
+  mkdirSync(root)
+  mkdirSync(local('icons/'+desired),{recursive:true})
+  for(const [file,svg] of files)writeFileSync(local(file),svg,{flag:'wx'})
+  for(const [file,data] of Object.entries({'icon-system':dna,manifest}))
+    writeFileSync(local(file+'.json'),json(data),{flag:'wx'})
+  output(true,true)
+}
+
+function app(){
+  const planOnly=action==='plan'
+  const brief=planOnly?target:id
+  const options=process.argv.slice(planOnly?4:5)
+  check(brief?.trim(),'Usage: plan BRIEF | app NEW_DIR BRIEF [style flags]')
+  const project=transport(brief,parseOptions(options,'app'))
+  if(!project){
+    console.log(json({next:'Use the agent workflow in references/apps.md for this domain.'}))
+    if(!planOnly)process.exitCode=2
+    return
+  }
+  const {plan,dna,manifest,files}=project
+  if(planOnly)return console.log(json(plan))
+  for(const [file,svg] of files)files.set(file,fitTemplate(svg,dna))
+  mkdirSync(root)
+  mkdirSync(local('icons/'+dna.styles[0]),{recursive:true})
+  for(const [file,svg] of files)writeFileSync(local(file),svg,{flag:'wx'})
+  for(const [file,data] of Object.entries({'icon-system':dna,manifest,'app-plan':plan}))
+    writeFileSync(local(file+'.json'),json(data),{flag:'wx'})
+  console.log(json({type:plan.type,assumedFreight:plan.assumedFreight,count:plan.count}))
+  output(true,true)
+  if(!process.exitCode)writeFileSync(local('preview/index.html'),appGallery(manifest.icons,files),{flag:'wx'})
+}
+
 function run(){
+  if(action==='restyle')return restyle()
+  if(action==='plan'||action==='app')return app()
   if(action==='packs')return console.log(json(names.map(name=>profile(name).pack)))
   if(action==='catalog' && target)return catalog()
   if(action==='metaphors' && target)return console.log(json(metaphors(target,process.argv.slice(4).join(' '))))
 
   check(target && ['init','directions','compare','review','audit','preview'].includes(action),
-    'Usage: icono.ts packs | catalog DIR | metaphors CONCEPT [CONTEXT] | init DIR ID --pack NAME [--samples] | init|directions DIR ID [--theme botanical] | compare DIR | review BEFORE AFTER | audit|preview DIR [--eco]')
+    'Usage: icono.ts restyle SOURCE NEW_DIR [style flags] | plan BRIEF | app NEW_DIR BRIEF | packs | catalog DIR | metaphors CONCEPT [CONTEXT] | init DIR ID --pack NAME [--samples] | init|directions DIR ID [--theme botanical] | compare DIR | review BEFORE AFTER | audit|preview DIR [--eco]')
   if(action==='init'||action==='directions'){
     const multi=action==='directions'
     check(id && slug.test(id) && id.length<=(multi?55:64),'Expected lowercase set ID')
     const args=process.argv.slice(5)
-    if(!multi && args[0]==='--pack'){
-      check(args.length===2 || (args.length===3 && args[2]==='--samples'),'Expected --pack NAME [--samples]')
-      return startPack(args[1],args.length===3)
+    if(!multi){
+      const opts=parseOptions(args,'init')
+      if(opts.pack)return startPack(opts.pack,!!opts.samples,opts)
+      return create(root,id,!!opts.theme,undefined,opts)
     }
     check(!args.length || (args.length===2 && args[0]==='--theme' && args[1]==='botanical'),'Expected --theme botanical')
-    if(multi){
-      mkdirSync(root)
-      for(const name of directions) create(local(name),id+'-'+name,!!args.length,name)
-    } else create(root,id,!!args.length)
+    mkdirSync(root)
+    for(const name of directions) create(local(name),id+'-'+name,!!args.length,name)
     return
   }
   if(action==='compare'||action==='review') return compare(action==='review')
   const eco=id==='--eco'
   check(process.argv.length===(eco?5:4),'Expected audit|preview DIR [--eco]')
+  output(eco,action==='preview')
+}
+function output(eco:boolean,preview:boolean){
   const {report,rows}=audit(root)
   console.log(eco?JSON.stringify(compactReport(report)):json(report))
   if(report.errors.length) process.exitCode=1
-  else if(action==='preview'){
+  else if(preview){
     for(const dir of ['preview','reports']) mkdirSync(local(dir),{recursive:true})
     writeFileSync(local('preview/contact-sheet.png'),sheet(rows))
     writeFileSync(local('reports/audit.json'),json(report))

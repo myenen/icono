@@ -5,7 +5,7 @@
 - **Duotone** — Draw the secondary fill first using the DNA's `secondaryOpacity`. Keep the primary contour or shape fully opaque above it. Use `currentColor` for both. Check overlapping translucent areas for unwanted darkening.
 - **Two-tone** — Apply the primary color token to the main object and the secondary token to a meaningful accent such as a folded file corner. Keep the fold distinct from the body when the colors match. Reuse duotone geometry when the layer roles align.
 
-For layered styles, use `data-role="secondary"` and `data-role="primary"`. Compare styles at the same size on both backgrounds. The local CLI supports single-style outline sets and duotone sets with two filled paths.
+For layered styles, use `data-role="secondary"` and `data-role="primary"`. Compare styles at the same size on both backgrounds. The local CLI supports single-style outline sets, solid sets with one compound path, and duotone sets with two filled paths.
 
 ## Export
 

@@ -18,7 +18,7 @@ Successful Eco previews also write `preview/eco.png` with 24 px icons in manifes
 
 ## Supported outline format
 
-Use uniform strokes with round caps and joins as defined in the [sample DNA](../assets/icon-system.json). Child elements must inherit their style from the root.
+Use uniform strokes with caps and joins matching the DNA. The default uses round caps and joins as defined in the [sample DNA](../assets/icon-system.json). Child elements must inherit their style from the root.
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -34,6 +34,10 @@ Use only `path`, `circle`, and `rect`. Rectangles accept `x`, `y`, `width`, `hei
 Open the contact sheet at actual pixel size. Rows follow manifest order. The left side uses a light background and the right side a dark one. Each side shows 16, 24, 32, and 48 px renders plus a magnified 24-unit grid.
 
 Look for symbols that lose meaning at small sizes, gaps that close, inconsistent visual weight, misplaced badges, and concepts that look too similar. Record the icon ID, size, observation, and proposed fix for each issue. Compare again at the same size after corrections. Save visual findings separately from the automated report.
+
+## Solid
+
+Use one path with closed contours, inherited fill and evenodd on the root. Set strokeWidth to zero. A fill or stroke color may be currentColor or a six-digit hex value matching the DNA. See [style commands](commands.md).
 
 ## Duotone
 

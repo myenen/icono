@@ -47,10 +47,16 @@
       "type": "object",
       "properties": {
         "strokeLinecap": {
-          "const": "round"
+          "enum": [
+            "round",
+            "butt"
+          ]
         },
         "strokeLinejoin": {
-          "const": "round"
+          "enum": [
+            "round",
+            "miter"
+          ]
         },
         "strokeWidth": {
           "type": "number",
@@ -68,7 +74,8 @@
       "type": "object",
       "properties": {
         "primary": {
-          "const": "currentColor"
+          "type": "string",
+          "pattern": "^(currentColor|#[0-9A-Fa-f]{6})$"
         }
       },
       "required": [
@@ -82,6 +89,9 @@
         ],
         [
           "duotone"
+        ],
+        [
+          "solid"
         ]
       ]
     },
@@ -261,7 +271,8 @@
         ],
         "properties": {
           "secondary": {
-            "const": "currentColor"
+            "type": "string",
+            "pattern": "^(currentColor|#[0-9A-Fa-f]{6})$"
           },
           "secondaryOpacity": {
             "type": "number",
@@ -273,13 +284,36 @@
     }
   },
   "else": {
-    "properties": {
-      "design": {
-        "type": "object",
-        "properties": {
-          "strokeWidth": {
-            "type": "number",
-            "exclusiveMinimum": 0
+    "if": {
+      "properties": {
+        "styles": {
+          "const": [
+            "solid"
+          ]
+        }
+      }
+    },
+    "then": {
+      "properties": {
+        "design": {
+          "type": "object",
+          "properties": {
+            "strokeWidth": {
+              "const": 0
+            }
+          }
+        }
+      }
+    },
+    "else": {
+      "properties": {
+        "design": {
+          "type": "object",
+          "properties": {
+            "strokeWidth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
           }
         }
       }

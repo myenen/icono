@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "systemId": "transport-freight-outline",
+  "icons": [
+    {
+      "id": "home",
+      "label": "Home",
+      "translations": {
+        "tr": "Ana sayfa"
+      },
+      "family": "home",
+      "concept": "Open the dashboard",
+      "keyline": "square",
+      "tags": [
+        "navigation"
+      ],
+      "variants": {
+        "outline": "icons/outline/home.svg"
+      },
+      "metaphor": {
+        "symbol": "home",
+        "reason": "Open the dashboard"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "translations": {
+        "tr": "Ara"
+      },
+      "family": "search",
+      "concept": "Find a record",
+      "keyline": "square",
+      "tags": [
+        "navigation"
+      ],
+      "variants": {
+        "outline": "icons/outline/search.svg"
+      },
+      "metaphor": {
+        "symbol": "search",
+        "reason": "Find a record"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "bell",
+      "label": "Notifications",
+      "translations": {
+        "tr": "Bildirimler"
+      },
+      "family": "bell",
+      "concept": "Read status updates",
+      "keyline": "square",
+      "tags": [
+        "navigation"
+      ],
+      "variants": {
+        "outline": "icons/outline/bell.svg"
+      },
+      "metaphor": {
+        "symbol": "bell",
+        "reason": "Read status updates"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "message",
+      "label": "Messages",
+      "translations": {
+        "tr": "Mesajlar"
+      },
+      "family": "message",
+      "concept": "Open the conversation",
+      "keyline": "square",
+      "tags": [
+        "navigation"
+      ],
+      "variants": {
+        "outline": "icons/outline/message.svg"
+      },
+      "metaphor": {
+        "symbol": "message",
+        "reason": "Open the conversation"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "phone",
+      "label": "Call",
+      "translations": {
+        "tr": "Ara / Telefon"
+      },
+      "family": "phone",
+      "concept": "Call the contact",
+      "keyline": "square",
+      "tags": [
+        "navigation"
+      ],
+      "variants": {
+        "outline": "icons/outline/phone.svg"
+      },
+      "metaphor": {
+        "symbol": "phone",
+        "reason": "Call the contact"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "user",
+      "label": "Profile",
+      "translations": {
+        "tr": "Profil"
+      },
+      "family": "user",
+      "concept": "Manage the account",
+      "keyline": "square",
+      "tags": [
+        "navigation"
+      ],
+      "variants": {
+        "outline": "icons/outline/user.svg"
+      },
+      "metaphor": {
+        "symbol": "user",
+        "reason": "Manage the account"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "map",
+      "label": "Map",
+      "translations": {
+        "tr": "Harita"
+      },
+      "family": "map",
+      "concept": "View the service area",
+      "keyline": "square",
+      "tags": [
+        "journey"
+      ],
+      "variants": {
+        "outline": "icons/outline/map.svg"
+      },
+      "metaphor": {
+        "symbol": "map",
+        "reason": "View the service area"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "pin",
+      "label": "Location",
+      "translations": {
+        "tr": "Konum"
+      },
+      "family": "pin",
+      "concept": "Choose a location",
+      "keyline": "square",
+      "tags": [
+        "journey"
+      ],
+      "variants": {
+        "outline": "icons/outline/pin.svg"
+      },
+      "metaphor": {
+        "symbol": "pin",
+        "reason": "Choose a location"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "route",
+      "label": "Route",
+      "translations": {
+        "tr": "Rota"
+      },
+      "family": "route",
+      "concept": "Review the route and stops",
+      "keyline": "square",
+      "tags": [
+        "journey"
+      ],
+      "variants": {
+        "outline": "icons/outline/route.svg"
+      },
+      "metaphor": {
+        "symbol": "route",
+        "reason": "Review the route and stops"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "navigation",
+      "label": "Navigate",
+      "translations": {
+        "tr": "Navigasyon"
+      },
+      "family": "navigation",
+      "concept": "Start turn-by-turn guidance",
+      "keyline": "square",
+      "tags": [
+        "journey"
+      ],
+      "variants": {
+        "outline": "icons/outline/navigation.svg"
+      },
+      "metaphor": {
+        "symbol": "navigation",
+        "reason": "Start turn-by-turn guidance"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "clock",
+      "label": "Time",
+      "translations": {
+        "tr": "Saat"
+      },
+      "family": "clock",
+      "concept": "Check estimated arrival",
+      "keyline": "square",
+      "tags": [
+        "journey"
+      ],
+      "variants": {
+        "outline": "icons/outline/clock.svg"
+      },
+      "metaphor": {
+        "symbol": "clock",
+        "reason": "Check estimated arrival"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "calendar",
+      "label": "Schedule",
+      "translations": {
+        "tr": "Takvim"
+      },
+      "family": "calendar",
+      "concept": "Choose a date",
+      "keyline": "square",
+      "tags": [
+        "journey"
+      ],
+      "variants": {
+        "outline": "icons/outline/calendar.svg"
+      },
+      "metaphor": {
+        "symbol": "calendar",
+        "reason": "Choose a date"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "truck",
+      "label": "Truck",
+      "translations": {
+        "tr": "Kamyon"
+      },
+      "family": "truck",
+      "concept": "Inspect the assigned vehicle",
+      "keyline": "square",
+      "tags": [
+        "freight"
+      ],
+      "variants": {
+        "outline": "icons/outline/truck.svg"
+      },
+      "metaphor": {
+        "symbol": "truck",
+        "reason": "Inspect the assigned vehicle"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "package",
+      "label": "Package",
+      "translations": {
+        "tr": "Koli"
+      },
+      "family": "package",
+      "concept": "Open shipment details",
+      "keyline": "square",
+      "tags": [
+        "freight"
+      ],
+      "variants": {
+        "outline": "icons/outline/package.svg"
+      },
+      "metaphor": {
+        "symbol": "package",
+        "reason": "Open shipment details"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "warehouse",
+      "label": "Warehouse",
+      "translations": {
+        "tr": "Depo"
+      },
+      "family": "warehouse",
+      "concept": "Select the depot",
+      "keyline": "square",
+      "tags": [
+        "freight"
+      ],
+      "variants": {
+        "outline": "icons/outline/warehouse.svg"
+      },
+      "metaphor": {
+        "symbol": "warehouse",
+        "reason": "Select the depot"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "barcode",
+      "label": "Scan",
+      "translations": {
+        "tr": "Barkod"
+      },
+      "family": "barcode",
+      "concept": "Scan the shipment barcode",
+      "keyline": "square",
+      "tags": [
+        "freight"
+      ],
+      "variants": {
+        "outline": "icons/outline/barcode.svg"
+      },
+      "metaphor": {
+        "symbol": "barcode",
+        "reason": "Scan the shipment barcode"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "weight",
+      "label": "Weight",
+      "translations": {
+        "tr": "Ağırlık"
+      },
+      "family": "weight",
+      "concept": "Enter cargo weight",
+      "keyline": "square",
+      "tags": [
+        "freight"
+      ],
+      "variants": {
+        "outline": "icons/outline/weight.svg"
+      },
+      "metaphor": {
+        "symbol": "weight",
+        "reason": "Enter cargo weight"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "clipboard",
+      "label": "Waybill",
+      "translations": {
+        "tr": "İrsaliye"
+      },
+      "family": "clipboard",
+      "concept": "View shipment documents",
+      "keyline": "square",
+      "tags": [
+        "freight"
+      ],
+      "variants": {
+        "outline": "icons/outline/clipboard.svg"
+      },
+      "metaphor": {
+        "symbol": "clipboard",
+        "reason": "View shipment documents"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "pickup",
+      "label": "Pickup",
+      "translations": {
+        "tr": "Teslim al"
+      },
+      "family": "shipment-status",
+      "concept": "Confirm collection",
+      "keyline": "square",
+      "tags": [
+        "status"
+      ],
+      "variants": {
+        "outline": "icons/outline/pickup.svg"
+      },
+      "metaphor": {
+        "symbol": "pickup",
+        "reason": "Confirm collection"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "transit",
+      "label": "In transit",
+      "translations": {
+        "tr": "Yolda"
+      },
+      "family": "shipment-status",
+      "concept": "Track an active shipment",
+      "keyline": "square",
+      "tags": [
+        "status"
+      ],
+      "variants": {
+        "outline": "icons/outline/transit.svg"
+      },
+      "metaphor": {
+        "symbol": "transit",
+        "reason": "Track an active shipment"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "delivered",
+      "label": "Delivered",
+      "translations": {
+        "tr": "Teslim edildi"
+      },
+      "family": "shipment-status",
+      "concept": "View completed deliveries",
+      "keyline": "square",
+      "tags": [
+        "status"
+      ],
+      "variants": {
+        "outline": "icons/outline/delivered.svg"
+      },
+      "metaphor": {
+        "symbol": "delivered",
+        "reason": "View completed deliveries"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "delay",
+      "label": "Delayed",
+      "translations": {
+        "tr": "Gecikme"
+      },
+      "family": "shipment-status",
+      "concept": "Inspect an overdue shipment",
+      "keyline": "square",
+      "tags": [
+        "status"
+      ],
+      "variants": {
+        "outline": "icons/outline/delay.svg"
+      },
+      "metaphor": {
+        "symbol": "delay",
+        "reason": "Inspect an overdue shipment"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "translations": {
+        "tr": "İade"
+      },
+      "family": "shipment-status",
+      "concept": "Start a return",
+      "keyline": "square",
+      "tags": [
+        "status"
+      ],
+      "variants": {
+        "outline": "icons/outline/return.svg"
+      },
+      "metaphor": {
+        "symbol": "return",
+        "reason": "Start a return"
+      },
+      "status": "draft"
+    },
+    {
+      "id": "damage",
+      "label": "Damage",
+      "translations": {
+        "tr": "Hasar"
+      },
+      "family": "shipment-status",
+      "concept": "Report damaged goods",
+      "keyline": "square",
+      "tags": [
+        "status"
+      ],
+      "variants": {
+        "outline": "icons/outline/damage.svg"
+      },
+      "metaphor": {
+        "symbol": "damage",
+        "reason": "Report damaged goods"
+      },
+      "status": "draft"
+    }
+  ]
+}

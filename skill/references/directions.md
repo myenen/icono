@@ -10,12 +10,12 @@ New projects use DNA schema version 2 and manifest schema version 1. Keep existi
 | personality | playful, elegant, friendly, professional | Express character through proportions and rhythm. |
 | weight | light, regular, bold, heavy | Set stroke width or filled area, then judge at 16 px. |
 | detailLevel | minimal, balanced, detailed | Decide which inner marks survive reduction. |
-| cornerLanguage | sharp, soft, rounded, fully-rounded | Use consistent radii and transitions. Outline caps and joins remain round. |
+| cornerLanguage | sharp, soft, rounded, fully-rounded | Use consistent radii and transitions. Use matching outline caps and joins. |
 | perspective | flat, isometric, dimensional | Keep the same projection and depth cues. |
 | negativeSpace | tight, balanced, spacious | Adjust openings and separation between parts. |
 | opticalCorrections | true, false | Enable or suppress advisory findings. Measurements remain available. |
 
-The CLI validates the vocabulary. The agent implements these decisions in the geometry. Only outline and duotone are supported by the validator.
+The CLI validates the vocabulary. The agent implements these decisions in the geometry. Outline, solid and duotone are supported by the validator.
 
 ## Run a comparison
 

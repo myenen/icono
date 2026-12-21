@@ -1,0 +1,51 @@
+{
+  "type": "freight",
+  "assumedFreight": true,
+  "groups": [
+    {
+      "group": "navigation",
+      "icons": [
+        "home",
+        "search",
+        "bell",
+        "message",
+        "phone",
+        "user"
+      ]
+    },
+    {
+      "group": "journey",
+      "icons": [
+        "map",
+        "pin",
+        "route",
+        "navigation",
+        "clock",
+        "calendar"
+      ]
+    },
+    {
+      "group": "freight",
+      "icons": [
+        "truck",
+        "package",
+        "warehouse",
+        "barcode",
+        "weight",
+        "clipboard"
+      ]
+    },
+    {
+      "group": "status",
+      "icons": [
+        "pickup",
+        "transit",
+        "delivered",
+        "delay",
+        "return",
+        "damage"
+      ]
+    }
+  ],
+  "count": 24
+}

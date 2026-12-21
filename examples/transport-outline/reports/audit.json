@@ -1,0 +1,1398 @@
+{
+  "style": "outline",
+  "ids": [
+    "home",
+    "search",
+    "bell",
+    "message",
+    "phone",
+    "user",
+    "map",
+    "pin",
+    "route",
+    "navigation",
+    "clock",
+    "calendar",
+    "truck",
+    "package",
+    "warehouse",
+    "barcode",
+    "weight",
+    "clipboard",
+    "pickup",
+    "transit",
+    "delivered",
+    "delay",
+    "return",
+    "damage"
+  ],
+  "passed": 24,
+  "errors": [],
+  "warnings": [],
+  "optics": [
+    {
+      "id": "home",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.174,
+          "center": [
+            11.925,
+            14.057
+          ],
+          "holes": 0,
+          "islands": 3
+        },
+        {
+          "size": 24,
+          "coverage": 0.196,
+          "center": [
+            11.999,
+            13.782
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.195,
+          "center": [
+            11.991,
+            13.787
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.195,
+          "center": [
+            12.001,
+            13.778
+          ],
+          "holes": 1,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.001,
+        1.778
+      ],
+      "relativeWeight": 1.083,
+      "findings": [
+        {
+          "code": "OPT001",
+          "size": 48,
+          "advice": "Check intentional asymmetry before adjusting the visual center."
+        },
+        {
+          "code": "OPT003",
+          "size": 16,
+          "advice": "Inspect enclosed gaps and stroke junctions at this size."
+        },
+        {
+          "code": "OPT004",
+          "size": 16,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.12,
+          "center": [
+            11.486,
+            11.417
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.141,
+          "center": [
+            11.694,
+            11.696
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.145,
+          "center": [
+            11.557,
+            11.559
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.141,
+          "center": [
+            11.617,
+            11.619
+          ],
+          "holes": 1,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.383,
+        -0.381
+      ],
+      "relativeWeight": 0.783,
+      "findings": []
+    },
+    {
+      "id": "bell",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.137,
+          "center": [
+            11.946,
+            12.68
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 24,
+          "coverage": 0.147,
+          "center": [
+            12.004,
+            12.372
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.147,
+          "center": [
+            11.996,
+            12.339
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.149,
+          "center": [
+            11.995,
+            12.218
+          ],
+          "holes": 1,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.005,
+        0.218
+      ],
+      "relativeWeight": 0.828,
+      "findings": []
+    },
+    {
+      "id": "message",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.203,
+          "center": [
+            11.454,
+            10.883
+          ],
+          "holes": 1,
+          "islands": 3
+        },
+        {
+          "size": 24,
+          "coverage": 0.216,
+          "center": [
+            11.43,
+            11.11
+          ],
+          "holes": 1,
+          "islands": 3
+        },
+        {
+          "size": 32,
+          "coverage": 0.214,
+          "center": [
+            11.447,
+            11.09
+          ],
+          "holes": 1,
+          "islands": 3
+        },
+        {
+          "size": 48,
+          "coverage": 0.214,
+          "center": [
+            11.443,
+            11.095
+          ],
+          "holes": 1,
+          "islands": 3
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.557,
+        -0.905
+      ],
+      "relativeWeight": 1.189,
+      "findings": []
+    },
+    {
+      "id": "phone",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.137,
+          "center": [
+            10.896,
+            12.718
+          ],
+          "holes": 0,
+          "islands": 3
+        },
+        {
+          "size": 24,
+          "coverage": 0.166,
+          "center": [
+            10.986,
+            13.001
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.163,
+          "center": [
+            10.947,
+            12.977
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.163,
+          "center": [
+            10.965,
+            12.986
+          ],
+          "holes": 1,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -1.035,
+        0.986
+      ],
+      "relativeWeight": 0.906,
+      "findings": [
+        {
+          "code": "OPT003",
+          "size": 16,
+          "advice": "Inspect enclosed gaps and stroke junctions at this size."
+        },
+        {
+          "code": "OPT004",
+          "size": 16,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ]
+    },
+    {
+      "id": "user",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.11,
+          "center": [
+            12.058,
+            11.942
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 24,
+          "coverage": 0.126,
+          "center": [
+            12.005,
+            12.036
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.13,
+          "center": [
+            11.996,
+            11.995
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.13,
+          "center": [
+            11.997,
+            11.959
+          ],
+          "holes": 1,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.003,
+        -0.041
+      ],
+      "relativeWeight": 0.722,
+      "findings": []
+    },
+    {
+      "id": "map",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.248,
+          "center": [
+            11.876,
+            12.021
+          ],
+          "holes": 3,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.255,
+          "center": [
+            12,
+            12.001
+          ],
+          "holes": 3,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.253,
+          "center": [
+            12,
+            12.001
+          ],
+          "holes": 3,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.254,
+          "center": [
+            12,
+            12.001
+          ],
+          "holes": 3,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0,
+        0.001
+      ],
+      "relativeWeight": 1.411,
+      "findings": []
+    },
+    {
+      "id": "pin",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.137,
+          "center": [
+            12.009,
+            10.91
+          ],
+          "holes": 2,
+          "islands": 2
+        },
+        {
+          "size": 24,
+          "coverage": 0.172,
+          "center": [
+            11.98,
+            11.053
+          ],
+          "holes": 2,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.17,
+          "center": [
+            11.994,
+            10.927
+          ],
+          "holes": 2,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.168,
+          "center": [
+            12.002,
+            11.014
+          ],
+          "holes": 2,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.002,
+        -0.986
+      ],
+      "relativeWeight": 0.933,
+      "findings": []
+    },
+    {
+      "id": "route",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.18,
+          "center": [
+            12.056,
+            12.038
+          ],
+          "holes": 0,
+          "islands": 4
+        },
+        {
+          "size": 24,
+          "coverage": 0.216,
+          "center": [
+            11.969,
+            12
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.208,
+          "center": [
+            11.993,
+            12.001
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.206,
+          "center": [
+            12.02,
+            12.022
+          ],
+          "holes": 2,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.02,
+        0.022
+      ],
+      "relativeWeight": 1.144,
+      "findings": [
+        {
+          "code": "OPT003",
+          "size": 16,
+          "advice": "Inspect enclosed gaps and stroke junctions at this size."
+        },
+        {
+          "code": "OPT004",
+          "size": 16,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.131,
+          "center": [
+            12.828,
+            10.935
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.14,
+          "center": [
+            13.111,
+            10.893
+          ],
+          "holes": 1,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.141,
+          "center": [
+            13.079,
+            10.913
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.14,
+          "center": [
+            13.112,
+            10.89
+          ],
+          "holes": 2,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        1.112,
+        -1.11
+      ],
+      "relativeWeight": 0.778,
+      "findings": [
+        {
+          "code": "OPT001",
+          "size": 48,
+          "advice": "Check intentional asymmetry before adjusting the visual center."
+        },
+        {
+          "code": "OPT003",
+          "size": 24,
+          "advice": "Inspect enclosed gaps and stroke junctions at this size."
+        }
+      ]
+    },
+    {
+      "id": "clock",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.147,
+          "center": [
+            12.348,
+            11.774
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 24,
+          "coverage": 0.173,
+          "center": [
+            12.181,
+            11.83
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.177,
+          "center": [
+            12.166,
+            11.845
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.177,
+          "center": [
+            12.168,
+            11.836
+          ],
+          "holes": 1,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.168,
+        -0.164
+      ],
+      "relativeWeight": 0.983,
+      "findings": []
+    },
+    {
+      "id": "calendar",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.235,
+          "center": [
+            11.791,
+            11.808
+          ],
+          "holes": 1,
+          "islands": 5
+        },
+        {
+          "size": 24,
+          "coverage": 0.244,
+          "center": [
+            11.832,
+            11.919
+          ],
+          "holes": 2,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.242,
+          "center": [
+            11.839,
+            11.924
+          ],
+          "holes": 2,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.242,
+          "center": [
+            11.846,
+            11.929
+          ],
+          "holes": 2,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.154,
+        -0.071
+      ],
+      "relativeWeight": 1.344,
+      "findings": [
+        {
+          "code": "OPT003",
+          "size": 16,
+          "advice": "Inspect enclosed gaps and stroke junctions at this size."
+        },
+        {
+          "code": "OPT004",
+          "size": 16,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ]
+    },
+    {
+      "id": "truck",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.192,
+          "center": [
+            11.451,
+            12.74
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.22,
+          "center": [
+            11.564,
+            13.156
+          ],
+          "holes": 4,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.212,
+          "center": [
+            11.564,
+            13.035
+          ],
+          "holes": 4,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.21,
+          "center": [
+            11.543,
+            12.974
+          ],
+          "holes": 4,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.457,
+        0.974
+      ],
+      "relativeWeight": 1.167,
+      "findings": [
+        {
+          "code": "OPT003",
+          "size": 16,
+          "advice": "Inspect enclosed gaps and stroke junctions at this size."
+        }
+      ]
+    },
+    {
+      "id": "package",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.225,
+          "center": [
+            11.901,
+            11.582
+          ],
+          "holes": 4,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.246,
+          "center": [
+            12,
+            11.537
+          ],
+          "holes": 4,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.24,
+          "center": [
+            12,
+            11.552
+          ],
+          "holes": 4,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.234,
+          "center": [
+            12,
+            11.568
+          ],
+          "holes": 4,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0,
+        -0.432
+      ],
+      "relativeWeight": 1.3,
+      "findings": []
+    },
+    {
+      "id": "warehouse",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.282,
+          "center": [
+            11.978,
+            14.418
+          ],
+          "holes": 4,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.287,
+          "center": [
+            11.994,
+            14.021
+          ],
+          "holes": 4,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.287,
+          "center": [
+            12,
+            14.009
+          ],
+          "holes": 4,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.286,
+          "center": [
+            12,
+            14.023
+          ],
+          "holes": 4,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0,
+        2.023
+      ],
+      "relativeWeight": 1.589,
+      "findings": [
+        {
+          "code": "OPT001",
+          "size": 48,
+          "advice": "Check intentional asymmetry before adjusting the visual center."
+        },
+        {
+          "code": "OPT002",
+          "size": 48,
+          "advice": "Compare ink weight with peers of similar shape and function."
+        }
+      ]
+    },
+    {
+      "id": "barcode",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.155,
+          "center": [
+            11.882,
+            11.99
+          ],
+          "holes": 0,
+          "islands": 8
+        },
+        {
+          "size": 24,
+          "coverage": 0.163,
+          "center": [
+            11.883,
+            12
+          ],
+          "holes": 0,
+          "islands": 8
+        },
+        {
+          "size": 32,
+          "coverage": 0.159,
+          "center": [
+            11.864,
+            12.003
+          ],
+          "holes": 0,
+          "islands": 8
+        },
+        {
+          "size": 48,
+          "coverage": 0.159,
+          "center": [
+            11.882,
+            12.001
+          ],
+          "holes": 0,
+          "islands": 8
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.118,
+        0.001
+      ],
+      "relativeWeight": 0.883,
+      "findings": []
+    },
+    {
+      "id": "weight",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.169,
+          "center": [
+            11.855,
+            13.172
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.179,
+          "center": [
+            11.996,
+            12.822
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.174,
+          "center": [
+            12.003,
+            13.036
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.174,
+          "center": [
+            12,
+            12.986
+          ],
+          "holes": 2,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0,
+        0.986
+      ],
+      "relativeWeight": 0.967,
+      "findings": []
+    },
+    {
+      "id": "clipboard",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.226,
+          "center": [
+            11.841,
+            11.822
+          ],
+          "holes": 2,
+          "islands": 3
+        },
+        {
+          "size": 24,
+          "coverage": 0.238,
+          "center": [
+            11.892,
+            11.851
+          ],
+          "holes": 2,
+          "islands": 3
+        },
+        {
+          "size": 32,
+          "coverage": 0.236,
+          "center": [
+            11.893,
+            11.849
+          ],
+          "holes": 2,
+          "islands": 3
+        },
+        {
+          "size": 48,
+          "coverage": 0.236,
+          "center": [
+            11.893,
+            11.851
+          ],
+          "holes": 2,
+          "islands": 3
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.107,
+        -0.149
+      ],
+      "relativeWeight": 1.311,
+      "findings": []
+    },
+    {
+      "id": "pickup",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.138,
+          "center": [
+            11.994,
+            14.097
+          ],
+          "holes": 0,
+          "islands": 6
+        },
+        {
+          "size": 24,
+          "coverage": 0.159,
+          "center": [
+            11.999,
+            13.632
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.154,
+          "center": [
+            11.996,
+            13.803
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.155,
+          "center": [
+            12.004,
+            13.756
+          ],
+          "holes": 0,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.004,
+        1.756
+      ],
+      "relativeWeight": 0.861,
+      "findings": [
+        {
+          "code": "OPT001",
+          "size": 48,
+          "advice": "Check intentional asymmetry before adjusting the visual center."
+        },
+        {
+          "code": "OPT004",
+          "size": 16,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ]
+    },
+    {
+      "id": "transit",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.092,
+          "center": [
+            11.219,
+            11.994
+          ],
+          "holes": 0,
+          "islands": 4
+        },
+        {
+          "size": 24,
+          "coverage": 0.124,
+          "center": [
+            11.981,
+            12.001
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.121,
+          "center": [
+            12.009,
+            11.975
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.118,
+          "center": [
+            11.913,
+            12.001
+          ],
+          "holes": 0,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.087,
+        0.001
+      ],
+      "relativeWeight": 0.656,
+      "findings": [
+        {
+          "code": "OPT004",
+          "size": 16,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ]
+    },
+    {
+      "id": "delivered",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.148,
+          "center": [
+            12.234,
+            12.095
+          ],
+          "holes": 1,
+          "islands": 3
+        },
+        {
+          "size": 24,
+          "coverage": 0.183,
+          "center": [
+            12.055,
+            12.131
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 32,
+          "coverage": 0.186,
+          "center": [
+            12.06,
+            12.122
+          ],
+          "holes": 1,
+          "islands": 2
+        },
+        {
+          "size": 48,
+          "coverage": 0.186,
+          "center": [
+            12.057,
+            12.121
+          ],
+          "holes": 1,
+          "islands": 2
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0.057,
+        0.121
+      ],
+      "relativeWeight": 1.033,
+      "findings": [
+        {
+          "code": "OPT004",
+          "size": 16,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ]
+    },
+    {
+      "id": "delay",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.165,
+          "center": [
+            11.991,
+            11.997
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.188,
+          "center": [
+            12,
+            12.001
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.181,
+          "center": [
+            12,
+            12
+          ],
+          "holes": 2,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.183,
+          "center": [
+            12,
+            12.001
+          ],
+          "holes": 2,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        0,
+        0.001
+      ],
+      "relativeWeight": 1.017,
+      "findings": []
+    },
+    {
+      "id": "return",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.113,
+          "center": [
+            11.69,
+            12.695
+          ],
+          "holes": 0,
+          "islands": 2
+        },
+        {
+          "size": 24,
+          "coverage": 0.134,
+          "center": [
+            11.568,
+            12.454
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.13,
+          "center": [
+            11.712,
+            12.544
+          ],
+          "holes": 0,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.133,
+          "center": [
+            11.779,
+            12.537
+          ],
+          "holes": 0,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.221,
+        0.537
+      ],
+      "relativeWeight": 0.739,
+      "findings": [
+        {
+          "code": "OPT004",
+          "size": 16,
+          "advice": "Look for merged shapes or missing details."
+        }
+      ]
+    },
+    {
+      "id": "damage",
+      "samples": [
+        {
+          "size": 16,
+          "coverage": 0.209,
+          "center": [
+            11.821,
+            12.03
+          ],
+          "holes": 3,
+          "islands": 1
+        },
+        {
+          "size": 24,
+          "coverage": 0.234,
+          "center": [
+            11.899,
+            12.077
+          ],
+          "holes": 3,
+          "islands": 1
+        },
+        {
+          "size": 32,
+          "coverage": 0.227,
+          "center": [
+            11.903,
+            12.083
+          ],
+          "holes": 3,
+          "islands": 1
+        },
+        {
+          "size": 48,
+          "coverage": 0.222,
+          "center": [
+            11.902,
+            12.098
+          ],
+          "holes": 3,
+          "islands": 1
+        }
+      ],
+      "joins": [],
+      "offset": [
+        -0.098,
+        0.098
+      ],
+      "relativeWeight": 1.233,
+      "findings": []
+    }
+  ],
+  "signatures": [],
+  "notChecked": [
+    "signature appearance",
+    "metaphor clarity",
+    "visual review",
+    "family similarity",
+    "open gaps",
+    "curve joins across subpaths and arcs",
+    "grid alignment"
+  ]
+}
