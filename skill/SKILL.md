@@ -13,10 +13,10 @@ Work in the user's language. **Default to Eco** unless the user asks for alterna
 For an interactive new collection or an unspecified redesign, check the brief, flags, prior answers, chosen pack and existing DNA first. Ask only about missing decisions that materially affect the result. Before creating files, running `app` or drawing pilots, ask up to three short questions together in the user's language and wait for their reply.
 
 1. If the domain is ambiguous, clarify the use case (e.g. freight, passengers, or both).
-2. Ask about rendering (outline, solid, or duotone).
-3. Ask about character (minimal and geometric, soft and rounded, or bold and angular). For a known outline style, offer stroke weights if useful.
+2. Ask explicitly which **style pack** to use when the look is open. Offer three compatible names with a short visual cue and rendering style. With no constraints, start with Orbit (circular outline), Grid (stepped duotone) and Nature (leaf-shaped duotone). For outline offer Orbit, Ink and Pebble. For duotone offer Grid, Nature and Kare. Include a custom option and offer to show all 12 [packs](references/packs.md#choose-a-pack). For solid, use custom geometry because no preset is solid.
+3. Ask about a remaining decision only if useful, such as stroke weight for outline. For a custom style, ask for rendering and character if missing. Avoid asking for a separate rendering choice alongside a pack that already defines it.
 
-Recommend one choice per question. Accept free text or “you decide”. Treat a named pack as a style and character choice. Once answered, use sensible defaults for minor details, record choices in the new DNA and proceed without another confirmation. Clarify incompatible choices before drawing.
+Recommend one choice per question. Accept any pack name, free text or “you decide”. A named pack settles rendering and character. Preserve explicit constraints and clarify incompatible choices. Record the chosen pack in the new DNA via `init --pack`. Use sensible defaults for minor details and proceed without another confirmation.
 
 Skip questions for complete briefs, delegated choices, unattended runs, audits and matching an existing set. Respect requests to skip questions or to interview first. Direct CLI commands stay noninteractive.
 

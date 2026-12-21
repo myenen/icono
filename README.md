@@ -38,7 +38,7 @@ The [style guide](skill/references/commands.md) covers named weights, sharp join
 
 ## Before drawing
 
-For an open-ended brief, the agent asks up to three questions together about the use case, rendering style and visual character. It waits for your answer before drawing. Give preferences up front or say “you decide” to skip the questions. Direct CLI commands remain noninteractive.
+For an open-ended brief, the agent asks up to three questions, including which style pack to use. Choose Orbit, Grid, Nature, another compatible [pack](docs/packs.png), or a custom style. Each pack sets the rendering style and visual character. It waits for your answer before drawing. Give preferences up front or say “you decide” to skip the questions. Direct CLI commands remain noninteractive.
 
 ## Eco mode
 

@@ -21,6 +21,18 @@ Save the decision on the manifest record. Use a stable symbol slug and a brief c
 }
 ```
 
+## Choose a pack
+
+Ask in the user's language. For example, “Which style pack should I use? Orbit has circular outlines, Grid uses stepped duotone shapes, and Nature uses tapered organic forms. You can also choose a custom style or browse all packs.”
+
+If the user wants the full list, group by rendering and give each name a short cue from the table below. Keep the selection open until they reply. Use the existing catalog image when available. If the user asks for a visual catalog and none is available, render it in a temporary directory. Keep the project untouched until selection.
+
+- **Outline** — Orbit, Ink, Pebble.
+- **Duotone** — Grid, Nature, Kare, Blade, Cloud, Fold, Cut, Glass, Ribbon.
+- **Custom** — Choose outline, duotone or solid and describe the character.
+
+Accept case-insensitive names and pass lowercase IDs to the CLI. If the user selects a pack and the transport shortcut would change it, use `plan` for the concept list, initialize the selected pack and draw the icons in that pack's geometry.
+
 ## Use a pack
 
 ```sh
