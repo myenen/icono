@@ -2,7 +2,22 @@
 
 ## Standalone workflow
 
-The skill installs without Node, npm or network access. Use the [design conventions](design.md), [sample DNA](../assets/icon-system.json), [manifest schema](../assets/manifest.schema.json) and the selected pack's examples. Copy templates to a fresh collection, assign a matching system ID and create a manifest entry for each SVG. For a transport brief use the [transport library](../assets/transport.json) and the [outline](../assets/transport-outline.json) or [solid](../assets/transport-solid.json) paths when appropriate.
+Use Python 3.9+ and the standard library when available. Resolve script paths from the skill root. Use absolute paths outside the skill for collections and output files. Choose only the commands needed. Never overwrite existing work.
+
+- [generate.py](../scripts/generate.py) creates a transport collection with `--type freight|passenger|mixed`. Add `--driver`, `--proof` (freight or mixed) or `--count N` as needed. Use `--init SYSTEM-ID` for an empty collection, optionally with `--pack NAME`. A pack alone copies its three samples. Draw new subjects yourself.
+- [style.py](../scripts/style.py) creates a new draft from an existing set, preserving geometry. Both tools accept compatible [style options](commands.md). To switch rendering styles, regenerate transport from the plan or redraw custom geometry.
+- [validate.py](../scripts/validate.py) checks manifest IDs, paths, SVG structure, path syntax and paint against the DNA. Use it for read-only audits. [preview.py](../scripts/preview.py) already performs these checks and writes one offline HTML gallery with search, sizes and SVG downloads. Inspect at actual size. These tools skip rasterization, optical metrics and pack signature checks.
+
+```sh
+python3 -BS scripts/generate.py "$SET" --type freight --style outline --weight light
+python3 -BS scripts/validate.py "$SET"
+python3 -BS scripts/style.py "$SET" "$NEW_SET" --stroke 2 --corners sharp
+python3 -BS scripts/preview.py "$NEW_SET" "$GALLERY"
+```
+
+### Manual fallback
+
+If Python is unavailable, continue with the bundled assets. Use the [design conventions](design.md), [sample DNA](../assets/icon-system.json), [manifest schema](../assets/manifest.schema.json) and the selected pack's examples. Copy templates to a fresh collection, assign a matching system ID and create a manifest entry for each SVG. For a transport brief use the [transport library](../assets/transport.json) and the [outline](../assets/transport-outline.json) or [solid](../assets/transport-solid.json) paths when appropriate.
 
 Review changed source against the constraints below. Use an available trusted local renderer for your own SVGs. If rendering or automated validation is unavailable, report those checks as skipped. Never present manual inspection as a CLI pass.
 

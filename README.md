@@ -34,9 +34,26 @@ For open briefs, Icono asks up to three questions about the app, style pack and 
 
 Explore the [style packs](references/packs.md), [style commands](references/commands.md) and [app workflow](references/apps.md). The transport library covers 34 concepts in outline, solid and duotone.
 
+## Offline Python tools
+
+Python 3.9+ can run the bundled tools directly with the standard library. From the repository root, choose new output names for each run.
+
+```sh
+python3 -BS scripts/generate.py freight --type freight --weight light
+python3 -BS scripts/validate.py freight
+python3 -BS scripts/style.py freight revised --stroke 2 --color '#1367CC'
+python3 -BS scripts/preview.py revised gallery.html
+```
+
+Open the generated HTML locally to search in English or Turkish, switch between 16, 24, 32 and 48 px, and download individual SVGs. The gallery embeds the icons and works offline.
+
+Use `--type mixed --driver --proof` for all 34 transport icons. Choose `--style outline`, `solid` or `duotone` during generation. Restyling preserves the original geometry and writes a new directory. For a custom collection, use `python3 -BS scripts/generate.py garden --init garden --pack nature` and have the agent draw the requested subjects before validation.
+
+The [offline workflow](references/review.md#standalone-workflow) also covers manual operation without Python. Run the tests with `python3 -BS -m unittest discover -s tests`.
+
 ## Optional CLI
 
-The [cli branch](https://github.com/myenen/icono/tree/cli) includes the TypeScript tools, tests, examples and setup instructions for automated audits, previews and galleries. The standalone skill uses [manual review](references/review.md#standalone-workflow) when those tools are unavailable.
+The [cli branch](https://github.com/myenen/icono/tree/cli) includes the TypeScript tools, tests, examples and setup instructions for automated audits, previews and galleries. Use it for PNG sheets, optical metrics and pack signature checks. Python validation covers structure and styling. Visual review remains essential.
 
 ## License
 

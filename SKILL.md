@@ -25,10 +25,10 @@ Skip questions for complete briefs, delegated choices, unattended runs, audits a
 - Use one direction, one or two relevant references, and at most one automatic revision in Eco. Skip unsolicited variants and catalogs. Reuse existing files and decisions. Edit only affected icons.
 - Locate the collection outside this skill. Read its DNA once and query relevant manifest entries. Preserve existing DNA and sources. For extensions, check IDs, aliases and original hashes locally.
 - For style flags, thin or bold lines, single-color icons and restyling, follow [style commands](references/commands.md).
-- When the user wants icons for an app without a list, use [app briefs](references/apps.md) to infer the set and generate it. The transport shortcut includes validation and preview.
-- For new sets, initialize DNA and a manifest. Draw the requested SVGs yourself. For large briefs, start with up to five representative concepts. Keep any requested approval checkpoint.
+- When the user wants icons for an app without a list, use [app briefs](references/apps.md) to infer the set and generate it. Use the transport library when its scope fits.
+- For new sets, initialize DNA and a manifest. Draw any missing SVGs yourself. For large briefs, start with up to five representative concepts. Keep any requested approval checkpoint.
 - Read only the relevant section when needed. Use [design](references/design.md) for conventions or authorized profile inference, [packs](references/packs.md) for metaphors and signatures, [themes](references/themes.md) for subjects, [styles](references/styles.md) for conversion or requested export, and [review](references/review.md) for SVG constraints.
-- The installed skill needs only its bundled guides and assets. For standalone work, use the [offline workflow](references/review.md#standalone-workflow). Do not install dependencies or fetch tools automatically.
+- With Python 3.9+, use the [offline tools](references/review.md#standalone-workflow) for generation, same-style edits, validation and HTML previews. Otherwise use the manual fallback there. Do not install dependencies or fetch tools automatically.
 - When the optional Icono CLI is already available, follow the [local review guide](references/review.md). Use one Eco preview per batch, or a read-only audit for inspection. Review generated images only after a successful run. Recheck edits.
 - For explicit alternatives or thorough critique use [directions](references/directions.md). Keep the user's requested count. Limit automatic revisions to two in deeper review.
 - Report changed files, blockers and skipped checks briefly. Link reports instead of pasting SVG or JSON. Never claim unperformed checks or release with blocking errors.

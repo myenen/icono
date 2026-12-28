@@ -5,9 +5,9 @@ Use this when the user describes a product and wants suitable icons without supp
 1. Identify the main actor and their most important task. If a project is present, inspect relevant route names, tabs and primary actions. Keep existing design DNA and icons. Avoid copying user data into a plan.
 2. Map the core journey from entry through action, confirmation and recovery. Consider navigation, domain objects, common actions, statuses and exceptions. Include payment, chat or settings only where plausible. State impactful assumptions and leave speculative features out.
 3. For each screen, select a recognizable symbol, a stable English ID and the action it represents. Reuse the same symbol for the same action. Separate different meanings such as a map pin, a route, and starting navigation. Record grouped IDs in app-plan.json and usage in the manifest concept field. Honor explicit counts, exclusions and style. Never create empty SVG placeholders.
-4. Choose one matching style and generate the set. Use the optional local command below when configured and its exact scope fits. Otherwise follow the [standalone workflow](review.md#standalone-workflow). For any other domain or custom requirements, use the normal init or extension workflow, draw missing icons and run preview --eco. Give a short coverage summary, paths, and any unresolved issues.
+4. Choose one matching style and generate the set. Use the optional local command below when configured and its exact scope fits. Otherwise follow the [standalone workflow](review.md#standalone-workflow). For custom requirements, initialize or extend the set, draw missing icons and use the available review workflow. Give a short coverage summary, paths, and any unresolved issues.
 
-## Transport shortcut
+## Optional TypeScript CLI shortcut
 
 ```text
 plan "Yolcu taşımacılığı uygulaması"
