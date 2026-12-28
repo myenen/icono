@@ -8,7 +8,7 @@ Your coding agent draws the SVGs. A local TypeScript CLI checks the files and re
 
 ## Install the standalone skill
 
-Choose the GitHub repository `myenen/icono` and the subdirectory [skill](skill/) in your skill installer. For a manual install, copy that directory as `icono/` into the agent's skills directory. Its root must contain [SKILL.md](skill/SKILL.md). The skill contains instructions, reference artwork and JSON data. Installation requires no package manager or registry access once the files are available.
+For the standalone skill, use the [main branch](https://github.com/myenen/icono). This branch includes the optional CLI, its tests, examples and a copy of the skill in [skill/](skill/).
 
 The optional [CLI](cli/) provides automated validation, generation and rendering. It lives alongside the skill in the repository. The standalone skill can design icons and review sources without it. It reports unavailable automated checks explicitly. For CLI commands below, first complete [CLI setup](#run-your-first-audit).
 
@@ -98,7 +98,7 @@ After cloning, open `examples/filiz/preview/index.html` or `examples/kare/previe
 Use Node.js 24 or later and npm. Run these commands from the repository root.
 
 ```sh
-git clone https://github.com/myenen/icono.git
+git clone --branch cli --single-branch https://github.com/myenen/icono.git
 cd icono
 npm ci --prefix cli --ignore-scripts
 node cli/icono.ts audit examples/filiz
