@@ -1,8 +1,9 @@
 import {readFileSync} from 'node:fs'
-import {applyStyle,baseDNA,wrap,type Options} from './style.ts'
+import {applyStyle,baseDNA,wrap} from './style.ts'
+type Options = Parameters<typeof applyStyle>[1]
 import {profile} from './packs.ts'
 
-const library=JSON.parse(readFileSync(new URL('../assets/transport.json',import.meta.url),'utf8'))
+const library=JSON.parse(readFileSync(new URL('../skill/assets/transport.json',import.meta.url),'utf8'))
 export function transport(brief:string, opts:Options={}){
   const override=opts.type
   const words=brief.toLowerCase().replaceAll('ı','i').normalize('NFD').replace(/\p{M}/gu,'')
@@ -34,7 +35,7 @@ export function transport(brief:string, opts:Options={}){
   const style=dna.styles[0]
   dna.systemId='transport-'+type+(style==='duotone'?'':'-'+style)
   const files=new Map<string,string>()
-  const paths=style==='duotone'?null:JSON.parse(readFileSync(new URL('../assets/transport-'+style+'.json',import.meta.url),'utf8'))
+  const paths=style==='duotone'?null:JSON.parse(readFileSync(new URL('../skill/assets/transport-'+style+'.json',import.meta.url),'utf8'))
   const groupsWithIds=groups.map(group=>({group,icons:library.groups[group].split(' ') as string[]}))
   const available=groupsWithIds.flatMap(g=>g.icons)
   const count=opts.count?Number(opts.count):available.length

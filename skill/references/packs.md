@@ -2,10 +2,10 @@
 
 ## Choose a metaphor
 
-Translate the brief into an action, an object and the context in which the icon appears. Keep a named symbol if the user specified it. For ambiguous concepts, run the following from the [local setup](review.md).
+Translate the brief into an action, an object and the context in which the icon appears. Keep a named symbol if the user specified it. For ambiguous concepts, consult the local library directly or use the [optional CLI](review.md#optional-cli).
 
-```sh
-node "$SKILL/scripts/icono.ts" metaphors privacy browser tracking
+```text
+metaphors privacy browser tracking
 ```
 
 The [local library](../assets/metaphors.json) ranks candidates by the number of distinct matching English context words. Equal scores preserve library order. No matches means no contextual preference. Translate a non-English brief into short English keywords for lookup, then present decisions in the user's language.
@@ -35,10 +35,10 @@ Accept case-insensitive names and pass lowercase IDs to the CLI. If the user sel
 
 ## Use a pack
 
-```sh
-node "$SKILL/scripts/icono.ts" packs
-node "$SKILL/scripts/icono.ts" catalog "$OUT"
-node "$SKILL/scripts/icono.ts" init "$SET" demo --pack pebble
+```text
+packs
+catalog "$OUT"
+init "$SET" demo --pack pebble
 ```
 
 The catalog writes `packs.png` in the selected output directory. Each card compares home, mail and privacy. The colors are for presentation. Sources inherit currentColor. Choose an unused project path for init. Add `--samples` to copy those three SVGs and their manifest entries into a new set. Without it, init copies the pack DNA into an empty collection. The botanical theme and style pack flags are separate starting points. For a new collection combining both, initialize the pack and add the [theme](themes.md) to its DNA before drawing.

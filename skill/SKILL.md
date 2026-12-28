@@ -16,9 +16,9 @@ For an interactive new collection or an unspecified redesign, check the brief, f
 2. Ask explicitly which **style pack** to use when the look is open. Offer three compatible names with a short visual cue and rendering style. With no constraints, start with Orbit (circular outline), Grid (stepped duotone) and Nature (leaf-shaped duotone). For outline offer Orbit, Ink and Pebble. For duotone offer Grid, Nature and Kare. Include a custom option and offer to show all 12 [packs](references/packs.md#choose-a-pack). For solid, use custom geometry because no preset is solid.
 3. Ask about a remaining decision only if useful, such as stroke weight for outline. For a custom style, ask for rendering and character if missing. Avoid asking for a separate rendering choice alongside a pack that already defines it.
 
-Recommend one choice per question. Accept any pack name, free text or “you decide”. A named pack settles rendering and character. Preserve explicit constraints and clarify incompatible choices. Record the chosen pack in the new DNA via `init --pack`. Use sensible defaults for minor details and proceed without another confirmation.
+Recommend one choice per question. Accept any pack name, free text or “you decide”. A named pack settles rendering and character. Preserve explicit constraints and clarify incompatible choices. Copy the selected pack DNA into the new project or use the optional CLI. Use sensible defaults for minor details and proceed without another confirmation.
 
-Skip questions for complete briefs, delegated choices, unattended runs, audits and matching an existing set. Respect requests to skip questions or to interview first. Direct CLI commands stay noninteractive.
+Skip questions for complete briefs, delegated choices, unattended runs, audits and matching an existing set. Respect requests to skip questions or to interview first. Direct CLI commands stay noninteractive. CLI examples in the guides show arguments for the optional tool.
 
 ## Production
 
@@ -28,7 +28,7 @@ Skip questions for complete briefs, delegated choices, unattended runs, audits a
 - When the user wants icons for an app without a list, use [app briefs](references/apps.md) to infer the set and generate it. The transport shortcut includes validation and preview.
 - For new sets, initialize DNA and a manifest. Draw the requested SVGs yourself. For large briefs, start with up to five representative concepts. Keep any requested approval checkpoint.
 - Read only the relevant section when needed. Use [design](references/design.md) for conventions or authorized profile inference, [packs](references/packs.md) for metaphors and signatures, [themes](references/themes.md) for subjects, [styles](references/styles.md) for conversion or requested export, and [review](references/review.md) for SVG constraints.
-- Use Node 24+. Set SKILL to this directory and SET to the collection. Install missing dependencies once with `npm ci --prefix "$SKILL" --ignore-scripts --no-audit --no-fund`.
-- Run `node "$SKILL/scripts/icono.ts" preview "$SET" --eco` once per batch. It includes validation. For read-only audits use `audit "$SET" --eco` instead. Inspect only affected details. Prefer the compact preview (`preview/eco.png`) for visual review. Zoom in for flagged details or when requested. Recheck after edits.
+- The installed skill needs only its bundled guides and assets. For standalone work, use the [offline workflow](references/review.md#standalone-workflow). Do not install dependencies or fetch tools automatically.
+- When the optional Icono CLI is already available, follow the [local review guide](references/review.md). Use one Eco preview per batch, or a read-only audit for inspection. Review generated images only after a successful run. Recheck edits.
 - For explicit alternatives or thorough critique use [directions](references/directions.md). Keep the user's requested count. Limit automatic revisions to two in deeper review.
 - Report changed files, blockers and skipped checks briefly. Link reports instead of pasting SVG or JSON. Never claim unperformed checks or release with blocking errors.

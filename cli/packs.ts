@@ -1,7 +1,7 @@
 import {readFileSync,readdirSync} from 'node:fs'
 import {SVGPathData as Path} from 'svg-pathdata'
 
-const folder=new URL('../assets/packs/',import.meta.url)
+const folder=new URL('../skill/assets/packs/',import.meta.url)
 export const names=readdirSync(folder,{withFileTypes:true}).filter(d=>d.isDirectory() && /^[a-z]+$/.test(d.name)).map(d=>d.name).sort()
 export function packRoot(name:string){
   if(name==='filiz') name='nature'
@@ -13,7 +13,7 @@ export function profile(name:string){
 }
 
 export function metaphors(concept:string,context:string){
-  const library=JSON.parse(readFileSync(new URL('../assets/metaphors.json',import.meta.url),'utf8'))
+  const library=JSON.parse(readFileSync(new URL('../skill/assets/metaphors.json',import.meta.url),'utf8'))
   const key=concept.toLowerCase().trim()
   if(!Object.hasOwn(library,key)) return {concept,context,candidates:[],next:'Use the agent workflow in references/packs.md to propose three distinct symbols.'}
   const terms=new Set(context.toLowerCase().split(/[^a-z]+/))

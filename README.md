@@ -6,6 +6,12 @@ Icono is an agent skill for designing SVG icon families. It records decisions ab
 
 Your coding agent draws the SVGs. A local TypeScript CLI checks the files and renders them side by side at **16, 24, 32, and 48 px** on light and dark backgrounds. The CLI needs no API key or model server.
 
+## Install the standalone skill
+
+Choose the GitHub repository `myenen/icono` and the subdirectory [skill](skill/) in your skill installer. For a manual install, copy that directory as `icono/` into the agent's skills directory. Its root must contain [SKILL.md](skill/SKILL.md). The skill contains instructions, reference artwork and JSON data. Installation requires no package manager or registry access once the files are available.
+
+The optional [CLI](cli/) provides automated validation, generation and rendering. It lives alongside the skill in the repository. The standalone skill can design icons and review sources without it. It reports unavailable automated checks explicitly. For CLI commands below, first complete [CLI setup](#run-your-first-audit).
+
 ## Start with an app description
 
 Describe the product instead of listing icons. The skill maps roles, screens, actions and states to an icon set. The local transport shortcut works from a bundled library of 34 concepts in three styles with English and Turkish keyword matching.
@@ -15,9 +21,9 @@ Describe the product instead of listing icons. The skill maps roles, screens, ac
 After setup, run these commands from the repository root.
 
 ```sh
-node skill/scripts/icono.ts plan "Yolcu taşımacılığı uygulaması"
-node skill/scripts/icono.ts app my-transport "Taşımacılık uygulaması"
-node skill/scripts/icono.ts app my-fleet "Freight fleet with proof of delivery"
+node cli/icono.ts plan "Yolcu taşımacılığı uygulaması"
+node cli/icono.ts app my-transport "Taşımacılık uygulaması"
+node cli/icono.ts app my-fleet "Freight fleet with proof of delivery"
 ```
 
 Open `my-transport/preview/index.html` locally to search and download icons. A general transport brief assumes road freight (24 icons). Passenger service uses 18 icons. Use `--type mixed` for both. Existing directories are protected. See the [example plan](examples/transport/app-plan.json) and [app workflow](skill/references/apps.md) for other domains and custom requirements.
@@ -29,9 +35,9 @@ Open `my-transport/preview/index.html` locally to search and download icons. A g
 Try `$icono transportation --style outline --stroke 1.5 --color mono` with the agent. From the repository root, the equivalent CLI workflow uses these commands.
 
 ```sh
-node skill/scripts/icono.ts app thin transportation --style outline --stroke 1.5 --color mono
-node skill/scripts/icono.ts restyle thin heavier --stroke 2 --corners rounded
-node skill/scripts/icono.ts app filled transportation --style solid --color '#162B44'
+node cli/icono.ts app thin transportation --style outline --stroke 1.5 --color mono
+node cli/icono.ts restyle thin heavier --stroke 2 --corners rounded
+node cli/icono.ts app filled transportation --style solid --color '#162B44'
 ```
 
 The [style guide](skill/references/commands.md) covers named weights, sharp joins, opacity, icon counts, packs and agent-drawn styles. Open `thin/preview/index.html` to adjust the preview stroke width. SVG downloads keep the original settings.
@@ -42,7 +48,7 @@ For an open-ended brief, the agent asks up to three questions, including which s
 
 ## Eco mode
 
-The skill starts with one design direction and revises only affected icons. For a compact response, run `node skill/scripts/icono.ts preview examples/kare --eco` after setup. The CLI checks every icon, saves the full audit and contact sheet, and adds a compact 24 px preview. Use `audit examples/kare --eco` for a read-only check. Omit `--eco` for the original full JSON output. Ask for alternatives or deeper review when needed.
+The skill starts with one design direction and revises only affected icons. For a compact response, run `node cli/icono.ts preview examples/kare --eco` after setup. The CLI checks every icon, saves the full audit and contact sheet, and adds a compact 24 px preview. Use `audit examples/kare --eco` for a read-only check. Omit `--eco` for the original full JSON output. Ask for alternatives or deeper review when needed.
 
 ## Style packs and visual metaphors
 
@@ -51,11 +57,11 @@ The skill starts with one design direction and revises only affected icons. For 
 Version 0.3 includes [12 style packs](skill/assets/packs), each with three reference SVGs, design DNA, construction rules, and a visual signature. After installing the dependencies, try these commands from the repository root.
 
 ```sh
-node skill/scripts/icono.ts packs
-node skill/scripts/icono.ts catalog my-catalog
-node skill/scripts/icono.ts init my-orbit orbit-demo --pack orbit --samples
-node skill/scripts/icono.ts preview my-orbit
-node skill/scripts/icono.ts metaphors privacy browser tracking
+node cli/icono.ts packs
+node cli/icono.ts catalog my-catalog
+node cli/icono.ts init my-orbit orbit-demo --pack orbit --samples
+node cli/icono.ts preview my-orbit
+node cli/icono.ts metaphors privacy browser tracking
 ```
 
 Omit `--samples` to start with an empty manifest. The agent draws new concepts. The CLI checks measurable properties such as curve counts, diagonal edges, and grid alignment. The [pack guide](skill/references/packs.md) explains how to judge a signature visually.
@@ -69,13 +75,13 @@ Compare [five privacy symbols](examples/privacy/preview/contact-sheet.png) and [
 Version 0.2 adds design DNA v2, pilot comparisons, optical measurements, and before-and-after review. Existing v1 collections still work. Try the included examples after installing dependencies.
 
 ```sh
-node skill/scripts/icono.ts compare examples/directions
-node skill/scripts/icono.ts review examples/revision/before examples/directions/minimal
+node cli/icono.ts compare examples/directions
+node cli/icono.ts review examples/revision/before examples/directions/minimal
 ```
 
 The [revision sheet](examples/directions/minimal/preview/revision.png) shows the original on the left and the revised icons on the right. Read the [review notes](examples/directions/reports/visual-review.md) for the decisions behind the changes.
 
-To start a new comparison, run `node skill/scripts/icono.ts directions my-pilots demo`. Ask the agent to draw the same one to five concepts in each new directory and populate the manifests before running `compare my-pilots`. The [workflow guide](skill/references/directions.md) explains the design fields, thresholds, and review process.
+To start a new comparison, run `node cli/icono.ts directions my-pilots demo`. Ask the agent to draw the same one to five concepts in each new directory and populate the manifests before running `compare my-pilots`. The [workflow guide](skill/references/directions.md) explains the design fields, thresholds, and review process.
 
 ## Explore the examples
 
@@ -94,16 +100,18 @@ Use Node.js 24 or later and npm. Run these commands from the repository root.
 ```sh
 git clone https://github.com/myenen/icono.git
 cd icono
-npm ci --prefix skill --ignore-scripts
-node skill/scripts/icono.ts audit examples/filiz
-node skill/scripts/icono.ts preview examples/filiz
+npm ci --prefix cli --ignore-scripts
+node cli/icono.ts audit examples/filiz
+node cli/icono.ts preview examples/filiz
 ```
+
+For offline CLI setup, use an existing checkout and run `npm ci --offline --prefix cli --ignore-scripts --no-fund` with a populated npm cache for your OS and architecture. An empty cache cannot supply the CLI dependencies. Keep the repository layout intact because the CLI reads the skill assets. The CLI manifest and lockfile remain available for independent dependency review.
 
 The audit prints a JSON report. A successful preview writes [the contact sheet](examples/filiz/preview/contact-sheet.png) and [the audit report](examples/filiz/reports/audit.json) inside the collection.
 
 ## Design with an agent
 
-Point your coding agent to [skill/SKILL.md](skill/SKILL.md). If your agent supports local skills, you can also copy the entire `skill/` directory into its skills directory as `icono/`. Keep the references, assets, scripts, and package files together. Install dependencies in the copied directory with `npm ci --ignore-scripts`.
+Point your coding agent to [skill/SKILL.md](skill/SKILL.md). If you configured the CLI, give the agent its local entry point. For example, from the checkout root use `node cli/icono.ts` followed by the arguments in the guides.
 
 Try this prompt from the repository root.
 
@@ -121,15 +129,15 @@ Choose a new directory for each collection. These commands create the project fi
 
 ```sh
 # Rounded outline
-node skill/scripts/icono.ts init my-icons my-icons
+node cli/icono.ts init my-icons my-icons
 
 # Organic duotone with a botanical motif guide
-node skill/scripts/icono.ts init garden-icons garden-icons --theme botanical
+node cli/icono.ts init garden-icons garden-icons --theme botanical
 ```
 
 1. Review `icon-system.json` for the canvas, safe area, style, and color settings.
 2. Draw each SVG in `icons/<style>/` and add its ID, family, and file path to `manifest.json`. For themed sets, include a motif and a short description of the distinctive silhouette. See the [Filiz manifest](examples/filiz/manifest.json).
-3. Run `node skill/scripts/icono.ts preview garden-icons` after adding at least one icon. Check whether similar shapes remain distinct at small sizes.
+3. Run `node cli/icono.ts preview garden-icons` after adding at least one icon. Check whether similar shapes remain distinct at small sizes.
 
 ## What gets checked
 
@@ -142,7 +150,7 @@ Exit codes are `0` for success, `1` for validation errors, and `2` for usage or 
 ## Tests
 
 ```sh
-node --test tests/icono.test.mjs
+node --test tests/*.test.mjs
 ```
 
 ## License

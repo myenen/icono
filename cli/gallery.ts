@@ -1,7 +1,8 @@
 // The template receives only trusted built-in artwork and labels, never the user's brief.
 export function appGallery(icons:any[],files:Map<string,string>){
   const style=Object.keys(icons[0].variants)[0]
-  const ink=files.values().next().value!.match(/(?:stroke|fill)="(#[0-9a-fA-F]{6})"/)?.[1].toLowerCase()??(style==='outline'?'#162b44':'#1165ce')
+  const colorMatch=files.values().next().value!.match(/(?:stroke|fill)="(#[0-9a-fA-F]{6})"/)
+  const ink=colorMatch ? colorMatch[1].toLowerCase() : (style==='outline'?'#162b44':'#1165ce')
   const cards=icons.map(icon=>{
     const path=icon.variants[style]
     return `<a href="../${path}" download="${icon.id}.svg" title="${icon.concept}" data-group="${icon.tags[0]}"><span>${files.get(path)!.replace(/(stroke|fill)="#[0-9a-fA-F]{6}"/g,'$1="currentColor"')}</span>${icon.translations.tr}<small>${icon.label}</small></a>`

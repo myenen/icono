@@ -10,15 +10,15 @@ Treat `$icono` prompts as agent requests. Keep the user's language, count, exclu
 | `$icono restaurant --pack nature --count 32` | Use the Nature profile, plan 32 restaurant concepts, then draw and audit them. |
 | `$icono restyle --stroke 2 --corners rounded` | Use a new sibling directory for a revised outline set. |
 
-For transport, run `app` with the brief. For other domains, use `init` and draw the user's list. Pack and count requests on arbitrary domains guide the agent. The CLI cannot draw arbitrary subjects. The default Eco checks still apply.
+With the optional CLI, use `app` for transport or `init` for other domains. Otherwise follow the [standalone workflow](review.md#standalone-workflow). Pack and count requests on arbitrary domains guide the agent. The CLI cannot draw arbitrary subjects. The default Eco checks still apply.
 
 ## CLI
 
-```sh
-node "$SKILL/scripts/icono.ts" app "$SET" transportation --style outline --stroke 1.5 --color mono
-node "$SKILL/scripts/icono.ts" init "$SET" finance --style solid
-node "$SKILL/scripts/icono.ts" init "$SET" fitness --pack orbit --weight light
-node "$SKILL/scripts/icono.ts" restyle "$SOURCE" "$SET" --stroke 2 --corners rounded
+```text
+app "$SET" transportation --style outline --stroke 1.5 --color mono
+init "$SET" finance --style solid
+init "$SET" fitness --pack orbit --weight light
+restyle "$SOURCE" "$SET" --stroke 2 --corners rounded
 ```
 
 - `--style outline|solid|duotone` selects the SVG contract. The transport library has separate geometry for each. A named pack keeps its original style.

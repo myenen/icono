@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
 
-const run=(...args)=>spawnSync(process.execPath,['skill/scripts/icono.ts',...args],{encoding:'utf8'})
+const run=(...args)=>spawnSync(process.execPath,['cli/icono.ts',...args],{encoding:'utf8'})
 function fixture(t){
   const dir=mkdtempSync(join(tmpdir(),'icono-'))
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
@@ -148,7 +148,7 @@ test('revision report compares matched icons without editing the baseline',t=>{
 })
 
 test('optical measurements identify center, weight, topology and curve changes',async()=>{
-  const {measure,analyze,tangentBreaks}=await import('../skill/scripts/optics.ts')
+  const {measure,analyze,tangentBreaks}=await import('../cli/optics.ts')
   const rgba=Buffer.alloc(16*16*4)
   for(let y=3;y<13;y++)for(let x=3;x<13;x++)
     if(x===3||y===3||x===12||y===12)rgba[4*(y*16+x)+3]=255

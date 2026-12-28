@@ -19,10 +19,10 @@ The CLI validates the vocabulary. The agent implements these decisions in the ge
 
 ## Run a comparison
 
-Use the variables in [the review guide](review.md). Choose an unused directory for SET.
+With the [optional CLI](review.md#optional-cli), use the arguments below. Otherwise apply the direction presets manually and compare available renders. Choose an unused directory for SET.
 
-```sh
-node "$SKILL/scripts/icono.ts" directions "$SET" demo
+```text
+directions "$SET" demo
 ```
 
 Append `--theme botanical` for the botanical subject vocabulary. The command creates three empty projects using [the direction presets](../assets/directions.json).
@@ -33,24 +33,24 @@ Append `--theme botanical` for the botanical subject vocabulary. The command cre
 
 Choose up to five representative concepts from the brief. Draw the same IDs in the same manifest order in each project. Preserve the action and metaphor. Vary contour, proportions, spacing, and construction. If the brief specifies one style, adapt all three new projects to that style before drawing. A color change alone is insufficient.
 
-```sh
-node "$SKILL/scripts/icono.ts" compare "$SET"
+```text
+compare "$SET"
 ```
 
-Open `preview/directions.png`. The large and small icons are 64 and 16 px. The board uses sample colors. Also run `preview` for each candidate to judge neutral light and dark renders. Consult `reports/directions.json` for IDs and findings. The CLI rejects repeated source geometry with matching markup, but visually equivalent paths can still pass. Explain one tradeoff per direction. For interactive selection, ask which direction to expand. In a one-pass task, choose against the brief and record why. Continue in the selected project without merging the other manifests.
+Open the generated comparison board. The large and small icons are 64 and 16 px. The board uses sample colors. Also run `preview` for each candidate to judge neutral light and dark renders. Consult the generated comparison report for IDs and findings. The CLI rejects repeated source geometry with matching markup, but visually equivalent paths can still pass. Explain one tradeoff per direction. For interactive selection, ask which direction to expand. In a one-pass task, choose against the brief and record why. Continue in the selected project without merging the other manifests.
 
 ## Critique and redesign
 
 1. Run `preview` and inspect the sheet at actual size. Compare silhouettes, action marks, open gaps, tangents, and visual balance against neighbors. Include circular and square keylines where relevant. A circle may need slightly more reach than a square.
 2. Read `optics` in the report. Treat the following as prompts for inspection. Intentional asymmetry and layered fills often shift the measured center.
 3. Before editing, preserve the initial collection in a separate directory. For an audit-only request, stop after reporting. For authorized new designs or repairs, change the smallest relevant part. Widen a closing gap, align a handle, or simplify a secondary mark. Check safe margins again.
-4. Run the comparison below with two distinct collection paths, the same style, and matching IDs in the same order. The first project remains read-only. The second receives `preview/revision.png` and `reports/revision.json`.
+4. Run the comparison below with two distinct collection paths, the same style, and matching IDs in the same order. The first project remains read-only. The second receives a revision image and JSON report.
 
-```sh
-node "$SKILL/scripts/icono.ts" review "$BEFORE" "$AFTER"
+```text
+review "$BEFORE" "$AFTER"
 ```
 
-5. Compare the original on the left with the revision on the right at 16, 24, 32, 48 and 72 px. A negative center distance delta means ink moved closer to the center. Verify both backgrounds with `preview`. Revert regressions you introduced. Stop after two correction rounds or earlier if the design is sound. Record the icon, size, observation, change, result, and remaining concerns in `reports/visual-review.md`. Keep editorial approval separate from numeric checks.
+5. Compare the original on the left with the revision on the right at 16, 24, 32, 48 and 72 px. A negative center distance delta means ink moved closer to the center. Verify both backgrounds with `preview`. Revert regressions you introduced. Stop after two correction rounds or earlier if the design is sound. Record the icon, size, observation, change, result, and remaining concerns in the collection’s visual review notes. Keep editorial approval separate from numeric checks.
 
 ## Reading the measurements
 

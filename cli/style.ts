@@ -20,7 +20,7 @@ export function parseOptions(args:string[],context:'init'|'app'|'restyle'):Optio
   return opts
 }
 export function applyStyle(dna:any,opts:Options){
-  const style=opts.style??(opts.stroke || opts.weight || opts.corners || opts.color==='mono'?'outline':opts.opacity?'duotone':dna.styles[0])
+  const style=opts.style || (opts.stroke || opts.weight || opts.corners || opts.color==='mono'?'outline':opts.opacity?'duotone':dna.styles[0])
   if(!['outline','solid','duotone'].includes(style))throw Error('Choose outline, solid or duotone')
   if(dna.pack && style!==dna.styles[0])throw Error('Pack and requested style differ. Choose a compatible pack.')
   if(opts.color && !/^(mono|currentColor|#[0-9a-fA-F]{6})$/.test(opts.color))throw Error('Use mono, currentColor or #RRGGBB')
@@ -36,7 +36,7 @@ export function applyStyle(dna:any,opts:Options){
   if(style==='outline'){
     const width=opts.stroke?+opts.stroke:opts.weight?weights[opts.weight as Weight]:design.strokeWidth||1.75
     design.strokeWidth=width
-    if(opts.stroke||opts.weight)design.weight=opts.weight??(width<=1.5?'light':width<=2?'regular':width<3?'bold':'heavy')
+    if(opts.stroke||opts.weight)design.weight=opts.weight || (width<=1.5?'light':width<=2?'regular':width<3?'bold':'heavy')
     if(opts.corners)Object.assign(design,{cornerLanguage:opts.corners,strokeLinecap:opts.corners==='sharp'?'butt':'round',strokeLinejoin:opts.corners==='sharp'?'miter':'round'})
   }else{
     design.strokeWidth=0
@@ -49,7 +49,7 @@ export function applyStyle(dna:any,opts:Options){
   return dna
 }
 export function baseDNA(){
-  return JSON.parse(readFileSync(new URL('../assets/icon-system.json',import.meta.url),'utf8'))
+  return JSON.parse(readFileSync(new URL('../skill/assets/icon-system.json',import.meta.url),'utf8'))
 }
 export function wrap(dna:any,body:string){
   const d=dna.design, color=dna.colors.primary

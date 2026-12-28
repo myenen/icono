@@ -16,8 +16,8 @@ Preserve the familiar sign for each UI action. For example, taper a search lens 
 
 ## Start with the botanical profile
 
-```sh
-node "$SKILL/scripts/icono.ts" init "$SET" filiz --theme botanical
+```text
+init "$SET" filiz --theme botanical
 ```
 
 This creates an empty duotone project with a botanical profile. The agent draws the SVGs. If the user requests another style, follow that style's conventions and add the profile separately to the new DNA. The audit checks the declared motif and description. Judge visual suitability on the contact sheet.

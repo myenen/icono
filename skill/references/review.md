@@ -1,20 +1,28 @@
 # Local validation and visual review
 
-Set `SKILL` to the absolute path of the directory containing `SKILL.md` and `SET` to the target collection directory. Use Node.js 24 or later. If dependencies are missing, run `npm ci --prefix "$SKILL" --ignore-scripts --no-audit --no-fund` once. All CLI commands run locally.
+## Standalone workflow
 
-```sh
-node "$SKILL/scripts/icono.ts" init "$SET" demo
-node "$SKILL/scripts/icono.ts" audit "$SET" --eco
-node "$SKILL/scripts/icono.ts" preview "$SET" --eco
+The skill installs without Node, npm or network access. Use the [design conventions](design.md), [sample DNA](../assets/icon-system.json), [manifest schema](../assets/manifest.schema.json) and the selected pack's examples. Copy templates to a fresh collection, assign a matching system ID and create a manifest entry for each SVG. For a transport brief use the [transport library](../assets/transport.json) and the [outline](../assets/transport-outline.json) or [solid](../assets/transport-solid.json) paths when appropriate.
+
+Review changed source against the constraints below. Use an available trusted local renderer for your own SVGs. If rendering or automated validation is unavailable, report those checks as skipped. Never present manual inspection as a CLI pass.
+
+## Optional CLI
+
+Use only a separately configured local Icono CLI. The text blocks list arguments to append to the configured CLI invocation. Never run the argument lines as standalone shell commands. SET denotes the user's collection directory. Use the agent workflow when the tool is absent.
+
+```text
+init "$SET" demo
+audit "$SET" --eco
+preview "$SET" --eco
 ```
 
-Use `init` only for a directory that does not yet exist. Replace `demo` with the collection ID. Add SVG files and manifest entries before running the audit. The read-only `audit` command writes JSON to stdout. After successful validation, `preview` updates `preview/contact-sheet.png` and `reports/audit.json`. Exit codes are 0 for success, 1 for validation errors, and 2 for usage or runtime errors. If a command fails, flag any previous preview as stale.
+Use `init` only for a directory that does not yet exist. Replace `demo` with the collection ID. Add SVG files and manifest entries before running the audit. The read-only `audit` command writes JSON to stdout. After successful validation, the CLI generates a contact sheet and audit report in the collection. Exit codes are 0 for success, 1 for validation errors, and 2 for usage or runtime errors. If a command fails, flag any previous preview as stale.
 
 ## Eco output
 
 Choose either audit or preview. Preview already runs the audit. The skill uses `--eco` by default. Direct CLI calls without the flag retain their full JSON output. Eco returns counts and at most five entries per issue category. Optical codes are advisory. If truncated, filter the full report locally by ID or rule. For read-only audits or failed previews, pipe the normal audit into a local filter. Never rely on a previous report after failure.
 
-Successful Eco previews also write `preview/eco.png` with 24 px icons in manifest order, left half light and right half dark. Open only that image first. Inspect relevant sizes on the full sheet when needed. Report which sizes you inspected.
+Successful Eco previews also generate a compact image in the collection with 24 px icons in manifest order, left half light and right half dark. Open only that image first. Inspect relevant sizes on the full sheet when needed. Report which sizes you inspected.
 
 ## Supported outline format
 

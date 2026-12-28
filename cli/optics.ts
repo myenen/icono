@@ -1,5 +1,4 @@
 // Alpha-weighted measurements use a 24-unit coordinate system at every resolution.
-const round = (v:number) => Math.round(v*1000)/1000
 
 export function measure(pixels:Uint8Array, size:number, threshold:number) {
   let mass=0, x=0, y=0, holes=0, islands=0
@@ -76,7 +75,9 @@ export function tangentBreaks(commands: Array<{type:number,x?:number,y?:number,x
         if(angle>20) joins.push({point:[round(x),round(y)],angle:round(angle)})
       }
     }
-    incoming=[c.x,c.y,c.x-(c.x2??c.x1),c.y-(c.y2??c.y1)]
+    incoming=[c.x,c.y,c.x-(c.x2===undefined?c.x1:c.x2),c.y-(c.y2===undefined?c.y1:c.y2)]
   }
   return joins
 }
+
+function round(v:number){ return Math.round(v*1000)/1000 }

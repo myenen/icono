@@ -1,24 +1,12 @@
 # Design and file conventions
 
-For a new outline project, use the `init` command in the [review guide](review.md) or copy the [sample DNA](../assets/icon-system.json) and adjust `systemId` and the settings to match the brief. Preserve the conventions of existing projects.
+For a new outline project, follow the [review guide](review.md) or copy the [sample DNA](../assets/icon-system.json) and adjust `systemId` and the settings to match the brief. Preserve the conventions of existing projects.
 
 ## Example manifest
 
-```json
-{
-  "schemaVersion": 1,
-  "systemId": "demo",
-  "icons": [{
-    "id": "folder", "label": "Folder", "family": "folder",
-    "concept": "file container", "keyline": "horizontal",
-    "aliases": [], "tags": ["files"],
-    "variants": {"outline": "icons/outline/folder.svg"},
-    "status": "draft"
-  }]
-}
-```
+Use the [Orbit manifest](../assets/packs/orbit/manifest.json) as a concrete example. Replace its entries with the requested concepts and match the system ID to the project DNA.
 
-Use lowercase kebab-case IDs. When the project supports multiple styles, add each style path to the same concept record. The bundled CLI validates one style per manifest. Give a different action its own record. For example, `folder-plus` has `base` set to `folder` and `modifier` set to `plus`. Keep the status at `draft` until visual review is complete. Check coverage against the DNA's `styles` list.
+Use lowercase kebab-case IDs. When the project supports multiple styles, add each style path to the same concept record. The optional CLI validates one style per manifest. Give a different action its own record. For example, `folder-plus` has `base` set to `folder` and `modifier` set to `plus`. Keep the status at `draft` until visual review is complete. Check coverage against the DNA's `styles` list.
 
 ## Geometry
 

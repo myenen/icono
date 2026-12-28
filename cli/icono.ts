@@ -7,13 +7,14 @@ import {measure,analyze,tangentBreaks} from './optics.ts'
 import {fileURLToPath} from 'node:url'
 import {names,packRoot,profile,geometry,metaphors} from './packs.ts'
 import {appGallery} from './gallery.ts'
-import {parseOptions,applyStyle,wrap,type Options} from './style.ts'
+import {parseOptions,applyStyle,wrap} from './style.ts'
 import {transport} from './apps.ts'
 import Ajv from 'ajv'
 
+type Options = Parameters<typeof applyStyle>[1]
 const [, , action, target, id] = process.argv
 const root = resolve((action==='restyle'?id:target) || '.')
-const asset = (file:string) => JSON.parse(readFileSync(new URL('../assets/'+file, import.meta.url),'utf8'))
+const asset = (file:string) => JSON.parse(readFileSync(new URL('../skill/assets/'+file, import.meta.url),'utf8'))
 const slug = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/
 function check(ok:unknown, message:string) {
   if (!ok) throw Error(message)
@@ -82,19 +83,19 @@ function inspect(xml:string, dna:any, measureOverflow=false) {
       } else allowed('d')
       check(a.d && /^\s*[Mm]/.test(a.d) && a.d.length<=4096,'SVG003 invalid path')
       paths.push(a.d)
-      shape?.path(a.d)
+      if(shape)shape.path(a.d)
     } else if(name==='circle'){
       allowed('cx cy r')
       const x=number(a.cx),y=number(a.cy),r=number(a.r)
       check(r>0,'SVG003 invalid radius')
-      shape?.path(`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`)
+      if(shape)shape.path(`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`)
       paths.push(`M${x-r} ${y-r}L${x+r} ${y+r}`)
     } else if(name==='rect'){
       allowed('x y width height rx')
       const x=number(a.x),y=number(a.y),w=number(a.width),h=number(a.height)
-      check(w>0 && h>0 && number(a.rx??'0')>=0,'SVG003 invalid rect')
-      const r=Math.min(number(a.rx??'0'),w/2,h/2)
-      shape?.path(r?`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${2*r-w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2*r-h}a${r} ${r} 0 0 1 ${r} ${-r}Z`:`M${x} ${y}h${w}v${h}h${-w}Z`)
+      check(w>0 && h>0 && number(a.rx===undefined?'0':a.rx)>=0,'SVG003 invalid rect')
+      const r=Math.min(number(a.rx===undefined?'0':a.rx),w/2,h/2)
+      if(shape)shape.path(r?`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 ${-r} ${r}h${2*r-w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2*r-h}a${r} ${r} 0 0 1 ${r} ${-r}Z`:`M${x} ${y}h${w}v${h}h${-w}Z`)
       paths.push(`M${x} ${y}L${x+w} ${y+h}`)
     } else throw Error('SVG004 unsupported element '+name)
   })
@@ -137,7 +138,7 @@ function inspect(xml:string, dna:any, measureOverflow=false) {
     const pixels=render(size,size,draw(0,0,size,'black')).pixels
     return measure(pixels,size,threshold)
   })
-  return {margin,draw,body,samples,joins,grammar:shape?.test(dna.pack.limits),geometry:body.replace(/\s+/g,' ').replace(/ opacity="[^"]*"/g,'').trim()}
+  return {margin,draw,body,samples,joins,grammar:shape ? shape.test(dna.pack.limits) : undefined,geometry:body.replace(/\s+/g,' ').replace(/ opacity="[^"]*"/g,'').trim()}
 }
 function render(w:number,h:number,body:string){
   return new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`,{font:{loadSystemFonts:false}}).render()
@@ -201,7 +202,7 @@ function audit(base:string){
     const names=new Set()
     for(const icon of manifest.icons){
       try{
-        for(const name of [icon.id,...icon.aliases??[]]){
+        for(const name of [icon.id,...(icon.aliases || [])]){
           check(!names.has(name),'SET001 duplicate '+name)
           names.add(name)
         }
@@ -215,7 +216,7 @@ function audit(base:string){
         const row=inspect(read(base,file,32768),dna)
         if(dna.pack){
           if(!icon.metaphor)warnings.push(icon.id+' MET001 missing metaphor decision')
-          if(row.grammar?.issues.length && !icon.signatureException)
+          if(row.grammar && row.grammar.issues.length && !icon.signatureException)
             for(const issue of row.grammar.issues)warnings.push(icon.id+' '+issue)
           signatures.push({id:icon.id,signature:dna.pack.signature,...row.grammar,exception:icon.signatureException})
         }
@@ -364,7 +365,8 @@ function compactSheet(rows:Audit['rows']){
 // Scale only built-in outline templates. Custom artwork is never reshaped.
 function fitTemplate(svg:string,dna:any){
   if(dna.styles[0]!=='outline'){inspect(svg,dna);return svg}
-  const path=svg.match(/<path d="([^"]+)"\/>/)?.[1]
+  const match=svg.match(/<path d="([^"]+)"\/>/)
+  const path=match && match[1]
   let current=svg
   for(let i=0;i<5;i++){
     const {margin}=inspect(current,dna,true)
@@ -384,7 +386,7 @@ function restyle(){
   check(!report.errors.length,'Source failed validation: '+report.errors.slice(0,3).join(', '))
   const dna=JSON.parse(read(src,'icon-system.json'))
   const manifest=JSON.parse(read(src,'manifest.json'))
-  const desired=opts.style??(opts.stroke||opts.weight||opts.corners?'outline':report.style)
+  const desired=opts.style || (opts.stroke||opts.weight||opts.corners?'outline':report.style)
   check(desired===report.style,'For a different style, use app with the target style or redraw the collection with the agent.')
   applyStyle(dna,{...opts,style:desired})
   const files=new Map<string,string>()
@@ -409,7 +411,7 @@ function app(){
   const planOnly=action==='plan'
   const brief=planOnly?target:id
   const options=process.argv.slice(planOnly?4:5)
-  check(brief?.trim(),'Usage: plan BRIEF | app NEW_DIR BRIEF [style flags]')
+  check(brief && brief.trim(),'Usage: plan BRIEF | app NEW_DIR BRIEF [style flags]')
   const project=transport(brief,parseOptions(options,'app'))
   if(!project){
     console.log(json({next:'Use the agent workflow in references/apps.md for this domain.'}))
